@@ -38,6 +38,31 @@ def revealCardOnSetup(cName, cNumber, posX, posY, isAttachment=False, inSideDeck
 #------------------------------------------------------------
 # Scenario setup
 #------------------------------------------------------------
+def revealFanmadeCardOnSetup(cName, cNumber, cOwner, posX, posY, isAttachment=False):
+    """
+    Meme geste que revealCardOnSetup(), avec un repli sur le NOM quand le numero ne donne
+    rien. Un set fanmade est renumerote des que son auteur le remanie : les cartes du leader
+    Valkyrie sont passees de 2084xx a 2087xx quand son set a ete fondu dans
+    "civil_war_expansion_1_by_boomguy". revealCardOnSetup() ne cherche que par CardNumber et
+    echoue en silence (un notify dans le journal) : Shieldmaiden et Valhalla restaient dans
+    le deck rencontre, et le joueur devait les poser a la main.
+    Le numero reste le chemin normal - il distingue deux cartes homonymes ; le couple
+    NOM + OWNER ne sert que de filet, un set fanmade ne changeant ni de nom de carte ni de
+    code de set quand il change de numerotation.
+    Origine : Merlin - leaders fanmade de Boomguy, renumerotation de septembre 2026.
+    """
+    card = filter(lambda c: c.CardNumber == cNumber, encounterAndDiscardDeck())
+    if len(card) == 0:
+        card = filter(lambda c: c.Name == cName and c.Owner == cOwner, encounterAndDiscardDeck())
+    if len(card) == 0:
+        notify("{} card not found in encounter deck nor encounter discard!".format(cName))
+        return None
+    card[0].moveToTable(posX, posY)
+    if isAttachment:
+        card[0].sendToBack()
+    return card[0]
+
+
 def scenarioSetup(group=table, x = 0, y = 0):
     # Global Variables
     gameDifficulty = getGlobalVariable("difficulty")
@@ -776,20 +801,24 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
     # l'emplacement environnement, d'ou le joueur la rattache au leader).
     # Les manigances sont triees par Stage, comme cote officiel : le camp en
     # apporte deux (1A puis 2A) et seule la premiere se pose ici.
+    # Les cartes sont cherchees par revealFanmadeCardOnSetup(), qui retombe sur le nom
+    # quand le numero a change : ces quatre numeros etaient restes sur la numerotation
+    # d'avant la fusion des deux sets dans "civil_war_expansion_1_by_boomguy", et ni
+    # Shieldmaiden ni Valhalla ne se posaient (releve de l'utilisateur, 2026-09-21).
     # Origine : Merlin - premiers leaders fanmade (Boomguy), 2026.
     elif vName == 'Valkyrie':
         mainSchemeCards = sorted(filter(lambda card: card.Type == "main_scheme", mainSchemeDeck()), key=lambda c: c.Stage)
         mainSchemeCards[0].moveToTable(tableLocations['mainScheme'][0], tableLocations['mainScheme'][1])
         villainCards[0].moveToTable(villainX(1, 0), tableLocations['villain'][1])
-        revealCardOnSetup("Valhalla", "208412", tableLocations['mainScheme'][0] + 100, tableLocations['mainScheme'][1])
-        revealCardOnSetup("Shieldmaiden", "208405a", tableLocations['environment'][0], tableLocations['environment'][1])
+        revealFanmadeCardOnSetup("Valhalla", "208723", "valkyrie_by_boomguy", tableLocations['mainScheme'][0] + 100, tableLocations['mainScheme'][1])
+        revealFanmadeCardOnSetup("Shieldmaiden", "208716a", "valkyrie_by_boomguy", tableLocations['environment'][0], tableLocations['environment'][1])
 
     elif vName == 'Quicksilver':
         mainSchemeCards = sorted(filter(lambda card: card.Type == "main_scheme", mainSchemeDeck()), key=lambda c: c.Stage)
         mainSchemeCards[0].moveToTable(tableLocations['mainScheme'][0], tableLocations['mainScheme'][1])
         villainCards[0].moveToTable(villainX(1, 0), tableLocations['villain'][1])
-        revealCardOnSetup("Serval Industries", "208311", tableLocations['mainScheme'][0] + 100, tableLocations['mainScheme'][1])
-        revealCardOnSetup("Friction Resistance", "208305", tableLocations['environment'][0], tableLocations['environment'][1])
+        revealFanmadeCardOnSetup("Serval Industries", "208711", "quicksilver_by_boomguy", tableLocations['mainScheme'][0] + 100, tableLocations['mainScheme'][1])
+        revealFanmadeCardOnSetup("Friction Resistance", "208705", "quicksilver_by_boomguy", tableLocations['environment'][0], tableLocations['environment'][1])
 
     else:
         # If we loaded the encounter deck - add the first villain and main scheme cards to the table
