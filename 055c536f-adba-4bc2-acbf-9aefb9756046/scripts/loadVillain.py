@@ -92,11 +92,26 @@ Reset the game in order to generate a new deck."""
     underlingSets = []
     if cardSelected[0].hasProperty("nbUnderling"):
         nbUnderling = num(cardSelected[0].nbUnderling)
-        if nbUnderling > 0:
+        # A mission code already names the underling: mc4db's Free-Play and
+        # campaign log add the chosen underling set to the mission's modular
+        # sets. It answers the question here, and leaves the modular list - had
+        # it stayed there, missionEncounter() would load the same set a second
+        # time and every underling card would sit twice in the encounter deck.
+        # The question is still asked for what the code does not provide.
+        # Origine : Merlin - underling doubled when loading Fear No Evil by
+        # mission code (2026).
+        if nbUnderling > 0 and mission is not None:
+            for c in missionSetupCards(mission["modulars"], ("underling_setup",)):
+                if len(underlingSets) < nbUnderling and c.Owner in mission["modulars"]:
+                    underlingSets.append([c.Owner, c.Name])
+                    mission["modulars"].remove(c.Owner)
+                c.delete()
+        if nbUnderling > len(underlingSets):
+            nbAsked = nbUnderling - len(underlingSets)
             underlingSelected = dialogBox_Setup(setupPile(), "underling_setup", None,
                                                 "Which underling villain will you face ?",
                                                 "Select your Underling villain :",
-                                                min = nbUnderling, max = nbUnderling, isFanmade = True)
+                                                min = nbAsked, max = nbAsked, isFanmade = True)
             if underlingSelected is None: return
             for c in underlingSelected:
                 underlingSets.append([c.Owner, c.Name])
