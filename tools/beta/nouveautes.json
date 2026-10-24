@@ -40,6 +40,19 @@
   ],
   "fonctionnalites": [
     {
+      "id": "psi-knife-double-chargement-url",
+      "statut": "propose",
+      "pr": 40,
+      "fr": {
+        "titre": "Psylocke : Psi-Knife plus en double au chargement par URL",
+        "texte": "Un deck Psylocke chargé depuis une URL marvelcdb ou mc4db plaçait ses 2 Psi-Knife sur la table et en laissait 2 autres dans le deck. Les cartes qui ont leur propre emplacement de mise en place ne sont plus ajoutées au deck."
+      },
+      "en": {
+        "titre": "Psylocke: Psi-Knife no longer duplicated on URL deck load",
+        "texte": "A Psylocke deck loaded from a marvelcdb or mc4db URL put its 2 Psi-Knives on the table and left 2 more in the deck. Cards that declare their own setup location are no longer added to the deck."
+      }
+    },
+    {
       "id": "jetons-de-ressource",
       "statut": "a_proposer",
       "fr": {
