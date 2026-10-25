@@ -1800,7 +1800,7 @@ def lookForStarting(card):
     The markup in front of the keyword is skipped, because card text is not
     consistent about it - Innate Aggression writes "Starting." plain while
     Innate Perception, in the SAME set, writes "<b>Starting.</b>". Matching
-    on the bare word left those two cards sitting in the deck, silently.
+    on the bare word leaves those cards sitting in the deck, silently.
     Origine : Merlin - keyword introduced with Fear No Evil.
     """
     return re.match('\\s*(<[^>]+>\\s*)*Starting\\.', card.properties["Text"])
