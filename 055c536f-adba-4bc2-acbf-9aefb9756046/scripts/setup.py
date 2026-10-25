@@ -40,15 +40,15 @@ def revealCardOnSetup(cName, cNumber, posX, posY, isAttachment=False, inSideDeck
 #------------------------------------------------------------
 def revealFanmadeCardOnSetup(cName, cNumber, cOwner, posX, posY, isAttachment=False):
     """
-    Meme geste que revealCardOnSetup(), avec un repli sur le NOM quand le numero ne donne
-    rien. Un set fanmade est renumerote des que son auteur le remanie : les cartes du leader
-    Valkyrie sont passees de 2084xx a 2087xx quand son set a ete fondu dans
-    "civil_war_expansion_1_by_boomguy". revealCardOnSetup() ne cherche que par CardNumber et
-    echoue en silence (un notify dans le journal) : Shieldmaiden et Valhalla restaient dans
-    le deck rencontre, et le joueur devait les poser a la main.
-    Le numero reste le chemin normal - il distingue deux cartes homonymes ; le couple
-    NOM + OWNER ne sert que de filet, un set fanmade ne changeant ni de nom de carte ni de
-    code de set quand il change de numerotation.
+    Same as revealCardOnSetup(), with a fallback on the card NAME when the number finds
+    nothing. A fan-made set gets renumbered whenever its author reworks it: the Valkyrie
+    leader cards moved from 2084xx to 2087xx when her set was merged into
+    "civil_war_expansion_1_by_boomguy". revealCardOnSetup() only looks by CardNumber and
+    fails quietly (one notify in the log): Shieldmaiden and Valhalla stayed in the
+    encounter deck, and the player had to put them out by hand.
+    The number stays the normal path - it tells two cards with the same name apart; the
+    NAME + OWNER pair is only a safety net, since a fan-made set keeps its card names and
+    its set code when it is renumbered.
     Origine : Merlin - leaders fanmade de Boomguy, renumerotation de septembre 2026.
     """
     card = filter(lambda c: c.CardNumber == cNumber, encounterAndDiscardDeck())
@@ -792,19 +792,19 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
         sideDeck().visibility = "all"
 
     #------------------------------------------------------------
-    # Leaders (Civil War), cote fanmade
+    # Leaders (Civil War), fan-made side
     #------------------------------------------------------------
-    # Meme mise en place que les six leaders officiels, dont ces blocs reprennent
-    # la forme exacte : la manigance principale du camp, le leader, puis les deux
-    # cartes que le scenario reclame - la manigance annexe du leader (a droite de
-    # la manigance principale) et l'attachement que son texte "Setup" nomme (a
-    # l'emplacement environnement, d'ou le joueur la rattache au leader).
-    # Les manigances sont triees par Stage, comme cote officiel : le camp en
-    # apporte deux (1A puis 2A) et seule la premiere se pose ici.
-    # Les cartes sont cherchees par revealFanmadeCardOnSetup(), qui retombe sur le nom
-    # quand le numero a change : ces quatre numeros etaient restes sur la numerotation
-    # d'avant la fusion des deux sets dans "civil_war_expansion_1_by_boomguy", et ni
-    # Shieldmaiden ni Valhalla ne se posaient (releve de l'utilisateur, 2026-09-21).
+    # Same setup as the six official leaders, whose blocks these follow exactly:
+    # the side's main scheme, the leader, then the two cards the scenario asks
+    # for - the leader's side scheme (right of the main scheme) and the
+    # attachment its "Setup" text names (in the environment slot, from where the
+    # player attaches it to the leader).
+    # Main schemes are sorted by Stage, as on the official side: the side brings
+    # two (1A then 2A) and only the first one is put out here.
+    # Cards are looked up with revealFanmadeCardOnSetup(), which falls back on the
+    # name when the number has changed: these four numbers were still the ones from
+    # before both sets were merged into "civil_war_expansion_1_by_boomguy", and
+    # neither Shieldmaiden nor Valhalla was put out (found in play, 2026-09-21).
     # Origine : Merlin - premiers leaders fanmade (Boomguy), 2026.
     elif vName == 'Valkyrie':
         mainSchemeCards = sorted(filter(lambda card: card.Type == "main_scheme", mainSchemeDeck()), key=lambda c: c.Stage)
