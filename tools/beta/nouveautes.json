@@ -74,6 +74,18 @@
         "titre": "Shuffle a card back into its side deck (Ctrl+N)",
         "texte": "New \"Shuffle into its Side Deck\" action (Ctrl+N) on a card of a hero side deck, such as Elektra's Ninja deck or Daredevil's SENSE deck: the card goes back into its hero's pile, which is shuffled. The action only shows on those cards."
       }
+    },
+    {
+      "id": "defausser-jusqu-a-un-sbire",
+      "statut": "en_test",
+      "fr": {
+        "titre": "Défausser jusqu'à un sbire (Ctrl+M)",
+        "texte": "Nouvelle action « Discard Until a Minion » (Ctrl+M) sur le deck rencontre : les cartes du dessus partent dans la défausse une à une jusqu'au premier sbire, qui reste dans la défausse. Si le deck s'épuise en route, il est reconstitué avec la défausse (rappel du jeton d'accélération) et la recherche continue."
+      },
+      "en": {
+        "titre": "Discard until a minion (Ctrl+M)",
+        "texte": "New \"Discard Until a Minion\" action (Ctrl+M) on the encounter deck: top cards go to the discard pile one by one until the first minion, which stays in the discard pile. If the deck runs out on the way, it is rebuilt from the discard pile (with an acceleration token reminder) and the search goes on."
+      }
     }
   ],
   "tests": [
@@ -377,6 +389,32 @@
         ],
         "attendu": "One of the six Dark Protégés, side A, with 15 HP per player (18 per player in expert). Two \"The Streets Below\" environments in play (Villain Position and Hero Position). The encounter deck holds the 5 Dark Protégé cards linked to the drawn villain; the other 5 villains and linked cards are in Removed. First defeat: the villain flips to side B with 18 HP per player (21 in expert), the Villain Position environment flips to \"Atop the Tenshu\", and the log reminds to deal each player a facedown encounter card. Moving to Fortress Lockdown (2A) changes the villain's position again. Second defeat: the log announces the win.",
         "signaler_si": "No villain, always the same villain, wrong linked cards in the deck, wrong HP, an environment that does not flip, or \"Next Villain\" doing nothing."
+      }
+    },
+    {
+      "id": "defausser-jusqu-a-un-sbire",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Défausser jusqu'à un sbire (Ctrl+M)",
+        "pourquoi": "Nouvelle action de la pile rencontre, demandée par de nombreuses cartes rencontre.",
+        "etapes": [
+          "Charger n'importe quel scénario.",
+          "Clic droit sur le deck rencontre → « Discard Until a Minion » (ou Ctrl+M sur la pile).",
+          "Recommencer plusieurs fois, jusqu'à vider le deck rencontre."
+        ],
+        "attendu": "Les cartes du dessus passent dans la défausse jusqu'au premier sbire, qui y reste ; le journal liste les cartes défaussées et nomme le sbire. Quand le deck s'épuise, la défausse est remélangée dans le deck, le journal rappelle le jeton d'accélération et la recherche continue. S'il ne reste aucun sbire, le journal le dit et la recherche s'arrête.",
+        "signaler_si": "Une carte qui n'est pas un sbire arrête la recherche, un sbire passé sans s'arrêter, une boucle sans fin, ou le raccourci Ctrl+M qui déclenche autre chose."
+      },
+      "en": {
+        "titre": "Discard until a minion (Ctrl+M)",
+        "pourquoi": "New encounter deck action, asked for by many encounter cards.",
+        "etapes": [
+          "Load any scenario.",
+          "Right-click the encounter deck → \"Discard Until a Minion\" (or Ctrl+M on the pile).",
+          "Do it several times, until the encounter deck is empty."
+        ],
+        "attendu": "Top cards go to the discard pile until the first minion, which stays there; the log lists the discarded cards and names the minion. When the deck runs out, the discard pile is shuffled back in, the log reminds the acceleration token, and the search goes on. With no minion left, the log says so and the search stops.",
+        "signaler_si": "A non-minion card stopping the search, a minion skipped, an endless loop, or Ctrl+M doing something else."
       }
     }
   ]
