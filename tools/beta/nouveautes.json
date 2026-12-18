@@ -346,6 +346,38 @@
         "attendu": "Krahllak I and Dark Invitation in play (Krahllak II in expert). Each player has a Creeping Corruption above their identity, under their control, Setup side up; the spare copies are in the Side pile, none in the encounter deck. When Krahllak is defeated, the next stage comes in and Dark Invitation moves to Beast Be Praised (2A). Every card has its image.",
         "signaler_si": "No Creeping Corruption, one given to the wrong player or left in the encounter deck, main scheme not advancing when Krahllak is defeated, a card without image, or \"Dark Protégé\" offered as a scenario."
       }
+    },
+    {
+      "id": "shadowland-shadows-in-the-night",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Shadowland : scénario Shadows in the Night (Dark Protégé)",
+        "pourquoi": "Lot 2 sur 3 de Shadowland. Mise en place nouvelle : un Dark Protégé tiré au hasard avec ses seules cartes liées, deux environnements de position ; le vilain passe du côté A au côté B sur la même carte.",
+        "etapes": [
+          "« Load Villain » → Shadows in the Night, en standard, avec Ninja Swarm.",
+          "Regarder la table, le deck rencontre (« View Pile ») et la pile Removed.",
+          "Vaincre le vilain une fois (« Next Villain », ou Suppr sur le vilain).",
+          "Avancer la manigance (« Next Scheme »).",
+          "Vaincre le vilain une seconde fois.",
+          "Recommencer en expert, en notant les PV du vilain."
+        ],
+        "attendu": "Un des six Dark Protégés, côté A, avec 15 PV par joueur (18 par joueur en expert). Deux environnements « The Streets Below » en jeu (Villain Position et Hero Position). Le deck rencontre contient 5 cartes Dark Protégé liées au vilain tiré ; les 5 autres vilains et les autres cartes liées sont dans Removed. Première défaite : le vilain passe côté B avec 18 PV par joueur (21 en expert), l'environnement Villain Position se retourne en « Atop the Tenshu », et le journal rappelle de distribuer une carte rencontre face cachée à chacun. En passant à Fortress Lockdown (2A), la position du vilain change encore. Seconde défaite : le journal annonce la victoire.",
+        "signaler_si": "Pas de vilain, vilain tiré toujours le même, mauvaises cartes liées dans le deck, PV faux, environnement qui ne se retourne pas, ou « Next Villain » sans effet."
+      },
+      "en": {
+        "titre": "Shadowland: Shadows in the Night scenario (Dark Protégé)",
+        "pourquoi": "Shadowland batch 2 of 3. New setup: a random Dark Protégé with only its linked cards, two position environments; the villain flips from side A to side B on the same card.",
+        "etapes": [
+          "\"Load Villain\" → Shadows in the Night, standard, with Ninja Swarm.",
+          "Look at the table, the encounter deck (\"View Pile\") and the Removed pile.",
+          "Defeat the villain once (\"Next Villain\", or Del on the villain).",
+          "Advance the main scheme (\"Next Scheme\").",
+          "Defeat the villain a second time.",
+          "Do it again in expert, noting the villain's hit points."
+        ],
+        "attendu": "One of the six Dark Protégés, side A, with 15 HP per player (18 per player in expert). Two \"The Streets Below\" environments in play (Villain Position and Hero Position). The encounter deck holds the 5 Dark Protégé cards linked to the drawn villain; the other 5 villains and linked cards are in Removed. First defeat: the villain flips to side B with 18 HP per player (21 in expert), the Villain Position environment flips to \"Atop the Tenshu\", and the log reminds to deal each player a facedown encounter card. Moving to Fortress Lockdown (2A) changes the villain's position again. Second defeat: the log announces the win.",
+        "signaler_si": "No villain, always the same villain, wrong linked cards in the deck, wrong HP, an environment that does not flip, or \"Next Villain\" doing nothing."
+      }
     }
   ]
 }

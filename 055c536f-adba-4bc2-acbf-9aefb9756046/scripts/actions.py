@@ -1894,7 +1894,11 @@ def nextVillainStage(group=None, x=0, y=0):
     if group is None or group == table:
         group = villainDeck()
         whisper("group Next Villain")
-    if len(group) == 0 and vName != "Apocalypse": return
+    # Shadows in the Night (Shadowland): the villain deck is empty once the
+    # Dark Protege is drawn, yet side A still flips to side B on the same card
+    # (nextVillainStageSetup). Same exception as Apocalypse.
+    # Origine : Merlin - scenario Shadows in the Night (Shadowland), 2026-12-18.
+    if len(group) == 0 and vName not in ("Apocalypse", "Shadows in the Night"): return
 
     if group.controller != me:
         whisper("Remote call Next Villain")

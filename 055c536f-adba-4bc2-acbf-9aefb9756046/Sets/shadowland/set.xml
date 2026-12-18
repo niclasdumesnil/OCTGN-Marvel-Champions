@@ -1,30 +1,37 @@
 <?xml version='1.0' encoding='utf-8' standalone='yes'?>
 <set name="Shadowland" id="2bdabac0-9693-4536-97d2-a45059d360d6" gameId="055c536f-adba-4bc2-acbf-9aefb9756046" gameVersion="0.0.0.0" version="1.0.0.0">
   <cards>
-    <card id="2bdabac0-9693-4536-97d2-a45059000000" name="Dark Protégé">
+    <card id="2bdabac0-9693-4536-97d2-a45059000000" name="Shadows in the Night">
+      <property name="Type" value="villain_setup"/>
+      <property name="Owner" value="shadows_in_the_night"/>
+      <property name="nbModular" value="1"/>
+      <property name="mandatoryModular" value="{'dark_protege': ['Dark Protégé', 'Encounter', False]}"/>
+      <property name="recommendedModular" value="{'ninja_swarm': ['Ninja Swarm', 'Encounter', False]}"/>
+    </card>
+    <card id="2bdabac0-9693-4536-97d2-a45059990000" name="Dark Protégé">
       <property name="Type" value="encounter_setup"/>
       <property name="Owner" value="dark_protege"/>
     </card>
-    <card id="2bdabac0-9693-4536-97d2-a45059990000" name="Ninja Swarm">
+    <card id="2bdabac0-9693-4536-97d2-a45059000002" name="Ninja Swarm">
       <property name="Type" value="encounter_setup"/>
       <property name="Owner" value="ninja_swarm"/>
     </card>
-    <card id="2bdabac0-9693-4536-97d2-a45059000002" name="Shadow Labyrinth">
+    <card id="2bdabac0-9693-4536-97d2-a45059000003" name="Shadow Labyrinth">
       <property name="Type" value="encounter_setup"/>
       <property name="Owner" value="shadow_labyrinth"/>
     </card>
-    <card id="2bdabac0-9693-4536-97d2-a45059000003" name="Deadly Contraptions">
+    <card id="2bdabac0-9693-4536-97d2-a45059000004" name="Deadly Contraptions">
       <property name="Type" value="encounter_setup"/>
       <property name="Owner" value="deadly_contraptions"/>
     </card>
-    <card id="2bdabac0-9693-4536-97d2-a45059000004" name="Heart of Shadow">
+    <card id="2bdabac0-9693-4536-97d2-a45059000005" name="Heart of Shadow">
       <property name="Type" value="villain_setup"/>
       <property name="Owner" value="heart_of_shadow"/>
       <property name="nbModular" value="1"/>
       <property name="mandatoryModular" value="{'black_flower': ['Black Flower', 'Encounter', False]}"/>
       <property name="recommendedModular" value="{'ninja_swarm': ['Ninja Swarm', 'Encounter', False]}"/>
     </card>
-    <card id="2bdabac0-9693-4536-97d2-a45059000005" name="Black Flower">
+    <card id="2bdabac0-9693-4536-97d2-a45059000006" name="Black Flower">
       <property name="Type" value="encounter_setup"/>
       <property name="Owner" value="black_flower"/>
     </card>

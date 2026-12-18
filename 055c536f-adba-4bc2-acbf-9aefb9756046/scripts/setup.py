@@ -664,6 +664,26 @@ def scenarioSetup(group=table, x = 0, y = 0):
             kingpinCard = filter(lambda card: card.CardNumber == "60159a", villainCards)
         kingpinCard[0].moveToTable(villainX(1, 0), tableLocations['villain'][1])
 
+    # Shadows in the Night (Shadowland). Main scheme 1A, Setup: "Put each The
+    # Streets Below environment into play. Set the Dark Protege encounter set
+    # aside. Choose 1 random villain from that set and reveal its side A,
+    # then shuffle each card linked to that villain into the encounter deck."
+    # Side A in both modes (the expert bonus is on the main schemes: +1 SCH
+    # and +3 hit points per player). Two environments: 65003 carries the
+    # Villain Position trait, 65004 the Hero Position one (rulebook p. 8).
+    # Origine : Merlin - scenario Shadows in the Night (Shadowland), 2026-12-18.
+    elif vName == 'Shadows in the Night':
+        mainSchemeCards[0].moveToTable(tableLocations['mainScheme'][0], tableLocations['mainScheme'][1])
+        chosen = darkProtegeSetup(villainCards)
+        if chosen is not None:
+            chosen.moveToTable(villainX(1, 0), tableLocations['villain'][1])
+            chosen.alternate = ""
+            update()
+            chosen.markers[HealthMarker] = darkProtegeHP(chosen)
+            notify("Shadows in the Night: the Dark Protege villain is {}.".format(chosen.Name))
+        revealCardOnSetup("The Streets Below (Villain Position)", "65003a", tableLocations['environment'][0], tableLocations['environment'][1])
+        revealCardOnSetup("The Streets Below (Hero Position)", "65004a", tableLocations['environment'][0] - 100, tableLocations['environment'][1])
+
     else:
         # If we loaded the encounter deck - add the first villain and main scheme cards to the table
         mainSchemeCards[0].moveToTable(tableLocations['mainScheme'][0], tableLocations['mainScheme'][1])
@@ -1212,6 +1232,16 @@ def nextSchemeStageSetup(vName = None):
         if card.CardNumber == "60162a" and getGlobalVariable("difficulty") == "1":
             revealCardOnSetup("Organized Crime", "60174", tableLocations['sideScheme'][0], tableLocations['sideScheme'][1])
 
+    # Shadows in the Night: Fortress Lockdown (2A), "When Revealed: Change the
+    # villain's position. Each player searches the encounter deck and discard
+    # pile for a minion and reveals it. (Shuffle.)" The flip is mechanical;
+    # each player picks their own minion.
+    # Origine : Merlin - scenario Shadows in the Night (Shadowland), 2026-12-18.
+    if vName == 'Shadows in the Night':
+        if card.CardNumber == "65002a":
+            changeVillainPosition()
+            notify("Fortress Lockdown: each player searches the encounter deck and discard pile for a minion and reveals it, then shuffles.")
+
     if vName == "Vermin (by Nugget)":
         if card.CardNumber == "500105a": # Stage 2 main scheme
             revealCardOnSetup("Bringer of Plague", "500112", card.position[0] + 30, card.position[1] + 30)
@@ -1534,6 +1564,30 @@ def nextVillainStageSetup(vName = None):
             vCardOnTable[0].alternate = "b"
             notify("{} advances Villain to the next stage".format(me))
 
+    # Shadows in the Night (Shadowland): the Dark Protege villain is ONE card,
+    # side A then side B. Both main schemes read "Forced Interrupt: When the
+    # villain would be defeated on side A, instead flip it to side B, reset its
+    # hit points, and change the villain's position. Deal each player 1
+    # facedown encounter card. If the villain is defeated on side B, the
+    # players win the game." The generic branch below would look for another
+    # villain card instead. No tough status card on the flip: flipping is not
+    # entering play (Toughness, RRG). Dealing the facedown cards is left to
+    # the players (Ctrl+U on the encounter deck), as everywhere else.
+    # Origine : Merlin - scenario Shadows in the Night (Shadowland), 2026-12-18.
+    elif vName == 'Shadows in the Night':
+        vCardOnTable = filter(lambda card: card.Type == "villain" and card.Owner == 'dark_protege', table)
+        if len(vCardOnTable) == 0:
+            return
+        villain = vCardOnTable[0]
+        if villain.alternate == "":
+            villain.alternate = "b"
+            villain.markers[HealthMarker] = darkProtegeHP(villain)
+            notify("{} flips to side B, hit points reset.".format(villain.Name))
+            changeVillainPosition()
+            notify("Deal each player 1 facedown encounter card (Ctrl+U on the encounter deck).")
+        else:
+            notify("{} is defeated on side B: the players win the game!".format(villain.Name))
+
     else:
         for c in table:
             if isVillain([c]):
@@ -1620,6 +1674,85 @@ def creepingCorruptionSetup(ccCards):
     for card in ccCards[len(players):]:
         card.moveTo(sideDeck())
     notify("Black Flower: each player puts a Creeping Corruption into play, the rest is set aside (Side pile).")
+
+
+def linkedTitles(card):
+    """Titles named by a card's "Linked (A, B, or C)." keyword, as a list.
+
+    Shadowland rulebook p. 2: a linked card is set aside, and only comes in
+    when the card it names is used. Empty list for any other card.
+    Origine : Merlin - Dark Protege (Shadowland), 2026-12-18.
+    """
+    found = re.search(r'Linked \(([^)]*)\)', card.properties["Text"])
+    if not found:
+        return []
+    titles = re.split(r',\s*or\s+|,\s*|\s+or\s+', found.group(1))
+    return [t.strip() for t in titles if t.strip()]
+
+def darkProtegeSetup(villainCards):
+    """Draws the Dark Protege villain of a Shadowland scenario.
+
+    Main scheme 1A (Shadows in the Night): "Set the Dark Protege encounter
+    set aside. Choose 1 random villain from that set and reveal its side A,
+    then shuffle each card linked to that villain into the encounter deck."
+    The six villains come in the Villain pile, their 10 linked cards in the
+    encounter deck (each names three villains, 5 per villain). Keeps the
+    chosen villain's linked cards there and removes the other villains and
+    linked cards from the game. Returns the chosen villain card, still in
+    the Villain pile: the caller decides where it goes.
+    Origine : Merlin - Dark Protege (Shadowland), 2026-12-18.
+    """
+    protegeCards = filter(lambda c: c.Owner == 'dark_protege', villainCards)
+    if len(protegeCards) == 0:
+        notify("Dark Protege villains not found in the Villain pile!")
+        return None
+    chosen = protegeCards[rnd(0, len(protegeCards) - 1)]
+    for c in protegeCards:
+        if c != chosen:
+            c.moveTo(removedFromGameDeck())
+    for c in filter(lambda c: c.Owner == 'dark_protege', encounterDeck()):
+        titles = linkedTitles(c)
+        if len(titles) > 0 and chosen.Name not in titles:
+            c.moveTo(removedFromGameDeck())
+    return chosen
+
+def villainPositionCard():
+    """The environment with the Villain Position trait (Shadows in the Night).
+
+    Origine : Merlin - scenario Shadows in the Night (Shadowland), 2026-12-18.
+    """
+    found = filter(lambda c: c.CardNumber[:5] == "65003", table)
+    if len(found) > 0:
+        return found[0]
+    return None
+
+def changeVillainPosition():
+    """ "Change the villain's position": flips the Villain Position card
+    (rulebook p. 8), The Streets Below <-> Atop the Tenshu.
+    Origine : Merlin - scenario Shadows in the Night (Shadowland), 2026-12-18.
+    """
+    card = villainPositionCard()
+    if card is None:
+        return
+    if card.alternate == "":
+        card.alternate = "b"
+    else:
+        card.alternate = ""
+    notify("The villain's position changes: {}.".format(card.Name))
+
+def darkProtegeHP(card):
+    """Hit points of a Dark Protege villain on its current side.
+
+    Printed value per player, plus 3 per player in expert mode: both main
+    schemes of Shadows in the Night read "In expert mode, the villain gets
+    (...) +3[per_hero] hit points."
+    Origine : Merlin - scenario Shadows in the Night (Shadowland), 2026-12-18.
+    """
+    players = len(getPlayers())
+    hp = num(card.properties["HP"]) * players
+    if getGlobalVariable("difficulty") == "1":
+        hp += 3 * players
+    return hp
 
 
 def initialUnderlingCard(villainCards):
