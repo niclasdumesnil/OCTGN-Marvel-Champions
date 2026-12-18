@@ -1,0 +1,478 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes'?>
+<set name="The Vault" id="6a47d8a8-2c7e-441c-9ff2-a429c08babc1" gameId="055c536f-adba-4bc2-acbf-9aefb9756046" gameVersion="0.0.0.0" version="1.0.0.0">
+  <cards>
+    <card id="6a47d8a8-2c7e-441c-9ff2-a429c0000000" name="The Vault">
+      <property name="Type" value="fm_villain_setup"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="nbModular" value="1"/>
+      <property name="recommendedModular" value="{'sinister_syndicate': ['Sinister Syndicate', 'Encounter', False]}"/>
+    </card>
+    <card name="Batroc" id="6a47d8a8-2c7e-441c-9ff2-a429c0090001" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209001"/>
+      <property name="Position" value="1"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="7"/>
+      <property name="Attack" value="2"/>
+      <property name="Scheme" value="1"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 1&lt;/b&gt;
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Batroc with a card you control, choose to either discard the top 3 cards of the encounter deck or place 1 threat on the main scheme.</property>
+      <property name="Quote" value="&quot;Sacre Bleu! You are fastaire than ever Avengaire.&quot;"/>
+      <property name="Stage" value="1"/>
+      <property name="Standard" value="True"/>
+      <property name="Expert" value="False"/>
+    </card>
+    <card name="Batroc" id="6a47d8a8-2c7e-441c-9ff2-a429c0090002" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209002"/>
+      <property name="Position" value="2"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="8"/>
+      <property name="Attack" value="3"/>
+      <property name="Scheme" value="1"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 1&lt;/b&gt;
+&lt;b&gt;When Revealed&lt;/b&gt;: Each player discards the top 5 cards of their deck.
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Batroc with a card you control, choose to either discard the top 3 cards of the encounter deck or place 1 threat on the main scheme.</property>
+      <property name="Stage" value="2"/>
+      <property name="Standard" value="False"/>
+      <property name="Expert" value="True"/>
+    </card>
+    <card name="Mentallo" id="6a47d8a8-2c7e-441c-9ff2-a429c0090003" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209003"/>
+      <property name="Position" value="3"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="7"/>
+      <property name="Attack" value="1"/>
+      <property name="Scheme" value="2"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 2&lt;/b&gt;
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Mentallo with a card you control, choose to either exhaust your identity or place 1 threat on the main scheme.</property>
+      <property name="Quote" value="&quot;Funny how hallucinations can sometimes seem so real.&quot;"/>
+      <property name="Stage" value="1"/>
+      <property name="Standard" value="True"/>
+      <property name="Expert" value="False"/>
+    </card>
+    <card name="Mentallo" id="6a47d8a8-2c7e-441c-9ff2-a429c0090004" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209004"/>
+      <property name="Position" value="4"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="8"/>
+      <property name="Attack" value="2"/>
+      <property name="Scheme" value="2"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 2&lt;/b&gt;
+&lt;b&gt;When Revealed&lt;/b&gt;: Each player exhausts a character they control.
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Mentallo with a card you control, choose to either exhaust your identity or place 1 threat on the main scheme.</property>
+      <property name="Quote" value="&quot;Funny how hallucinations can sometimes seem so real.&quot;"/>
+      <property name="Stage" value="2"/>
+      <property name="Standard" value="False"/>
+      <property name="Expert" value="True"/>
+    </card>
+    <card name="Grey Gargoyle" id="6a47d8a8-2c7e-441c-9ff2-a429c0090005" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209005"/>
+      <property name="Position" value="5"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="7"/>
+      <property name="Attack" value="2"/>
+      <property name="Scheme" value="1"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 3&lt;/b&gt;
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Grey Gargoyle with a card you control, choose to either stun the attacker or place 1 threat on the main scheme.</property>
+      <property name="Quote" value="&quot;Forgive me for not shaking hands, sir…&quot;"/>
+      <property name="Stage" value="1"/>
+      <property name="Standard" value="True"/>
+      <property name="Expert" value="False"/>
+    </card>
+    <card name="Grey Gargoyle" id="6a47d8a8-2c7e-441c-9ff2-a429c0090006" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209006"/>
+      <property name="Position" value="6"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="8"/>
+      <property name="Attack" value="3"/>
+      <property name="Scheme" value="1"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 3&lt;/b&gt;
+&lt;b&gt;When Revealed&lt;/b&gt;: Each player stuns a character they control.
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Grey Gargoyle with a card you control, choose to either stun the attacker or place 1 threat on the main scheme.</property>
+      <property name="Quote" value="&quot;Forgive me for not shaking hands, sir…&quot;"/>
+      <property name="Stage" value="2"/>
+      <property name="Standard" value="False"/>
+      <property name="Expert" value="True"/>
+    </card>
+    <card name="Hydro-Man" id="6a47d8a8-2c7e-441c-9ff2-a429c0090007" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209007"/>
+      <property name="Position" value="7"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="7"/>
+      <property name="Attack" value="2"/>
+      <property name="Scheme" value="1"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 4&lt;/b&gt;
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Hydro-Man with a card you control, choose to either deal 1 damage to each character you control or place 1 threat on the main scheme.</property>
+      <property name="Quote" value="&quot;…all I gotta do is 'tsunami' that stupid wallcrawler…&quot;"/>
+      <property name="Stage" value="1"/>
+      <property name="Standard" value="True"/>
+      <property name="Expert" value="False"/>
+    </card>
+    <card name="Hydro-Man" id="6a47d8a8-2c7e-441c-9ff2-a429c0090008" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209008"/>
+      <property name="Position" value="8"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="8"/>
+      <property name="Attack" value="2"/>
+      <property name="Scheme" value="2"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 4&lt;/b&gt;
+&lt;b&gt;When Revealed&lt;/b&gt;: Deal 1 damage to each friendly character.
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Hydro-Man with a card you control, choose to either deal 1 damage to each character you control or place 1 threat on the main scheme.</property>
+      <property name="Stage" value="2"/>
+      <property name="Standard" value="False"/>
+      <property name="Expert" value="True"/>
+    </card>
+    <card name="Mad Thinker" id="6a47d8a8-2c7e-441c-9ff2-a429c0090009" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209009"/>
+      <property name="Position" value="9"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="7"/>
+      <property name="Attack" value="0"/>
+      <property name="Scheme" value="3"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 5&lt;/b&gt;
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Mad Thinker with a card you control, choose to either place 1 threat on each side scheme or place 1 threat on the main scheme.</property>
+      <property name="Quote" value="&quot;I plan for every eventuality!&quot;"/>
+      <property name="Stage" value="1"/>
+      <property name="Standard" value="True"/>
+      <property name="Expert" value="False"/>
+    </card>
+    <card name="Mad Thinker" id="6a47d8a8-2c7e-441c-9ff2-a429c0090010" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209010"/>
+      <property name="Position" value="10"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="8"/>
+      <property name="Attack" value="1"/>
+      <property name="Scheme" value="3"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 5&lt;/b&gt;
+&lt;b&gt;When Revealed&lt;/b&gt;: Place 1 threat on the main scheme for each enemy in play.
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Mad Thinker with a card you control, choose to either place 1 threat on each side scheme or place 1 threat on the main scheme.</property>
+      <property name="Stage" value="2"/>
+      <property name="Standard" value="False"/>
+      <property name="Expert" value="True"/>
+    </card>
+    <card name="Nekra" id="6a47d8a8-2c7e-441c-9ff2-a429c0090011" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209011"/>
+      <property name="Position" value="11"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="7"/>
+      <property name="Attack" value="2"/>
+      <property name="Scheme" value="1"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 6&lt;/b&gt;
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Nekra with a card you control, choose to either give Nekra 1 facedown boost card or place 1 threat on the main scheme.</property>
+      <property name="Quote" value="&quot;Nekra needs no one's help!!&quot;"/>
+      <property name="Stage" value="1"/>
+      <property name="Standard" value="True"/>
+      <property name="Expert" value="False"/>
+    </card>
+    <card name="Nekra" id="6a47d8a8-2c7e-441c-9ff2-a429c0090012" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209012"/>
+      <property name="Position" value="12"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="8"/>
+      <property name="Attack" value="3"/>
+      <property name="Scheme" value="1"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 6&lt;/b&gt;
+&lt;b&gt;When Revealed&lt;/b&gt;: Give each villain 1 facedown boost card.
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Nekra with a card you control, choose to either give Nekra 1 facedown boost card or place 1 threat on the main scheme.</property>
+      <property name="Stage" value="2"/>
+      <property name="Standard" value="False"/>
+      <property name="Expert" value="True"/>
+    </card>
+    <card name="Vapor" id="6a47d8a8-2c7e-441c-9ff2-a429c0090013" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209013"/>
+      <property name="Position" value="13"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="7"/>
+      <property name="Attack" value="1"/>
+      <property name="Scheme" value="2"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 7&lt;/b&gt;
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Vapor with a card you control, choose to either confuse the attacker or place 1 threat on the main scheme.</property>
+      <property name="Quote" value="&quot;…you cannot strike one whose form you cannot touch!&quot;"/>
+      <property name="Stage" value="1"/>
+      <property name="Standard" value="True"/>
+      <property name="Expert" value="False"/>
+    </card>
+    <card name="Vapor" id="6a47d8a8-2c7e-441c-9ff2-a429c0090014" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209014"/>
+      <property name="Position" value="14"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="8"/>
+      <property name="Attack" value="2"/>
+      <property name="Scheme" value="2"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 7&lt;/b&gt;
+&lt;b&gt;When Revealed&lt;/b&gt;: Each player confuses a character they control.
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Vapor with a card you control, choose to either confuse the attacker or place 1 threat on the main scheme.</property>
+      <property name="Quote" value="&quot;…you cannot strike one whose form you cannot touch!&quot;"/>
+      <property name="Stage" value="2"/>
+      <property name="Standard" value="False"/>
+      <property name="Expert" value="True"/>
+    </card>
+    <card name="Venom" id="6a47d8a8-2c7e-441c-9ff2-a429c0090015" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209015"/>
+      <property name="Position" value="15"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="7"/>
+      <property name="Attack" value="2"/>
+      <property name="Scheme" value="1"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 8&lt;/b&gt;
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Venom with a card you control, choose to either heal 1 damage from him or place 1 threat on the main scheme.</property>
+      <property name="Quote" value="&quot;The Vault can't hold us, punk! We've broken out of here twice already!&quot;"/>
+      <property name="Stage" value="1"/>
+      <property name="Standard" value="True"/>
+      <property name="Expert" value="False"/>
+    </card>
+    <card name="Venom" id="6a47d8a8-2c7e-441c-9ff2-a429c0090016" size="VillainCard">
+      <property name="DefaultSetupPile" value="Villain"/>
+      <property name="CardNumber" value="209016"/>
+      <property name="Position" value="16"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="villain"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="8"/>
+      <property name="Attack" value="2"/>
+      <property name="Scheme" value="2"/>
+      <property name="Unique" value="True"/>
+      <property name="HP_Per_Hero" value="True"/>
+      <property name="Text">&lt;b&gt;Activation Order 8&lt;/b&gt;
+Stalwart. Toughness.
+&lt;b&gt;Forced Response&lt;/b&gt;: After you attack Venom with a card you control, choose to either heal 1 damage from him or place 1 threat on the main scheme.</property>
+      <property name="Quote" value="&quot;The Vault can't hold us, punk! We've broken out of here twice already!&quot;"/>
+      <property name="Stage" value="2"/>
+      <property name="Standard" value="False"/>
+      <property name="Expert" value="True"/>
+    </card>
+    <card name="The Vault Breakout" id="6a47d8a8-2c7e-441c-9ff2-a429c0090017" size="SchemeCard">
+      <property name="DefaultSetupPile" value="Scheme"/>
+      <property name="CardNumber" value="209017a"/>
+      <property name="Position" value="17"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="main_scheme"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="Text">&lt;b&gt;Contents&lt;/b&gt;: All villains (I) &lt;i&gt;(stages (II) instead for the expert mode)&lt;/i&gt;. The Vault and Standard encounter sets. One modular encounter set &lt;i&gt;(Sinister Syndicate)&lt;/i&gt;.
+&lt;b&gt;Setup&lt;/b&gt;: Create the Villain deck &lt;i&gt;(see insert)&lt;/i&gt;. Put The Vault environment into play. Then, place the top 4 villain cards and each player's nemesis ([unique]) minion beneath it facedown. Set the Inspection of the Vault obligation aside, out of play.</property>
+      <property name="Stage" value="1A"/>
+      <alternate name="The Vault Breakout" type="b" size="SchemeCard">
+        <property name="DefaultSetupPile" value="Scheme"/>
+        <property name="CardNumber" value="209017b"/>
+        <property name="Position" value="17"/>
+        <property name="Quantity" value="1"/>
+        <property name="Type" value="main_scheme"/>
+        <property name="Faction" value="encounter"/>
+        <property name="Owner" value="the_vault_by_kajislav"/>
+        <property name="BaseThreat" value="1"/>
+        <property name="EscalationThreat" value="1"/>
+        <property name="Threat" value="6"/>
+        <property name="Text">&lt;b&gt;When Revealed&lt;/b&gt;: Reveal the top card of the villain deck.
+[star] &lt;b&gt;Forced Interrupt&lt;/b&gt;: When this scheme would be completed, instead do each of the following:
+1. Remove all but 1[per_hero] threat from here.
+2. Reveal 1 random villain beneath The Vault.
+3. Reveal Inspection of the Vault.</property>
+        <property name="Stage" value="1B"/>
+      </alternate>
+    </card>
+    <card name="The Vault" id="6a47d8a8-2c7e-441c-9ff2-a429c0090018" size="EncounterCard">
+      <property name="CardNumber" value="209018"/>
+      <property name="Position" value="18"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="environment"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="Unique" value="True"/>
+      <property name="Attribute" value="Location."/>
+      <property name="Text">&lt;b&gt;Forced Response&lt;/b&gt;: After a unique minion ([unique]) is defeated, place it beneath The Vault facedown.
+&lt;b&gt;If no villain is beneath The Vault, the players lose the game.&lt;/b&gt;
+&lt;b&gt;If all the villains are either beneath The Vault or defeated, the players win the game.&lt;/b&gt;</property>
+    </card>
+    <card name="Inspection of the Vault" id="6a47d8a8-2c7e-441c-9ff2-a429c0090019" size="EncounterCard">
+      <property name="CardNumber" value="209019"/>
+      <property name="Position" value="19"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="obligation"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="Text">&lt;b&gt;&lt;i&gt;Give to the first player.&lt;/i&gt;&lt;/b&gt;
+&lt;b&gt;Alter-Ego Action&lt;/b&gt;: Exhaust your identity and spend a [mental] resource → set this card aside, out of play.</property>
+      <property name="Quote" value="&quot;You've got security measures in here that they've given me a stack of books to help me understand.&quot; —Warden"/>
+    </card>
+    <card name="Craven Escape" id="6a47d8a8-2c7e-441c-9ff2-a429c0090020" size="EncounterCard">
+      <property name="CardNumber" value="209020"/>
+      <property name="Position" value="20"/>
+      <property name="Quantity" value="2"/>
+      <property name="Type" value="attachment"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="Boost" value="2"/>
+      <property name="Text">Attach to the villain with the fewest remaining hit points and without another Craven Escape attached. If you cannot, this card gains surge.
+&lt;b&gt;Forced Response&lt;/b&gt;: After the player phase ends, shuffle attached villain into the villain deck.</property>
+      <property name="Quote" value="&quot;How you survived isn't important! That you survived is!&quot; —Venom"/>
+    </card>
+    <card name="Corrupted Guardsman" id="6a47d8a8-2c7e-441c-9ff2-a429c0090021" size="EncounterCard">
+      <property name="CardNumber" value="209021"/>
+      <property name="Position" value="21"/>
+      <property name="Quantity" value="4"/>
+      <property name="Type" value="minion"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="HP" value="4"/>
+      <property name="Attack" value="3"/>
+      <property name="Scheme" value="1"/>
+      <property name="Boost" value="1"/>
+      <property name="Attribute" value="Traitor."/>
+      <property name="Text">Incite 1.
+&lt;b&gt;When Revealed&lt;/b&gt;: If Inspection of the Vault is in play, reveal 1 random minion beneath The Vault. If you cannot, this card gains surge.
+[star] &lt;b&gt;Boost&lt;/b&gt;: Shuffle 1 minion beneath The Vault into the encounter deck.</property>
+    </card>
+    <card name="Burglary" id="6a47d8a8-2c7e-441c-9ff2-a429c0090022" size="SchemeCard">
+      <property name="CardNumber" value="209022"/>
+      <property name="Position" value="22"/>
+      <property name="Quantity" value="2"/>
+      <property name="Type" value="side_scheme"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="Boost" value="2"/>
+      <property name="BaseThreat" value="2"/>
+      <property name="Scheme_Crisis" value="1"/>
+      <property name="Text">&lt;b&gt;When Revealed&lt;/b&gt;: If Inspection of the Vault is in play, place 1[per_hero] additional threat here.
+&lt;b&gt;When Defeated&lt;/b&gt;: Reveal the top card of the villain deck.</property>
+    </card>
+    <card name="Contingency Measures" id="6a47d8a8-2c7e-441c-9ff2-a429c0090023" size="SchemeCard">
+      <property name="CardNumber" value="209023"/>
+      <property name="Position" value="23"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="side_scheme"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="Boost" value="3"/>
+      <property name="BaseThreat" value="2"/>
+      <property name="Text">&lt;b&gt;Forced Interrupt&lt;/b&gt;: When a villain would be defeated, shuffle it into the villain deck instead.
+While Inspection of the Vault is in play, this card gains a hazard icon ([hazard]).</property>
+      <property name="Quote" value="&quot;Since I can't bend you to my will… I'm afraid I will have to break you!&quot; —Senso"/>
+    </card>
+    <card name="Scheming from Within" id="6a47d8a8-2c7e-441c-9ff2-a429c0090024" size="SchemeCard">
+      <property name="CardNumber" value="209024"/>
+      <property name="Position" value="24"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="side_scheme"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="Boost" value="1"/>
+      <property name="BaseThreat" value="2"/>
+      <property name="Scheme_Hazard" value="1"/>
+      <property name="Text">&lt;b&gt;When Revealed&lt;/b&gt;: Place 1 additional threat here for each villain beneath The Vault.
+[star] &lt;b&gt;Boost&lt;/b&gt;: If Inspection of the Vault is in play, this card gets +1 boost icon ([boost]) for each villain beneath The Vault.</property>
+    </card>
+    <card name="Rampage in Public" id="6a47d8a8-2c7e-441c-9ff2-a429c0090025" size="EncounterCard">
+      <property name="CardNumber" value="209025"/>
+      <property name="Position" value="25"/>
+      <property name="Quantity" value="4"/>
+      <property name="Type" value="treachery"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="Boost" value="2"/>
+      <property name="Text" value="&lt;b&gt;When Revealed&lt;/b&gt;: If the number of villains in play is less than the number of players, this card gains surge. Reveal the top card of the villain deck. If you cannot, the villain with the highest activation order value activates against you."/>
+    </card>
+    <card name="Riot in the Vault" id="6a47d8a8-2c7e-441c-9ff2-a429c0090026" size="EncounterCard">
+      <property name="CardNumber" value="209026"/>
+      <property name="Position" value="26"/>
+      <property name="Quantity" value="3"/>
+      <property name="Type" value="treachery"/>
+      <property name="Faction" value="encounter"/>
+      <property name="Owner" value="the_vault_by_kajislav"/>
+      <property name="Boost" value="1"/>
+      <property name="Text">Surge.
+&lt;b&gt;When Revealed&lt;/b&gt;: If Inspection of the Vault is not in play, reveal it. Otherwise, place 1 threat on the main scheme for each Villain beneath The Vault.</property>
+      <property name="Quote" value="&quot;No prison can hold a mind such as mine.&quot; —Mad Thinker"/>
+    </card>
+  </cards>
+</set>

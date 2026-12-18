@@ -474,6 +474,12 @@ def startGame(group = None, x = 0, y = 0):
         remoteCall(p, "shuffle", [p.piles['Deck']])
         remoteCall(p, "drawMany", [p.piles['Deck'], maxHandSize(p) - p_hand_size, True])
         remoteCall(p, "addObligationsToEncounter", [p.piles["Nemesis"]])
+        # The Vault: each player's nemesis minion starts beneath The Vault. Only
+        # the owner's client may move it out of its Nemesis pile, hence the
+        # remoteCall, like the obligations just above.
+        # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
+        if getGlobalVariable("villainSetup") == "The Vault":
+            remoteCall(p, "vaultNemesisMinion", [])
         checkPoolcards(p.piles['Deck'])
     update()
     advanceGame()
@@ -1865,6 +1871,11 @@ def autoCharges(args):
                 lookForToughness(card)
                 placeThreatOnScheme(card)
                 setHPOnCharacter(card)
+                # The Vault: a villain revealed from the villain deck goes to its
+                # board slot (activation order), see vaultVillainSlot() in setup.py.
+                # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
+                if card.Type == "villain" and getGlobalVariable("villainSetup") == "The Vault":
+                    vaultVillainSlot(card)
 
 def magikDeck(args):
     mute()

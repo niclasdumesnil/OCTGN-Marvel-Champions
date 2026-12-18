@@ -63,6 +63,56 @@ def revealFanmadeCardOnSetup(cName, cNumber, cOwner, posX, posY, isAttachment=Fa
     return card[0]
 
 
+# The Vault (by Kajislav): table layout taken from the scenario's own board,
+# squeezed into the upper half of the 800x500 table so the heroes row stays
+# clear. Top-left corners. Top row: one slot per villain, slot N = Activation
+# Order N (Batroc 1 ... Venom 8). Middle row: The Vault. Bottom row: villains
+# beneath The Vault, nemesis minions, main scheme (landscape).
+# Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
+vaultBoard = {
+    'villainX': [-373, -275, -177, -80, 18, 115, 213, 310],
+    'villainY': -248,
+    'vault': (-31, -150),
+    'mainScheme': (224, -40),
+}
+
+
+def vaultVillainSlot(card):
+    """
+    Puts a villain just revealed in The Vault on its own board slot. Each of the
+    eight villains prints "Activation Order N" (1 to 8): that number is its slot
+    in the top row, so villains in play read left to right in activation order.
+    Called from autoCharges() when a villain moves from a pile to the table.
+    Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
+    """
+    order = re.search('Activation Order ([1-8])', card.properties["Text"])
+    if order is None:
+        return
+    slot = int(order.group(1)) - 1
+    card.moveToTable(vaultBoard['villainX'][slot], vaultBoard['villainY'])
+
+
+def vaultNemesisMinion():
+    """
+    The Vault: puts this player's nemesis minion beneath The Vault, facedown
+    (main scheme 1A, Setup: "place the top 4 villain cards and each player's
+    nemesis minion beneath it facedown"). Runs on each player's own client, the
+    only one allowed to move cards out of its Nemesis pile; called through
+    remoteCall() from startGame(), once every hero is loaded.
+    Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
+    """
+    mute()
+    vault = filter(lambda c: c.CardNumber == "209018" or c.Name == "The Vault", table)
+    minions = filter(lambda c: c.Type == "minion", me.piles["Nemesis"])
+    if len(vault) == 0 or len(minions) == 0:
+        return
+    vX, vY = vault[0].position
+    for c in minions:
+        c.moveToTable(vX - 4, vY + 4, True)
+        c.sendToBack()
+    notify("{} places their nemesis minion beneath The Vault.".format(me))
+
+
 def scenarioSetup(group=table, x = 0, y = 0):
     # Global Variables
     gameDifficulty = getGlobalVariable("difficulty")
@@ -915,6 +965,33 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
                     token.setController(p)
         notify("The Big Apple: players start in Midtown. Each player reveals a card from the Leads deck (Side pile).")
 
+    # Titannus (by Kajislav): a villain made of several pieces, in the spirit of
+    # Fin Fang Foom above. Main scheme 1A, Setup: "Put the Titannus's Body
+    # environment into play and attach each Body Part attachment to it, Intact
+    # side faceup." The five Body Parts (Head, two Arms, two Legs) each take
+    # damage and regeneration counters of their own (insert: Titannus's Body), so
+    # none of them is stacked: they draw the giant's silhouette around the Body,
+    # as on the scenario's board - Head on top; Arm, Body, Arm; the two Legs
+    # below, half a card in. Laid out left of the villain, above the heroes row.
+    # Intact is their default face.
+    # Origine : Merlin - scenario Titannus (Kajislav), 2026-10-11.
+    elif vName == 'Titannus':
+        mainSchemeCards = sorted(filter(lambda card: card.Type == "main_scheme", mainSchemeDeck()), key=lambda c: c.Stage)
+        mainSchemeCards[0].moveToTable(tableLocations['mainScheme'][0], tableLocations['mainScheme'][1])
+        villainCards[0].moveToTable(villainX(1, 0), tableLocations['villain'][1])
+        colW = 67
+        rowH = 92
+        bodyX = -260
+        topY = -248
+        revealFanmadeCardOnSetup("Titannus's Body", "209106", "titannus_by_kajislav", bodyX, topY + rowH)
+        # CardNumber order: Head 209107a, Arms 209108a/209109a, Legs 209110a/209111a.
+        slots = [(bodyX, topY),
+                 (bodyX - colW, topY + rowH), (bodyX + colW, topY + rowH),
+                 (bodyX - colW / 2, topY + 2 * rowH), (bodyX + colW / 2, topY + 2 * rowH)]
+        bodyParts = sorted(filter(lambda c: c.Type == "attachment" and c.Owner == "titannus_by_kajislav" and "Body Part" in c.Attribute, encounterDeck()), key=lambda c: c.CardNumber)
+        for idx, c in enumerate(bodyParts[:5]):
+            c.moveToTable(slots[idx][0], slots[idx][1])
+
     # Punishment (MC/DC 2026, The City Never Sleeps): two villains on the table,
     # Punisher and the chosen Underling. Main scheme 1A, Setup: "Find Target Lock
     # and attach to Punisher, Focused side up. Find Justice or Punishment? and
@@ -955,6 +1032,44 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
         if justice is not None:
             justice.alternate = 'b'
         notify("Punishment: Punisher is the active villain. The Underling's hit points are its printed number plus 5 per player (In the Crosshairs).")
+
+    # The Vault (by Kajislav): NO villain starts in play. Main scheme 1A, Setup:
+    # "Create the Villain deck. Put The Vault environment into play. Then, place
+    # the top 4 villain cards and each player's nemesis minion beneath it facedown.
+    # Set the Inspection of the Vault obligation aside, out of play." The villain
+    # deck is the eight villains of the chosen stage, shuffled facedown (insert,
+    # p. 1); the first villain is only revealed by stage 1B. The generic branch
+    # below would put villainCards[0] (Batroc) on the table instead.
+    # "Beneath it" is beneath The Vault card itself: The Vault's own text places a
+    # defeated unique minion there, and the players lose when no villain is left
+    # beneath it. The four villains go under the card, slightly fanned so the
+    # pile shows. Nemesis minions sit in each player's own Nemesis pile, which the
+    # host does not control: each player's client moves its own when the game
+    # starts (vaultNemesisMinion(), called from startGame() in actions.py).
+    # Cards are laid out after the scenario's own board (The Vault Board, by the
+    # author), squeezed above the heroes row: The Vault in the middle row, the
+    # main scheme on the bottom row. The top row (one slot per villain, by
+    # activation order) is filled as villains are revealed - see
+    # vaultVillainSlot().
+    # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
+    elif vName == 'The Vault':
+        mainSchemeCards = sorted(filter(lambda card: card.Type == "main_scheme", mainSchemeDeck()), key=lambda c: c.Stage)
+        mainSchemeCards[0].moveToTable(vaultBoard['mainScheme'][0], vaultBoard['mainScheme'][1])
+        # The villain deck is facedown (insert, p. 1), but the shared Villain pile
+        # is declared visible to all in definition.xml: its top card showed. Same
+        # gesture as Magneto on the Side pile.
+        villainDeck().visibility = "none"
+        shuffle(villainDeck())
+        update()
+        vault = revealFanmadeCardOnSetup("The Vault", "209018", "the_vault_by_kajislav", vaultBoard['vault'][0], vaultBoard['vault'][1])
+        if vault is not None:
+            for i, card in enumerate(list(villainDeck())[:4]):
+                card.moveToTable(vaultBoard['vault'][0] + 4 * (i + 1), vaultBoard['vault'][1] + 4 * (i + 1), True)
+                card.sendToBack()
+        inspection = filter(lambda c: c.CardNumber == "209019" or c.Name == "Inspection of the Vault", encounterDeck())
+        if len(inspection) > 0:
+            inspection[0].moveTo(sideDeck())
+        notify("The Vault: four villains placed beneath The Vault. Nemesis minions join them when the game starts.")
 
     else:
         # If we loaded the encounter deck - add the first villain and main scheme cards to the table
@@ -1608,6 +1723,13 @@ def villainSetup(vName = ''):
     msCardOnTable = sorted(filter(lambda card: card.Type == "main_scheme", table))
     villainEnvCards = sorted(filter(lambda card: card.Type == "environment", encounterDeck()))
     villainAttCards = sorted(filter(lambda card: card.Type == "attachment", encounterDeck()))
+    # A scenario may start with no villain in play (The Vault: the villain deck
+    # stays facedown until main scheme 1B reveals its top card). Every
+    # instruction below is anchored on the villain on the table, and reading
+    # vCardOnTable[0] raised IndexError in the player's face.
+    # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
+    if len(vCardOnTable) == 0:
+        return
     vilX, vilY = vCardOnTable[0].position
     msX, msY = msCardOnTable[0].position
     ssX = msX + 100
