@@ -297,7 +297,36 @@ def initializeGame():
     if table.isTwoSided():
         warning("This game is designed to be played on a single-sided table.\n\nPlease start a new game and make sure the option 'Two Side Table' is disabled.")
     showWelcomeScreen()
+    # Beta only: the build writes scripts/betaTests.py (the tests expected from
+    # testers, taken from nouveautes.json) and registers it in definition.xml.
+    # The official mod has no such file, so the call is a no-op there.
+    # Origine : Merlin - fenetre des tests attendus a l'ouverture de la beta (2026).
+    showBetaTests()
     update()
+
+def showBetaTests():
+    """
+    Lists the tests expected from beta testers, one askChoice per level: the list,
+    then the steps of the chosen test. Shown at every opening of the beta.
+    Origine : Merlin - fenetre des tests attendus a l'ouverture de la beta (2026).
+    """
+    try:
+        tests = betaTests
+    except NameError:
+        return
+    if not tests:
+        return
+    titles = [t['title'] for t in tests]
+    colors = ["#6300a8"] * len(tests)
+    while True:
+        choice = askChoice("BETA - tests expected from you ({})\n\nPick a test to see its steps.".format(len(tests)), titles, colors, ["Close"])
+        if choice <= 0:
+            return
+        t = tests[choice - 1]
+        steps = u"\n".join([u"{}. {}".format(i + 1, s) for i, s in enumerate(t['steps'])])
+        msg = u"{}\n[{} player(s)]\n\nWhy: {}\n\nSteps:\n{}\n\nExpected: {}\n\nReport if: {}".format(
+            t['title'], t['who'], t['why'], steps, t['expected'], t['report'])
+        askChoice(msg, ["Back to the list"], ["#004d99"], ["Close"])
 
 #Triggered event OnLoadDeck
 def deckLoaded(args):
