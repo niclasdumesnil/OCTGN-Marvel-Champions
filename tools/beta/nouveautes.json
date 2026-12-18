@@ -89,7 +89,7 @@
     },
     {
       "id": "jeton-rtl",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Jeton RTL (Riposte, 0 à 10)",
         "texte": "Nouveau jeton « RTL Token (Retaliate, 0-10) » dans Create Special Token : silhouette de Nightcrawler avec la valeur de riposte, réglable avec les flèches de 0 à 10, comme les jetons THW/ATK/DEF."
@@ -403,32 +403,6 @@
         ],
         "attendu": "Shifting Corridors in play with no error, with 10 (all purpose) counters per player (7 in expert). The Special pile holds the 8 shuffled Trap! cards (7 Deadly Contraptions and Whisper in the Dark), none left in the encounter deck. A Dark Protégé is hidden in Side; the other 5 and the other villains' linked cards are in Removed, its 5 linked cards in the encounter deck. A discarded Trap! card goes to Special Discard, any other to the encounter discard. At 2A: Shifting Corridors goes to Removed, the Dark Protégé takes its place, side A with its HP (side B with a Tough status in expert). Heart of Shadow: one Creeping Corruption per player, side A.",
         "signaler_si": "An error at setup, wrong counters, a Trap! card left in the encounter deck or discarded to the wrong pile, the Dark Protégé visible from the start or missing at 2A, a duplicated or missing Creeping Corruption."
-      }
-    },
-    {
-      "id": "jeton-rtl",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Jeton RTL (Riposte, 0 à 10)",
-        "pourquoi": "Nouveau jeton spécial pour suivre une valeur de riposte.",
-        "etapes": [
-          "Clic droit sur la table → Create Special Token → « RTL Token (Retaliate, 0-10) ».",
-          "Monter la valeur avec la flèche haut jusqu'au bout, puis la redescendre jusqu'à 0.",
-          "Le comparer à un jeton THW posé à côté."
-        ],
-        "attendu": "Le jeton apparaît à 0 avec la silhouette de Nightcrawler et le bandeau RTL. La flèche haut monte jusqu'à 10 et s'y arrête, la flèche bas redescend jusqu'à 0. Le bandeau RTL a la même taille que celui du THW.",
-        "signaler_si": "Image manquante ou blanche, valeur bloquée à 9, flèches sans effet, ou bandeau visiblement plus grand ou plus petit que THW."
-      },
-      "en": {
-        "titre": "RTL token (Retaliate, 0 to 10)",
-        "pourquoi": "New special token to track a Retaliate value.",
-        "etapes": [
-          "Right-click the table → Create Special Token → \"RTL Token (Retaliate, 0-10)\".",
-          "Raise the value with the up arrow as far as it goes, then lower it back to 0.",
-          "Compare it with a THW token next to it."
-        ],
-        "attendu": "The token appears at 0 with the Nightcrawler silhouette and the RTL band. The up arrow goes up to 10 and stops there, the down arrow goes back to 0. The RTL band is the same size as the THW one.",
-        "signaler_si": "Missing or blank image, value stuck at 9, arrows doing nothing, or a band visibly larger or smaller than THW's."
       }
     }
   ]
