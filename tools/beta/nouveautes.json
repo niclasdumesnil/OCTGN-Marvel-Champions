@@ -77,7 +77,7 @@
     },
     {
       "id": "defausser-jusqu-a-un-sbire",
-      "statut": "a_proposer",
+      "statut": "en_test",
       "fr": {
         "titre": "Défausser jusqu'à un sbire (Ctrl+M)",
         "texte": "Nouvelle action « Discard Until a Minion » (Ctrl+M) sur le deck rencontre : les cartes du dessus partent dans la défausse une à une jusqu'au premier sbire, qui reste dans la défausse. Si le deck s'épuise avant, aucun sbire n'est défaussé : le deck est reconstitué avec la défausse (rappel du jeton d'accélération) et la recherche s'arrête là."
@@ -523,6 +523,34 @@
         ],
         "attendu": "Each double-click puts the top card of the trap deck faceup to the right of Trap Deck (the second one a little lower) and the log names it; the Special pile loses one card each time. The discarded trap goes to the Special Discard pile. At stage 2A, Trap Deck leaves the table with Shifting Corridors. Empty deck: a message says so.",
         "signaler_si": "Trap Deck card missing, without image or misplaced, double-click doing nothing, a trap placed facedown or on top of another trap, or a Python error message."
+      }
+    },
+    {
+      "id": "controle-piles-multijoueur",
+      "joueurs": "2+",
+      "fr": {
+        "titre": "À deux : Ctrl+M, Ctrl+Shift+N et Trap Deck par le joueur qui ne contrôle pas la pile",
+        "pourquoi": "OCTGN refuse de sortir une carte d'une pile ou de la mélanger quand on ne la contrôle pas. Ces trois actions passent maintenant la main au contrôleur de la pile.",
+        "etapes": [
+          "Partie à deux : J1 héberge, J2 joue Elektra.",
+          "J2 : Ctrl+M sur le deck rencontre.",
+          "J1 : Ctrl+Shift+N sur la pile Special d'Elektra (onglet de J2) ; puis J2 le fait sur sa propre pile.",
+          "Scénario Shadow Labyrinth : J2 double-clique sur la carte Trap Deck."
+        ],
+        "attendu": "Les trois actions aboutissent quel que soit le joueur, et le journal nomme celui qui a déclenché. Après Ctrl+Shift+N, le deck rencontre est bien mélangé : sa carte du dessus n'est pas forcément la Ninja (vérifier avec Ctrl+M ou en regardant le deck en fin de test).",
+        "signaler_si": "Rien ne bouge, un message « Can't move … / Can't shuffle … because they don't control it », la carte Ninja reste sur le dessus du deck rencontre, ou le journal nomme le mauvais joueur."
+      },
+      "en": {
+        "titre": "Two players: Ctrl+M, Ctrl+Shift+N and Trap Deck by the player who does not control the pile",
+        "pourquoi": "OCTGN refuses to take a card out of a pile or shuffle it when you do not control it. These three actions now hand the work to the pile's controller.",
+        "etapes": [
+          "Two-player game: P1 hosts, P2 plays Elektra.",
+          "P2: Ctrl+M on the encounter deck.",
+          "P1: Ctrl+Shift+N on Elektra's Special pile (P2's tab); then P2 does it on their own pile.",
+          "Shadow Labyrinth scenario: P2 double-clicks the Trap Deck card."
+        ],
+        "attendu": "All three actions work whoever triggers them, and the log names that player. After Ctrl+Shift+N the encounter deck is really shuffled: its top card is not necessarily the Ninja (check with Ctrl+M or by looking at the deck at the end of the test).",
+        "signaler_si": "Nothing moves, a \"Can't move … / Can't shuffle … because they don't control it\" message, the Ninja card stays on top of the encounter deck, or the log names the wrong player."
       }
     }
   ]

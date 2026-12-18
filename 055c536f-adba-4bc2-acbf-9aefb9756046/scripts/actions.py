@@ -1245,7 +1245,7 @@ def createSpecialToken(tokenName, x, y):
 # Origine : Merlin - deck Piege de Shadow Labyrinth (2026-12-18).
 trapDeckCardId = "5c1e7a2b-3d4f-4b8e-9a61-7d2f0c3e8b45"
 
-def revealTrap(card, x = 0, y = 0):
+def revealTrap(card, x = 0, y = 0, who = None):
     """Reveals the top card of the trap deck (shared Special pile) next to the
     Trap Deck card, as Shifting Corridors asks: "remove 1 passage counter from
     it and reveal the top card of the trap deck instead". The passage counter
@@ -1255,7 +1255,17 @@ def revealTrap(card, x = 0, y = 0):
     Origine : Merlin - deck Piege de Shadow Labyrinth (2026-12-18).
     """
     mute()
+    if who is None:
+        who = me
     deck = specialDeck()
+    # OCTGN only lets the player who controls a pile take cards out of it or
+    # shuffle it; a shared pile is controlled by one player (the host unless
+    # handed over). Whoever triggers this, the pile's controller does the move
+    # and the log names the player who asked.
+    # Origine : Merlin - controle des piles en multijoueur (2026-12-18).
+    if deck.controller != me:
+        remoteCall(deck.controller, "revealTrap", [card, 0, 0, who])
+        return
     if len(deck) == 0:
         notify("The trap deck is empty: no trap to reveal.")
         return
@@ -1265,7 +1275,7 @@ def revealTrap(card, x = 0, y = 0):
     while len([c for c in table if c.position == (tx, ty)]) > 0:
         ty += 20
     trap.moveToTable(tx, ty)
-    notify("{} reveals a trap: {}.".format(me, trap))
+    notify("{} reveals a trap: {}.".format(who, trap))
 
 def createTokenTHW(group=None, x=0, y=0): createSpecialToken("THW", x, y)
 def createTokenATK(group=None, x=0, y=0): createSpecialToken("ATK", x, y)
@@ -1559,7 +1569,7 @@ def heroSideDeckHome(card):
             return (c.controller, "Special")
     return None
 
-def shuffleNinjaIntoEncounter(group, x = 0, y = 0):
+def shuffleNinjaIntoEncounter(group, x = 0, y = 0, who = None):
     """Shuffles the top card of Elektra's Ninja deck into the encounter deck.
 
     Several Elektra cards read "shuffle a Ninja card into the encounter deck":
@@ -1570,16 +1580,31 @@ def shuffleNinjaIntoEncounter(group, x = 0, y = 0):
     Origine : Merlin - deck Ninja d'Elektra, Ctrl+Shift+N (2026-12-18).
     """
     mute()
+    if who is None:
+        who = me
+    # OCTGN only lets the player who controls a pile take cards out of it or
+    # shuffle it; a shared pile is controlled by one player (the host unless
+    # handed over). Whoever triggers this, the pile's controller does the move
+    # and the log names the player who asked.
+    # Origine : Merlin - controle des piles en multijoueur (2026-12-18).
+    # Two piles here: the Ninja deck (its hero's player) gives the card, the
+    # encounter deck (shared) is shuffled by its own controller.
+    if group.controller != me:
+        remoteCall(group.controller, "shuffleNinjaIntoEncounter", [group, 0, 0, who])
+        return
     if len(group) == 0:
-        whisper("{} is empty.".format(group.name))
+        notify("{} is empty: no Ninja card to shuffle.".format(group.name))
         return
     card = group.top()
     if card.Owner != 'ninja_by_ffg':
-        whisper("The top card of {} is not a Ninja card: nothing shuffled.".format(group.name))
+        notify("The top card of {} is not a Ninja card: nothing shuffled.".format(group.name))
         return
     card.moveTo(encounterDeck())
-    shuffle(encounterDeck())
-    notify("{} shuffles a Ninja card into the encounter deck.".format(me))
+    if encounterDeck().controller != me:
+        remoteCall(encounterDeck().controller, "shuffle", [encounterDeck(), 0, 0, True])
+    else:
+        shuffle(encounterDeck(), silence = True)
+    notify("{} shuffles a Ninja card into the encounter deck.".format(who))
 
 def isHeroSideDeckCard(cards, x = 0, y = 0):
     """Menu filter: every selected card belongs to a hero side deck.
@@ -1717,7 +1742,7 @@ def drawUnrevealed(group=None, x=0, y=0):
     notify("{} draws an unrevealed card from the {}.".format(me, group.name))
     return card
 
-def discardUntilMinion(group=None, x=0, y=0):
+def discardUntilMinion(group=None, x=0, y=0, who=None):
     """Discards cards from the top of the encounter deck until a minion is
     discarded, and returns that minion (left in the encounter discard pile:
     what happens next depends on the card asking for it).
@@ -1731,7 +1756,17 @@ def discardUntilMinion(group=None, x=0, y=0):
     Origine : Merlin - menu de la pile Encounter, 2026-12-18.
     """
     mute()
+    if who is None:
+        who = me
     deck = encounterDeck()
+    # OCTGN only lets the player who controls a pile take cards out of it or
+    # shuffle it; a shared pile is controlled by one player (the host unless
+    # handed over). Whoever triggers this, the pile's controller does the move
+    # and the log names the player who asked.
+    # Origine : Merlin - controle des piles en multijoueur (2026-12-18).
+    if deck.controller != me:
+        remoteCall(deck.controller, "discardUntilMinion", [None, 0, 0, who])
+        return None
     discarded = []
     while len(deck) > 0:
         card = deck[0]
@@ -1740,11 +1775,11 @@ def discardUntilMinion(group=None, x=0, y=0):
         if card.Type == "minion":
             others = [c.name for c in discarded[:-1]]
             if len(others) > 0:
-                notify("{} discards {} from the encounter deck until a minion is discarded: {}.".format(me, ", ".join(others), card))
+                notify("{} discards {} from the encounter deck until a minion is discarded: {}.".format(who, ", ".join(others), card))
             else:
-                notify("{} discards {} from the encounter deck: a minion at once.".format(me, card))
+                notify("{} discards {} from the encounter deck: a minion at once.".format(who, card))
             return card
-    notify("{} discards {} card(s): the encounter deck is empty, no minion was discarded.".format(me, len(discarded)))
+    notify("{} discards {} card(s): the encounter deck is empty, no minion was discarded.".format(who, len(discarded)))
     if len(encounterDiscardDeck()) > 0:
         notifyBar("#FF0000", "Encounter pile is empty.")
         shuffleDiscardIntoDeck(encounterDiscardDeck())
