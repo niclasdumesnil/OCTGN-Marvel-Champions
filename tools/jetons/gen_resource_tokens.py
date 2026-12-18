@@ -15,7 +15,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 SIZE = 300
-FONTS = 'C:/OS-Merlin/projets/mc4db-2.0/react-src/public/fonts'
+FONTS = 'C:/OS-Merlin/projets/marvel-champions/mc4db-2.0/react-src/public/fonts'
 ICONS = os.path.join(FONTS, 'ChampionsIcons.ttf')
 NUMFONT = os.path.join(FONTS, 'Futura Extra Bold.otf')
 
