@@ -2,13 +2,13 @@
 """Generateur des jetons RTL (Retaliate / Riposte), 0-10.
 
 Meme bandeau noir que les jetons THW/ATK/DEF/REC (repris du PNG THW, texte
-repeint), une silhouette de Nightcrawler a la place de l'etoile bleue, la
+repeint), une silhouette de Nightcrawler sur l'etoile du THW en noir, la
 valeur posee dessus (blanc cerne de noir, incline comme les chiffres THW).
 Sortie : ./riposte_tokens/ (apercu.png + une image par valeur).
 Origine : Merlin - jeton Riposte (2026-12-18).
 """
 import os, sys
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -25,9 +25,26 @@ def silhouette():
     im.putalpha(alpha)
     return im.crop(alpha.getbbox())
 
+def burst(base):
+    """The THW burst, recoloured: same shape and black outline, near-black
+    fill, grey rim (variant B chosen by Merlin, 2026-12-18). The shape is the
+    THW alpha above the band, so the digit printed on it is gone.
+    """
+    a = base.split()[3].point(lambda v: 255 if v > 40 else 0)
+    mask = Image.new('L', base.size, 0)
+    mask.paste(a.crop((0, 0, 300, BAND_TOP)), (0, 0))
+    blob = mask.copy()
+    ImageDraw.floodfill(blob, (150, 120), 128)  # main burst only, not the speed lines
+    main = blob.point(lambda v: 255 if v == 128 else 0)
+    im = Image.new('RGBA', base.size, (0, 0, 0, 0))
+    im.paste((0, 0, 0, 255), (0, 0), mask)
+    im.paste((75, 75, 75, 255), (0, 0), main.filter(ImageFilter.MinFilter(7)))
+    im.paste((22, 22, 22, 255), (0, 0), main.filter(ImageFilter.MinFilter(15)))
+    return im
+
 def token(v, sil):
     base = Image.open(THW).convert('RGBA')
-    im = Image.new('RGBA', base.size, (0, 0, 0, 0))
+    im = burst(base)
     band = base.crop((0, BAND_TOP, 300, 300))
     im.paste(band, (0, BAND_TOP), band)
     d = ImageDraw.Draw(im)
@@ -53,7 +70,12 @@ def token(v, sil):
         x += (bx[2] - bx[0]) + gap
     s = sil.copy()
     s.thumbnail((286, 200), Image.LANCZOS)
-    im.paste(s, ((300 - s.size[0]) // 2, 212 - s.size[1]), s)
+    pos = ((300 - s.size[0]) // 2, 212 - s.size[1])
+    # Thin grey outline so the black silhouette reads on the dark burst.
+    halo = Image.new('RGBA', s.size, (150, 150, 150, 255))
+    halo.putalpha(s.split()[3].filter(ImageFilter.MaxFilter(5)))
+    im.paste(halo, pos, halo)
+    im.paste(s, pos, s)
     fd = ImageFont.truetype(FONT, 110 if v < 10 else 92)
     layer = Image.new('RGBA', (300, 300), (0, 0, 0, 0))
     ImageDraw.Draw(layer).text((158, 118), str(v), font=fd, fill=(255, 255, 255, 255),
