@@ -49,6 +49,22 @@
 			<alternate name="REC Token (8)" size="StatToken" type="i"><property name="Type" value="stat_token" /></alternate>
 			<alternate name="REC Token (9)" size="StatToken" type="j"><property name="Type" value="stat_token" /></alternate>
 		</card>
+		<!-- RTL (Retaliate / Riposte) token, 0-10: Nightcrawler silhouette, value on it.
+		     Own type retaliate_token so the arrows go up to 10 (stat tokens stop at 9).
+		     Origine : Merlin - jeton Riposte (2026-12-18). -->
+		<card id="044171b2-fb85-447f-ba15-40627d745780" name="RTL Token (0)" size="StatToken">
+			<property name="Type" value="retaliate_token" />
+			<alternate name="RTL Token (1)" size="StatToken" type="b"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (2)" size="StatToken" type="c"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (3)" size="StatToken" type="d"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (4)" size="StatToken" type="e"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (5)" size="StatToken" type="f"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (6)" size="StatToken" type="g"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (7)" size="StatToken" type="h"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (8)" size="StatToken" type="i"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (9)" size="StatToken" type="j"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (10)" size="StatToken" type="k"><property name="Type" value="retaliate_token" /></alternate>
+		</card>
 		<card id="d3fbea46-7db1-4fc5-98da-acbe91fe7a36" name="SCH Token (0)" size="StatToken">
 			<property name="Type" value="stat_token" />
 			<alternate name="SCH Token (1)" size="StatToken" type="b"><property name="Type" value="stat_token" /></alternate>

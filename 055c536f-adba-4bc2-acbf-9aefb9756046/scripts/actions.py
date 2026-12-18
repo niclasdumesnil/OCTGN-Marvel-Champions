@@ -1003,6 +1003,10 @@ statTokenIds = {
     # alternate-as-value grammar, so no other code needs to know about it.
     # Origine : Merlin - jeton SCH demande a l'instar de THW/ATK/DEF (2026-11-07).
     "SCH": "d3fbea46-7db1-4fc5-98da-acbe91fe7a36",
+    # RTL (Retaliate / Riposte) token, 0-10, Nightcrawler silhouette. Its own
+    # type, retaliate_token, lets the arrows reach 10 (see valueTokenMax).
+    # Origine : Merlin - jeton Riposte (2026-12-18).
+    "RTL": "044171b2-fb85-447f-ba15-40627d745780",
     # BUF (boost) token: two-tone blue/red, ONE shared value 0-9. Tracks a stat
     # boost on an ally (THW/ATK) or a minion (SCH/ATK); the blue half is THW or
     # SCH depending on the target, so a single token serves both.
@@ -1056,6 +1060,9 @@ valueTokenMax = {
     'stat_token': 9,
     'clock_token': 6,
     'resource_token': 5,
+    # RTL token: Retaliate values go up to 10. Same letter faces as the stat
+    # tokens ("b".."k" = 1..10). Origine : Merlin - jeton Riposte (2026-12-18).
+    'retaliate_token': 10,
 }
 
 def isStatToken(cards, x = 0, y = 0):
@@ -1079,7 +1086,8 @@ def isChecklistToken(cards, x = 0, y = 0):
 
 def isSpecialToken(cards, x = 0, y = 0):
     for c in cards:
-        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter'):
+        # retaliate_token: RTL token. Origine : Merlin - jeton Riposte (2026-12-18).
+        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter', 'retaliate_token'):
             return False
     return True
 
@@ -1214,6 +1222,8 @@ def createTokenREC(group=None, x=0, y=0): createSpecialToken("REC", x, y)
 def createTokenSCH(group=None, x=0, y=0): createSpecialToken("SCH", x, y)
 # Origine : Merlin - jeton BUF de boost bicolore (2026-11-07), voir statTokenIds.
 def createTokenBUF(group=None, x=0, y=0): createSpecialToken("BUF", x, y)
+# Origine : Merlin - jeton Riposte (2026-12-18), voir statTokenIds.
+def createTokenRTL(group=None, x=0, y=0): createSpecialToken("RTL", x, y)
 # Origine : Merlin - compteur de manigances annexes (2026-11-07), voir victoryCounterId.
 def createTokenVictory(group=None, x=0, y=0): createSpecialToken("Side Schemes in Victory", x, y)
 def createTokenClock(group=None, x=0, y=0): createSpecialToken("Action Clock", x, y)

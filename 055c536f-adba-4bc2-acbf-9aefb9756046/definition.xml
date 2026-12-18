@@ -195,6 +195,8 @@
             <!-- Boost token (blue THW-or-SCH / red ATK, one shared value): allies
                  boost THW/ATK, minions SCH/ATK. Origine : Merlin - 2026-11-07. -->
             <groupaction menu="BUF Token (Boost: THW or SCH / ATK)" default="False" execute="createTokenBUF" />
+            <!-- RTL (Retaliate / Riposte) token, 0-10. Origine : Merlin - jeton Riposte (2026-12-18). -->
+            <groupaction menu="RTL Token (Retaliate, 0-10)" default="False" execute="createTokenRTL" />
             <!-- Automatic counter of side schemes in the Victory Display.
                  Origine : Merlin - 2026-11-07. -->
             <groupaction menu="Side Schemes in Victory (auto)" default="False" execute="createTokenVictory" />
