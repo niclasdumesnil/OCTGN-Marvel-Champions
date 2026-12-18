@@ -200,5 +200,8 @@
 			<alternate name="Position Token (P3)" size="StatToken" type="c"><property name="Type" value="position_token" /></alternate>
 			<alternate name="Position Token (P4)" size="StatToken" type="d"><property name="Type" value="position_token" /></alternate>
 		</card>
+		<card id="5c1e7a2b-3d4f-4b8e-9a61-7d2f0c3e8b45" name="Trap Deck" size="TrapDeckCard">
+			<property name="Type" value="trap_deck" />
+		</card>
 	</cards>
 </set>

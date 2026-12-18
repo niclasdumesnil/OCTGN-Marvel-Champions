@@ -706,6 +706,10 @@ def scenarioSetup(group=table, x = 0, y = 0):
         corridors = filter(lambda c: c.CardNumber == "65037", villainCards)
         if len(corridors) > 0:
             corridors[0].moveToTable(villainX(1, 0), tableLocations['villain'][1])
+        # Trap Deck card under Shifting Corridors: double-click it to reveal
+        # the top card of the trap deck (see revealTrap, actions.py).
+        # Origine : Merlin - deck Piege de Shadow Labyrinth (2026-12-18).
+        table.create(trapDeckCardId, villainX(1, 0), tableLocations['villain'][1] + 92, 1, True)
         chosen = darkProtegeSetup(villainCards)
         if chosen is not None:
             chosen.moveTo(sideDeck())
@@ -1292,6 +1296,10 @@ def nextSchemeStageSetup(vName = None):
             vX, vY = villainX(1, 0), tableLocations['villain'][1]
             for c in filter(lambda c: c.CardNumber == "65037", table):
                 vX, vY = c.position
+                c.moveTo(removedFromGameDeck())
+            # The Trap Deck card goes with Shifting Corridors.
+            # Origine : Merlin - deck Piege de Shadow Labyrinth (2026-12-18).
+            for c in filter(lambda c: c.Type == "trap_deck", table):
                 c.moveTo(removedFromGameDeck())
             protege = filter(lambda c: c.Owner == 'dark_protege' and c.Type == "villain", table)
             protege.extend(filter(lambda c: c.Owner == 'dark_protege' and c.Type == "villain", sideDeck()))

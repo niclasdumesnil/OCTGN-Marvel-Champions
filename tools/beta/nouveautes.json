@@ -122,6 +122,18 @@
         "titre": "Ctrl+Shift+N: a Ninja card into the encounter deck",
         "texte": "New \"Shuffle a Ninja Card into the Encounter Deck\" action (Ctrl+Shift+N) on Elektra's Ninja deck (Special pile): the top card goes into the encounter deck, which is shuffled; its name stays secret."
       }
+    },
+    {
+      "id": "trap-deck",
+      "statut": "en_test",
+      "fr": {
+        "titre": "Shadow Labyrinth : carte Trap Deck",
+        "texte": "Une carte « Trap Deck » est posée sous Shifting Corridors à la mise en place ; un double clic dessus révèle la carte du dessus du deck Piège juste à côté."
+      },
+      "en": {
+        "titre": "Shadow Labyrinth: Trap Deck card",
+        "texte": "A \"Trap Deck\" card is set under Shifting Corridors during setup; double-clicking it reveals the top card of the trap deck right beside it."
+      }
     }
   ],
   "tests": [
@@ -481,6 +493,36 @@
         ],
         "attendu": "The Ninja deck loses one card, the encounter deck gains one and is shuffled; the log says a Ninja card was shuffled without naming it. With Doctor Strange nothing moves and a private message says why.",
         "signaler_si": "The card goes elsewhere, its name shows in the log, the encounter deck is not shuffled, a non-Ninja card goes into the encounter deck, or a Python error message shows."
+      }
+    },
+    {
+      "id": "trap-deck",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Shadow Labyrinth : carte Trap Deck",
+        "pourquoi": "Révéler un piège demandait d'aller chercher la pile Special.",
+        "etapes": [
+          "Lancer le scénario Shadow Labyrinth.",
+          "Vérifier la carte « Trap Deck » sous Shifting Corridors.",
+          "Double-cliquer dessus deux fois.",
+          "Défausser un des pièges révélés (Suppr).",
+          "Passer à l'étape 2A (Chamber of Vile Secrets)."
+        ],
+        "attendu": "Chaque double clic pose la carte du dessus du deck Piège face visible à droite de Trap Deck (la seconde un peu plus bas) et le journal la nomme ; la pile Special perd une carte à chaque fois. Le piège défaussé part dans la pile Special Discard. À l'étape 2A, Trap Deck quitte la table avec Shifting Corridors. Deck vide : un message le dit.",
+        "signaler_si": "Carte Trap Deck absente, sans image ou mal placée, double clic sans effet, piège posé face cachée ou sur un autre piège, ou un message d'erreur Python."
+      },
+      "en": {
+        "titre": "Shadow Labyrinth: Trap Deck card",
+        "pourquoi": "Revealing a trap meant digging into the Special pile.",
+        "etapes": [
+          "Start the Shadow Labyrinth scenario.",
+          "Check the \"Trap Deck\" card under Shifting Corridors.",
+          "Double-click it twice.",
+          "Discard one of the revealed traps (Del).",
+          "Advance to stage 2A (Chamber of Vile Secrets)."
+        ],
+        "attendu": "Each double-click puts the top card of the trap deck faceup to the right of Trap Deck (the second one a little lower) and the log names it; the Special pile loses one card each time. The discarded trap goes to the Special Discard pile. At stage 2A, Trap Deck leaves the table with Shifting Corridors. Empty deck: a message says so.",
+        "signaler_si": "Trap Deck card missing, without image or misplaced, double-click doing nothing, a trap placed facedown or on top of another trap, or a Python error message."
       }
     }
   ]

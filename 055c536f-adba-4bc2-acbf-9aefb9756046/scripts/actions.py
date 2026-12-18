@@ -406,6 +406,11 @@ def defaultCardAction(args):
         if isSpecialToken([args.card]):
             resetSpecialToken(args.card)
             return
+        # Shadow Labyrinth's Trap Deck card: double-click reveals a trap.
+        # Origine : Merlin - deck Piege de Shadow Labyrinth (2026-12-18).
+        if args.card.Type == "trap_deck":
+            revealTrap(args.card)
+            return
         if not args.card.isFaceUp or isScheme([args.card]):
              remoteCall(args.card.controller, "revealHide", args.card)
         else:
@@ -1235,6 +1240,32 @@ def createSpecialToken(tokenName, x, y):
     if tokenName == "Side Schemes in Victory":
         refreshVictoryCounters()
     notify("{} creates a {} token.".format(me, tokenName))
+
+# Shadow Labyrinth's Trap Deck card (Stat_Tokens set, size TrapDeckCard).
+# Origine : Merlin - deck Piege de Shadow Labyrinth (2026-12-18).
+trapDeckCardId = "5c1e7a2b-3d4f-4b8e-9a61-7d2f0c3e8b45"
+
+def revealTrap(card, x = 0, y = 0):
+    """Reveals the top card of the trap deck (shared Special pile) next to the
+    Trap Deck card, as Shifting Corridors asks: "remove 1 passage counter from
+    it and reveal the top card of the trap deck instead". The passage counter
+    is left to the players. Each new trap lands a little lower, so that
+    several revealed traps stay readable. The trap deck discard is handled by
+    discard() (Special Discard pile).
+    Origine : Merlin - deck Piege de Shadow Labyrinth (2026-12-18).
+    """
+    mute()
+    deck = specialDeck()
+    if len(deck) == 0:
+        notify("The trap deck is empty: no trap to reveal.")
+        return
+    trap = deck.top()
+    cx, cy = card.position
+    tx, ty = cx + 70, cy
+    while len([c for c in table if c.position == (tx, ty)]) > 0:
+        ty += 20
+    trap.moveToTable(tx, ty)
+    notify("{} reveals a trap: {}.".format(me, trap))
 
 def createTokenTHW(group=None, x=0, y=0): createSpecialToken("THW", x, y)
 def createTokenATK(group=None, x=0, y=0): createSpecialToken("ATK", x, y)
