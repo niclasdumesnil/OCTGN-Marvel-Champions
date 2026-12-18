@@ -222,6 +222,32 @@
         "attendu": "The Gardener: Ship Command II (the Milano in play for the first player), 8 Flora Sapling shuffled in the Special pile, 28 cards in Campaign. Warbringer: Heavy Cannon and Hyper Thrusters in Special. The Magus: 4 modulars to choose, the 4 recommended ones offered. Nova Prime: Nova Helmet in play, nemesis loaded.",
         "signaler_si": "A different number of cards, a card in the wrong pile, or a missing image."
       }
+    },
+    {
+      "id": "iron-fist-regenere",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Iron Fist (pack officiel) : deck, némésis et images",
+        "pourquoi": "Le set a été régénéré avec les identifiants définitifs de Marvel CDB : 30 cartes ont changé d'identifiant, et les images EN et FR sont nouvelles.",
+        "etapes": [
+          "Installer le pack d'images Iron Fist (EN ou FR) depuis le hub.",
+          "« Load Hero » → Iron Fist (liste officielle, pas la liste fanmade).",
+          "Ouvrir le deck et la pile Nemesis."
+        ],
+        "attendu": "Iron Fist apparaît dans « Load Hero ». Son identité et ses cartes de deck s'affichent avec leur image, dans la langue du pack installé, y compris Helpful Bystander, Luke Cage et les deux cartes à illustration alternative. La némésis (Steel Serpent, Davos, Crane Daughter) est chargée.",
+        "signaler_si": "Une carte sans image, une image dans la mauvaise langue, Iron Fist absent de « Load Hero » ou présent dans la liste fanmade."
+      },
+      "en": {
+        "titre": "Iron Fist (official pack): deck, nemesis and images",
+        "pourquoi": "The set was regenerated with Marvel CDB's final ids: 30 cards changed id, and the EN and FR images are new.",
+        "etapes": [
+          "Install the Iron Fist image pack (EN or FR) from the hub.",
+          "\"Load Hero\" → Iron Fist (official list, not the fan-made one).",
+          "Open the deck and the Nemesis pile."
+        ],
+        "attendu": "Iron Fist shows in \"Load Hero\". Its identity and deck cards show their image, in the installed pack's language, Helpful Bystander, Luke Cage and the two alternate-art cards included. The nemesis (Steel Serpent, Davos, Crane Daughter) is loaded.",
+        "signaler_si": "A card without image, an image in the wrong language, Iron Fist missing from \"Load Hero\" or listed among fan-made heroes."
+      }
     }
   ]
 }
