@@ -77,7 +77,7 @@
     },
     {
       "id": "defausser-jusqu-a-un-sbire",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Défausser jusqu'à un sbire (Ctrl+M)",
         "texte": "Nouvelle action « Discard Until a Minion » (Ctrl+M) sur le deck rencontre : les cartes du dessus partent dans la défausse une à une jusqu'au premier sbire, qui reste dans la défausse. Si le deck s'épuise avant, aucun sbire n'est défaussé : le deck est reconstitué avec la défausse (rappel du jeton d'accélération) et la recherche s'arrête là."
@@ -342,36 +342,6 @@
       }
     },
     {
-      "id": "shadowland-heart-of-shadow",
-      "joueurs": "1+ (2 conseillé)",
-      "fr": {
-        "titre": "Shadowland : scénario Heart of Shadow (Krahllak)",
-        "pourquoi": "Nouveau pack officiel Shadowland, scénario 1 sur 3 (Heart of Shadow). Mise en place nouvelle : une Creeping Corruption par joueur, chargée dans la pile Side puis posée une seule fois ; la manigance passe en 2A quand Krahllak est vaincu.",
-        "etapes": [
-          "Installer les images Shadowland (EN ou FR) depuis le hub.",
-          "Charger son héros, puis « Load Villain » → Heart of Shadow, en standard, avec Ninja Swarm.",
-          "Regarder la table, la pile Side et le deck rencontre.",
-          "Vaincre Krahllak I (« Next Villain »), puis regarder de nouveau les Creeping Corruption.",
-          "Recommencer en expert, à deux joueurs si possible."
-        ],
-        "attendu": "Krahllak I et Dark Invitation en jeu (Krahllak II en expert). Chaque joueur a une Creeping Corruption au-dessus de son identité, sous son contrôle, côté Setup ; les copies en trop sont dans la pile Side, aucune dans le deck rencontre. Quand Krahllak est vaincu, le stade suivant arrive et Dark Invitation passe à Beast Be Praised (2A). Toutes les cartes ont leur image.",
-        "signaler_si": "Pas de Creeping Corruption, une Creeping Corruption au mauvais joueur, restée dans le deck rencontre ou reposée en double quand Krahllak change de stade, manigance qui n'avance pas à la défaite de Krahllak, carte sans image, ou « Dark Protégé » proposé comme scénario."
-      },
-      "en": {
-        "titre": "Shadowland: Heart of Shadow scenario (Krahllak)",
-        "pourquoi": "New official Shadowland pack, scenario 1 of 3 (Heart of Shadow). New setup: one Creeping Corruption per player, loaded into the Side pile then put into play only once; the main scheme moves to 2A when Krahllak is defeated.",
-        "etapes": [
-          "Install the Shadowland images (EN or FR) from the hub.",
-          "Load your hero, then \"Load Villain\" → Heart of Shadow, standard, with Ninja Swarm.",
-          "Look at the table, the Side pile and the encounter deck.",
-          "Defeat Krahllak I (\"Next Villain\"), then look at the Creeping Corruptions again.",
-          "Do it again in expert, with two players if possible."
-        ],
-        "attendu": "Krahllak I and Dark Invitation in play (Krahllak II in expert). Each player has a Creeping Corruption above their identity, under their control, Setup side up; the spare copies are in the Side pile, none in the encounter deck. When Krahllak is defeated, the next stage comes in and Dark Invitation moves to Beast Be Praised (2A). Every card has its image.",
-        "signaler_si": "No Creeping Corruption, one under the wrong player, left in the encounter deck or put into play a second time when Krahllak changes stage, a main scheme that does not advance on Krahllak's defeat, a card without image, or \"Dark Protégé\" offered as a scenario."
-      }
-    },
-    {
       "id": "shadowland-shadows-in-the-night",
       "joueurs": "1+",
       "fr": {
@@ -401,32 +371,6 @@
         ],
         "attendu": "One of the six Dark Protégés, side A, with 15 HP per player (18 per player in expert). Two \"The Streets Below\" environments in play (Villain Position and Hero Position). The encounter deck holds the 5 Dark Protégé cards linked to the drawn villain; the other 5 villains and linked cards are in Removed. First defeat: the villain flips to side B with 18 HP per player (21 in expert) and a Tough status (Toughness), the Villain Position environment flips to \"Atop the Tenshu\", and the log reminds to deal each player a facedown encounter card. Moving to Fortress Lockdown (2A) changes the villain's position again. Second defeat: the log announces the win.",
         "signaler_si": "No villain, always the same villain, wrong linked cards in the deck, wrong HP, no Tough status on side B, an environment that does not flip, or \"Next Villain\" doing nothing."
-      }
-    },
-    {
-      "id": "defausser-jusqu-a-un-sbire",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Défausser jusqu'à un sbire (Ctrl+M)",
-        "pourquoi": "Nouvelle action de la pile rencontre, demandée par de nombreuses cartes rencontre.",
-        "etapes": [
-          "Charger n'importe quel scénario.",
-          "Clic droit sur le deck rencontre → « Discard Until a Minion » (ou Ctrl+M sur la pile).",
-          "Recommencer plusieurs fois, jusqu'à vider le deck rencontre."
-        ],
-        "attendu": "Les cartes du dessus passent dans la défausse jusqu'au premier sbire, qui y reste ; le journal liste les cartes défaussées et nomme le sbire. Quand le deck s'épuise sans sbire, le journal dit qu'aucun sbire n'a été défaussé, la défausse est remélangée dans le deck avec un rappel du jeton d'accélération, et la recherche s'arrête (aucune carte du nouveau deck n'est défaussée).",
-        "signaler_si": "Une carte qui n'est pas un sbire arrête la recherche, un sbire passé sans s'arrêter, la recherche qui continue dans le deck reconstitué, ou le raccourci Ctrl+M qui déclenche autre chose."
-      },
-      "en": {
-        "titre": "Discard until a minion (Ctrl+M)",
-        "pourquoi": "New encounter deck action, asked for by many encounter cards.",
-        "etapes": [
-          "Load any scenario.",
-          "Right-click the encounter deck → \"Discard Until a Minion\" (or Ctrl+M on the pile).",
-          "Do it several times, until the encounter deck is empty."
-        ],
-        "attendu": "Top cards go to the discard pile until the first minion, which stays there; the log lists the discarded cards and names the minion. When the deck runs out with no minion, the log says no minion was discarded, the discard pile is shuffled back into the deck with an acceleration token reminder, and the search stops (no card of the new deck is discarded).",
-        "signaler_si": "A non-minion card stopping the search, a minion skipped, the search going on into the rebuilt deck, or Ctrl+M doing something else."
       }
     },
     {
