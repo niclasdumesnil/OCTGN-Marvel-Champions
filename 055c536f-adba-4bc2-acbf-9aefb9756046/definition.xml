@@ -248,6 +248,10 @@
         <cardaction menu="Set Villain Active" shortcut="ctrl+A" execute="setActiveVillain" />
         <cardaction menu="Move to Bottom of Hero Deck" execute="bottomPlayerDeck" />
         <cardaction menu="Move to Bottom of Encounter Deck" execute="bottomEncounterDeck" />
+        <!-- Shuffles a card back into the hero side deck it comes from
+             (HeroSideDeck), e.g. Elektra's Ninja cards. Shown only for such cards.
+             Origine : Merlin - asked for Elektra's Ninja deck (2026). -->
+        <cardaction menu="Shuffle into its Side Deck" shortcut="ctrl+N" execute="shuffleIntoSideDeck" showIf="isHeroSideDeckCard" />
 		<cardaction menu="Add to Victory Display" default="False" shortcut="ctrl+V" execute="moveToVictory" />
         <cardaction menu="Get Position" execute="getPosition" />
         <!-- Special tokens (stat values, action clock, checklists). Value tokens

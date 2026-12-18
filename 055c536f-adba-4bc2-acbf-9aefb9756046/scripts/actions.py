@@ -1459,6 +1459,78 @@ def discard(card, x = 0, y = 0):
 def doDiscard(card, pile):
     card.moveTo(pile)
 
+def heroSideDeckHome(card):
+    """Finds the side deck a card belongs to, as (player, pile name).
+
+    A side deck is declared by the HeroSideDeck property of an identity on
+    the table (see heroSetup() in loadHero.py): a comma separated list of set
+    Owners, each optionally followed by ":<pile>". The card belongs to the
+    deck whose Owner is its own. Returns None for any other card.
+    Origine : Merlin - shuffle a card back into its side deck, asked for
+    Elektra's Ninja deck (2026).
+    """
+    owner = card.Owner
+    if not owner:
+        return None
+    for c in table:
+        if c.Type != "hero" and c.Type != "alter_ego":
+            continue
+        if not c.hasProperty("HeroSideDeck"):
+            continue
+        for entry in c.properties["HeroSideDeck"].split(","):
+            parts = [p.strip() for p in entry.split(":")]
+            if parts[0] != owner:
+                continue
+            if len(parts) > 1 and parts[1]:
+                return (c.controller, parts[1])
+            return (c.controller, "Special")
+    return None
+
+def isHeroSideDeckCard(cards, x = 0, y = 0):
+    """Menu filter: every selected card belongs to a hero side deck.
+
+    Origine : Merlin - shuffle a card back into its side deck (2026).
+    """
+    for c in cards:
+        if heroSideDeckHome(c) is None:
+            return False
+    return True
+
+def shuffleIntoSideDeck(card, x = 0, y = 0):
+    """Shuffles a card back into the side deck it comes from.
+
+    Elektra's Ninja cards go back into the Ninja deck only when a card
+    ability says so (Ninja Training, the Ninja boosts); otherwise they follow
+    the encounter card rules, which is what discard() already does (FFG
+    ruling, 2026-10-12). This gives that move one action instead of a drag
+    and a shuffle. The pile belongs to the hero's player: when someone else
+    triggers it, the card is handed over and that player finishes the move,
+    as discard() does for a player discard pile.
+    Origine : Merlin - asked for Elektra's Ninja deck (2026).
+    """
+    mute()
+    home = heroSideDeckHome(card)
+    if home is None:
+        whisper("{} does not belong to a hero side deck.".format(card))
+        return
+    who, pileName = home
+    notify("{} shuffles {} back into {}'s {} pile.".format(me, card, who, pileName))
+    if who == me:
+        doShuffleIntoSideDeck(card, pileName)
+    else:
+        card.setController(who)
+        remoteCall(who, "doShuffleIntoSideDeck", [card, pileName])
+
+def doShuffleIntoSideDeck(card, pileName):
+    """Second half of shuffleIntoSideDeck(), run by the pile's owner.
+
+    Origine : Merlin - shuffle a card back into its side deck (2026).
+    """
+    mute()
+    pile = me.piles[pileName]
+    card.moveTo(pile)
+    pile.shuffle()
+
 def draw(group, x = 0, y = 0):
     mute()
     drawCard(group, False)

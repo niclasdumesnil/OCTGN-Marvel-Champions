@@ -62,6 +62,18 @@
         "titre": "Kang: acceleration tokens follow the main scheme",
         "texte": "Fix for a long-standing bug: acceleration tokens now follow the main scheme in the Kang scenario, from 1B (Kang's Arrival) to 2A (The Master of Time) when Kang I is defeated, then from 2B to 4A (Kang's Wrath)."
       }
+    },
+    {
+      "id": "melanger-dans-deck-annexe",
+      "statut": "en_test",
+      "fr": {
+        "titre": "Remélanger une carte dans son deck annexe (Ctrl+N)",
+        "texte": "Nouvelle action « Shuffle into its Side Deck » (Ctrl+N) sur une carte d'un deck annexe de héros, comme le deck Ninja d'Elektra ou le deck SENSE de Daredevil : la carte retourne dans la pile de son héros, qui est mélangée. L'action n'apparaît que sur ces cartes."
+      },
+      "en": {
+        "titre": "Shuffle a card back into its side deck (Ctrl+N)",
+        "texte": "New \"Shuffle into its Side Deck\" action (Ctrl+N) on a card of a hero side deck, such as Elektra's Ninja deck or Daredevil's SENSE deck: the card goes back into its hero's pile, which is shuffled. The action only shows on those cards."
+      }
     }
   ],
   "tests": [
@@ -273,6 +285,36 @@
         ],
         "attendu": "Special pile: the Ninja deck, 6 shuffled cards (2 Ninja Stars, 2 Ninja Strike, 2 Ninja Vanish). Nemesis pile: Aka, The Fist Fits In The Hand, Hand Katana, Hand Blademaster, Hand Archer and the Conditioned by the Hand obligation. Every card has its image; in FR only Dance with the Devil (alternate art) has none.",
         "signaler_si": "Empty or incomplete Nemesis pile, Ninja deck missing or mixed into the player deck, or another card without image."
+      }
+    },
+    {
+      "id": "melanger-dans-deck-annexe",
+      "joueurs": "1+ (2 pour la dernière étape)",
+      "fr": {
+        "titre": "Ctrl+N : remélanger une carte Ninja dans le deck Ninja",
+        "pourquoi": "Nouvelle action pour les cartes des decks annexes de héros. Non vérifié : si l'action s'affiche sur une carte face cachée, et quand c'est un autre joueur qu'Elektra qui la déclenche.",
+        "etapes": [
+          "« Load Hero » → Elektra.",
+          "Poser sur la table la carte du dessus du deck Ninja (pile Special), face visible, puis faire clic droit dessus : l'entrée « Shuffle into its Side Deck » doit apparaître ; la déclencher (ou Ctrl+N).",
+          "Recommencer avec une carte Ninja posée face cachée (boost donné à Elektra).",
+          "Clic droit sur une autre carte (allié, sbire) : l'entrée ne doit pas apparaître.",
+          "À deux : le second joueur prend une carte Ninja posée sur la table et fait Ctrl+N."
+        ],
+        "attendu": "La carte retourne dans la pile Special du joueur d'Elektra, qui est mélangée, et le journal l'annonce. L'entrée n'apparaît que sur les cartes Ninja.",
+        "signaler_si": "La carte part ailleurs (pile du mauvais joueur, défausse), la pile n'est pas mélangée, l'entrée manque sur une carte face cachée, ou un message d'erreur Python s'affiche."
+      },
+      "en": {
+        "titre": "Ctrl+N: shuffle a Ninja card back into the Ninja deck",
+        "pourquoi": "New action for the cards of hero side decks. Not checked yet: whether the action shows on a facedown card, and when a player other than Elektra's triggers it.",
+        "etapes": [
+          "\"Load Hero\" → Elektra.",
+          "Put the top card of the Ninja deck (Special pile) on the table, faceup, then right-click it: the \"Shuffle into its Side Deck\" entry must show; trigger it (or Ctrl+N).",
+          "Do it again with a facedown Ninja card (boost given to Elektra).",
+          "Right-click another card (ally, minion): the entry must not show.",
+          "With two players: the second player takes a Ninja card on the table and presses Ctrl+N."
+        ],
+        "attendu": "The card goes back into the Special pile of Elektra's player, which is shuffled, and the log says so. The entry only shows on Ninja cards.",
+        "signaler_si": "The card goes elsewhere (wrong player's pile, a discard pile), the pile is not shuffled, the entry is missing on a facedown card, or a Python error shows."
       }
     }
   ]
