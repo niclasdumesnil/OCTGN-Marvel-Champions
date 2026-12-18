@@ -296,13 +296,25 @@ def initializeGame():
     mute()
     if table.isTwoSided():
         warning("This game is designed to be played on a single-sided table.\n\nPlease start a new game and make sure the option 'Two Side Table' is disabled.")
-    showWelcomeScreen()
     # Beta only: the build writes scripts/betaTests.py (the tests expected from
     # testers, taken from nouveautes.json) and registers it in definition.xml.
     # The official mod has no such file, so the call is a no-op there.
+    # Shown BEFORE the welcome screen: the host loads the scenario from that
+    # screen, so tests shown after it only appeared once the whole load was
+    # over - and never if a script error broke the load (seen in a
+    # multiplayer test, 2026-12-18: the host never saw the list).
     # Origine : Merlin - fenetre des tests attendus a l'ouverture de la beta (2026).
     showBetaTests()
+    showWelcomeScreen()
     update()
+
+def showBetaTestsMenu(group = None, x = 0, y = 0):
+    """Table menu entry (added by the beta build only): reopens the list of
+    expected tests at any time.
+    Origine : Merlin - fenetre des tests attendus, menu de la table (2026-12-18).
+    """
+    mute()
+    showBetaTests()
 
 def showBetaTests():
     """

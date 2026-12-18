@@ -287,7 +287,20 @@ def ecrire_tests_beta(staging_dir: Path) -> int:
         raise ErreurBuild("balise <script> de welcomeScreen.py introuvable dans definition.xml")
     eol = "\r\n" if "\r\n" in texte else "\n"
     ajout = cible.group(0) + eol + cible.group(1) + '<script src="scripts/betaTests.py" />'
-    definition.write_bytes(texte.replace(cible.group(0), ajout, 1).encode("utf-8"))
+    texte = texte.replace(cible.group(0), ajout, 1)
+    # Entree de menu de la table pour rouvrir la liste a tout moment (l'hote ne la
+    # voyait pas en multijoueur). Ajoutee par le build seulement : le mod officiel
+    # n'a pas de tests, l'entree n'y aurait aucun sens.
+    # Origine : Merlin - fenetre des tests attendus, menu de la table (2026-12-18).
+    menu = re.search(r'([ \t]*)<groupaction menu="Welcome Screen"[^>]*/>', texte)
+    if not menu:
+        raise ErreurBuild("entree de menu Welcome Screen introuvable dans definition.xml")
+    texte = texte.replace(
+        menu.group(0),
+        menu.group(0) + eol + menu.group(1) + '<groupaction menu="BETA - Tests expected" default="False" execute="showBetaTestsMenu" />',
+        1,
+    )
+    definition.write_bytes(texte.encode("utf-8"))
     return len(tests)
 
 
