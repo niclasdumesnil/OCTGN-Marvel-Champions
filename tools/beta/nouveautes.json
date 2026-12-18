@@ -248,6 +248,32 @@
         "attendu": "Iron Fist shows in \"Load Hero\". Its identity and deck cards show their image, in the installed pack's language, Helpful Bystander, Luke Cage and the two alternate-art cards included. The nemesis (Steel Serpent, Davos, Crane Daughter) is loaded.",
         "signaler_si": "A card without image, an image in the wrong language, Iron Fist missing from \"Load Hero\" or listed among fan-made heroes."
       }
+    },
+    {
+      "id": "elektra-ninja-nemesis",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Elektra (pack officiel) : deck Ninja, némésis et images",
+        "pourquoi": "Le set a été régénéré : la némésis porte un nouveau nom de set (elle ne se chargeait pas avant), Elektra commence avec un deck Ninja à part, et les images EN et FR sont nouvelles.",
+        "etapes": [
+          "Installer le pack d'images Elektra (EN ou FR) depuis le hub.",
+          "« Load Hero » → Elektra.",
+          "Ouvrir la pile Special, la pile Nemesis et le deck."
+        ],
+        "attendu": "Pile Special : le deck Ninja, 6 cartes mélangées (2 Ninja Stars, 2 Ninja Strike, 2 Ninja Vanish). Pile Nemesis : Aka, The Fist Fits In The Hand, Hand Katana, Hand Blademaster, Hand Archer et l'obligation Conditioned by the Hand. Toutes les cartes ont leur image ; en FR seule Dance with the Devil (illustration alternative) n'en a pas.",
+        "signaler_si": "Pile Nemesis vide ou incomplète, deck Ninja absent ou mêlé au deck du joueur, ou une autre carte sans image."
+      },
+      "en": {
+        "titre": "Elektra (official pack): Ninja deck, nemesis and images",
+        "pourquoi": "The set was regenerated: the nemesis has a new set name (it did not load before), Elektra starts with a separate Ninja deck, and the EN and FR images are new.",
+        "etapes": [
+          "Install the Elektra image pack (EN or FR) from the hub.",
+          "\"Load Hero\" → Elektra.",
+          "Open the Special pile, the Nemesis pile and the deck."
+        ],
+        "attendu": "Special pile: the Ninja deck, 6 shuffled cards (2 Ninja Stars, 2 Ninja Strike, 2 Ninja Vanish). Nemesis pile: Aka, The Fist Fits In The Hand, Hand Katana, Hand Blademaster, Hand Archer and the Conditioned by the Hand obligation. Every card has its image; in FR only Dance with the Devil (alternate art) has none.",
+        "signaler_si": "Empty or incomplete Nemesis pile, Ninja deck missing or mixed into the player deck, or another card without image."
+      }
     }
   ]
 }
