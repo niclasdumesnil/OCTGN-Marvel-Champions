@@ -1536,7 +1536,7 @@ def shuffleNinjaIntoEncounter(group, x = 0, y = 0):
     Its name stays secret in the log. Refused on any other side deck sharing
     the Special pile (Doctor Strange, Storm...), whose cards are not
     encounter cards.
-    Origine : Merlin - deck Ninja d'Elektra, Shift+N (2026-12-18).
+    Origine : Merlin - deck Ninja d'Elektra, Ctrl+Shift+N (2026-12-18).
     """
     mute()
     if len(group) == 0:
