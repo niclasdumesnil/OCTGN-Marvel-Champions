@@ -996,6 +996,12 @@ resourceTokenIds = {
     "Wild": "18a521b2-e7c3-4782-ad90-c0fd01a4a9ef",
 }
 
+# Player position token (Stat_Tokens set): one face per seat, P1 (base) to P4
+# (alternates b, c, d). Put on the table by scenario setups that track where
+# each player stands, The Big Apple first (scenarioSetup_fm, setup.py).
+# Origine : Merlin - scenario The Big Apple (The City Never Sleeps), 2026-10-11.
+positionTokenId = "6050d7ae-ca3c-4123-94d0-18842b3ea146"
+
 # Side-schemes-won counter (Stat_Tokens set): shows how many side schemes sit in
 # the Victory Display. Its face is NOT set by the player: refreshVictoryCounters()
 # recomputes it from the pile each time cards move, so it stays right when a
