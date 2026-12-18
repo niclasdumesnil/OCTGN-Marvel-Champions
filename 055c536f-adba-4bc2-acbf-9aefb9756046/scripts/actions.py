@@ -1629,8 +1629,10 @@ def discardUntilMinion(group=None, x=0, y=0):
 
     Many encounter cards read "Discard cards from the top of the encounter
     deck until a minion is discarded", done card by card by hand so far.
-    If the deck runs out first, the search simply stops: no minion was
-    discarded (the discard pile is not shuffled back in).
+    If the deck runs out first, no minion was discarded: the deck is reset
+    as usual (discard pile shuffled back in, as villainBoost does, with a
+    reminder of the acceleration token it costs) and the search stops there,
+    without going through the new deck.
     Origine : Merlin - menu de la pile Encounter, 2026-12-18.
     """
     mute()
@@ -1648,6 +1650,10 @@ def discardUntilMinion(group=None, x=0, y=0):
                 notify("{} discards {} from the encounter deck: a minion at once.".format(me, card))
             return card
     notify("{} discards {} card(s): the encounter deck is empty, no minion was discarded.".format(me, len(discarded)))
+    if len(encounterDiscardDeck()) > 0:
+        notifyBar("#FF0000", "Encounter pile is empty.")
+        shuffleDiscardIntoDeck(encounterDiscardDeck())
+        notify("The encounter deck is reset: place 1 acceleration token on the main scheme.")
     return None
 
 def checkDeckRemainingCards(group):
