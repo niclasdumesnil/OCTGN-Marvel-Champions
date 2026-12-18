@@ -684,6 +684,41 @@ def scenarioSetup(group=table, x = 0, y = 0):
         revealCardOnSetup("The Streets Below (Villain Position)", "65003a", tableLocations['environment'][0], tableLocations['environment'][1])
         revealCardOnSetup("The Streets Below (Hero Position)", "65004a", tableLocations['environment'][0] - 100, tableLocations['environment'][1])
 
+    # Shadow Labyrinth (Shadowland). Main scheme 1A, Setup: "Create the trap
+    # deck (see rulebook, p. 12). Set the Dark Protege encounter set aside.
+    # Choose 1 random villain from that set, then shuffle each card linked to
+    # that villain into the encounter deck (keep the chosen villain set
+    # aside)." 1B, When Revealed: "Place 10[per_hero] passage counters on
+    # Shifting Corridors (7[per_hero] instead in expert mode)."
+    # - The villain is Shifting Corridors (infinite hit points, rulebook p. 13),
+    #   not villainCards[0]: the six Dark Protege villains sort before it.
+    # - Trap deck (rulebook p. 12): every Trap! card of the encounter deck (the
+    #   seven Deadly Contraptions treacheries and Whisper in the Dark, plus any
+    #   Trap! card of another modular set), shuffled into the shared Special
+    #   pile; its discard is the shared Special Discard pile (see discard()).
+    # - The chosen villain stays hidden in the Side pile until Whisper in the
+    #   Dark or stage 2A brings it in.
+    # - Passage counters are all-purpose markers, so that damage dealt to
+    #   Shifting Corridors never eats them.
+    # Origine : Merlin - scenario Shadow Labyrinth (Shadowland), 2026-12-18.
+    elif vName == 'Shadow Labyrinth':
+        mainSchemeCards[0].moveToTable(tableLocations['mainScheme'][0], tableLocations['mainScheme'][1])
+        corridors = filter(lambda c: c.CardNumber == "65037", villainCards)
+        if len(corridors) > 0:
+            corridors[0].moveToTable(villainX(1, 0), tableLocations['villain'][1])
+        chosen = darkProtegeSetup(villainCards)
+        if chosen is not None:
+            chosen.moveTo(sideDeck())
+        traps = filter(lambda c: "Trap!" in c.properties["Attribute"], encounterDeck())
+        for c in traps:
+            c.moveTo(specialDeck())
+        specialDeck().shuffle()
+        update()
+        if len(corridors) > 0:
+            perPlayer = 7 if getGlobalVariable("difficulty") == "1" else 10
+            corridors[0].markers[AllPurposeMarker] = perPlayer * len(getPlayers())
+        notify("Shadow Labyrinth: trap deck of {} cards in the Special pile, the chosen Dark Protege is set aside facedown (Side pile).".format(len(traps)))
+
     else:
         # If we loaded the encounter deck - add the first villain and main scheme cards to the table
         mainSchemeCards[0].moveToTable(tableLocations['mainScheme'][0], tableLocations['mainScheme'][1])
@@ -1242,6 +1277,44 @@ def nextSchemeStageSetup(vName = None):
             changeVillainPosition()
             notify("Fortress Lockdown: each player searches the encounter deck and discard pile for a minion and reveals it, then shuffles.")
 
+    # Shadow Labyrinth: Chamber of Vile Secrets (2A), "When Revealed: Do each
+    # of the following: 1. Set Shifting Corridors aside. 2. Find the chosen
+    # Dark Protege villain. Discard each status card, token, and attached card
+    # from it. 3. Reveal the chosen villain's side A (side B instead in expert
+    # mode)." The villain is either still set aside (Side pile) or in play as
+    # Whisper in the Dark's minion. Attached cards are left to the players.
+    # Printed hit points per player, and a tough status card for side B,
+    # which has Toughness and enters play here (unlike a flip). If the chosen
+    # villain was removed from the game earlier, nothing is revealed.
+    # Origine : Merlin - scenario Shadow Labyrinth (Shadowland), 2026-12-18.
+    if vName == 'Shadow Labyrinth':
+        if card.CardNumber == "65039a":
+            vX, vY = villainX(1, 0), tableLocations['villain'][1]
+            for c in filter(lambda c: c.CardNumber == "65037", table):
+                vX, vY = c.position
+                c.moveTo(removedFromGameDeck())
+            protege = filter(lambda c: c.Owner == 'dark_protege' and c.Type == "villain", table)
+            protege.extend(filter(lambda c: c.Owner == 'dark_protege' and c.Type == "villain", sideDeck()))
+            if len(protege) == 0:
+                notify("Chamber of Vile Secrets: the chosen Dark Protege is no longer in the game, nothing to reveal.")
+            else:
+                villain = protege[0]
+                if villain.group == table:
+                    vX, vY = villain.position
+                    for m in [HealthMarker, DamageMarker, ToughMarker, StunnedMarker, ConfusedMarker, AllPurposeMarker]:
+                        villain.markers[m] = 0
+                else:
+                    villain.moveToTable(vX, vY)
+                if getGlobalVariable("difficulty") == "1":
+                    villain.alternate = "b"
+                else:
+                    villain.alternate = ""
+                update()
+                villain.markers[HealthMarker] = num(villain.properties["HP"]) * len(getPlayers())
+                if villain.alternate == "b" and villain.markers[ToughMarker] == 0:
+                    lookForToughness(villain)
+                notify("Chamber of Vile Secrets: Shifting Corridors is set aside, {} is revealed. Discard any card attached to it.".format(villain.Name))
+
     if vName == "Vermin (by Nugget)":
         if card.CardNumber == "500105a": # Stage 2 main scheme
             revealCardOnSetup("Bringer of Plague", "500112", card.position[0] + 30, card.position[1] + 30)
@@ -1652,7 +1725,7 @@ def creepingCorruptionSetup(ccCards):
     Corruption upgrade into play. Set the rest aside." The same applies when
     Black Flower is a modular set of another scenario, hence the dispatch on
     the card rather than on the scenario name. Setup side (A) faceup; each
-    copy sits above its player's identity, the spare ones go to the Side
+    copy sits above its player's identity, the spare ones stay in the Side
     pile. Corruption counters are all-purpose markers.
     Origine : Merlin - Black Flower (Shadowland), 2026-12-18.
     """
@@ -1671,9 +1744,7 @@ def creepingCorruptionSetup(ccCards):
         card.alternate = ""
         if p != me:
             card.setController(p)
-    for card in ccCards[len(players):]:
-        card.moveTo(sideDeck())
-    notify("Black Flower: each player puts a Creeping Corruption into play, the rest is set aside (Side pile).")
+    notify("Black Flower: each player puts a Creeping Corruption into play, the rest stays set aside (Side pile).")
 
 
 def linkedTitles(card):
@@ -1915,12 +1986,14 @@ def villainSetup(vName = ''):
     ssY = msY
 
     # Black Flower (Shadowland), in any scenario: one Creeping Corruption per
-    # player begins the game in play (Setup keyword). Only found in the
-    # encounter deck at the first setup, the spare copies being set aside
-    # then, so later calls (one per villain stage advance) do nothing.
+    # player begins the game in play (Setup keyword). The four copies load
+    # straight into the Side pile (DefaultSetupPile, like Enchantress's
+    # Hypnotic Gaze charms), never into the encounter deck. Done once: later
+    # calls (one per villain stage advance) find a copy already in play.
     # Origine : Merlin - Black Flower (Shadowland), 2026-12-18.
-    ccCards = filter(lambda card: card.CardNumber[:5] == "65072", encounterDeck())
-    if len(ccCards) > 0:
+    ccCards = filter(lambda card: card.CardNumber[:5] == "65072", sideDeck())
+    ccInPlay = filter(lambda card: card.CardNumber[:5] == "65072", table)
+    if len(ccCards) > 0 and len(ccInPlay) == 0:
         creepingCorruptionSetup(ccCards)
 
     """

@@ -17,8 +17,11 @@
       <property name="Owner" value="ninja_swarm"/>
     </card>
     <card id="2bdabac0-9693-4536-97d2-a45059000003" name="Shadow Labyrinth">
-      <property name="Type" value="encounter_setup"/>
+      <property name="Type" value="villain_setup"/>
       <property name="Owner" value="shadow_labyrinth"/>
+      <property name="nbModular" value="1"/>
+      <property name="mandatoryModular" value="{'dark_protege': ['Dark Protégé', 'Encounter', False], 'deadly_contraptions': ['Deadly Contraptions', 'Encounter', False]}"/>
+      <property name="recommendedModular" value="{'ninja_swarm': ['Ninja Swarm', 'Encounter', False]}"/>
     </card>
     <card id="2bdabac0-9693-4536-97d2-a45059000004" name="Deadly Contraptions">
       <property name="Type" value="encounter_setup"/>
@@ -1304,6 +1307,7 @@ Krahllak gains retaliate 1.
 [star] &lt;b&gt;Boost&lt;/b&gt;: Choose: Either place 1 corruption counter on your Creeping Corruption, or stun your identity.</property>
     </card>
     <card name="Creeping Corruption" id="2bdabac0-9693-4536-97d2-a45059065072" size="EncounterCard">
+      <property name="DefaultSetupPile" value="Side"/>
       <property name="CardNumber" value="65072a"/>
       <property name="Position" value="72"/>
       <property name="Quantity" value="4"/>

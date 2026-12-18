@@ -1414,6 +1414,16 @@ def discard(card, x = 0, y = 0):
     elif card.Owner == 'infinity_gauntlet':
         notify("{} discards {} from {}.".format(me, card, card.group.name))
         card.moveTo(specialDeckDiscard())
+    # Shadow Labyrinth (Shadowland): "Whenever a card with the Trap! trait
+    # would be discarded, place that card into a special discard pile known
+    # as the trap discard pile" (rulebook p. 12). The trap deck is the shared
+    # Special pile, its discard the shared Special Discard pile (only used by
+    # the Infinity Gauntlet otherwise). A non-Trap! card drawn from the trap
+    # deck goes to the encounter discard pile as usual.
+    # Origine : Merlin - scenario Shadow Labyrinth (Shadowland), 2026-12-18.
+    elif getGlobalVariable("villainSetup") == 'Shadow Labyrinth' and "Trap!" in card.properties["Attribute"]:
+        notify("{} discards {} to the trap discard pile (Special Discard).".format(me, card))
+        card.moveTo(specialDeckDiscard())
     elif isEncounter([card]):
         if isScheme([card]) and getGlobalVariable("villainSetup") == "Red Skull":
             notify("{} sent back to side schemes deck!".format(card))
@@ -2238,6 +2248,14 @@ def setHPOnCharacter(card):
                 description_search = re.search('.*Version 3.*', new_ironheart[0].properties["Attribute"], re.IGNORECASE)
                 if description_search and new_ironheart[0].markers[ToughMarker] == 0:
                     tough(new_ironheart[0])
+
+    # A character with infinite hit points prints no value: Shifting Corridors
+    # (Shadow Labyrinth, Shadowland rulebook p. 13) "cannot be defeated by
+    # taking damage". int("") below raised in the player's face when it
+    # entered play.
+    # Origine : Merlin - scenario Shadow Labyrinth (Shadowland), 2026-12-18.
+    if card.Type in ["hero", "alter_ego", "villain", "leader"] and card.properties["HP"].strip() == "":
+        return
 
     if card.Type in ["hero", "alter_ego", "villain", "leader"] and card.markers[HealthMarker] == 0:
         nb_players = len(getPlayers())
