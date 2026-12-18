@@ -1024,6 +1024,10 @@ statTokenIds = {
     # type, retaliate_token, lets the arrows reach 10 (see valueTokenMax).
     # Origine : Merlin - jeton Riposte (2026-12-18).
     "RTL": "044171b2-fb85-447f-ba15-40627d745780",
+    # Hero tokens (menu "Create Hero Token"): CHI, Iron Fist's chi counters,
+    # 0-10, own type chi_token (see valueTokenMax).
+    # Origine : Merlin - jetons de heros, Iron Fist (2026-12-18).
+    "CHI": "7f3a9c21-5e8b-4d2a-b6c4-1e9d0a2f6c33",
     # BUF (boost) token: two-tone blue/red, ONE shared value 0-9. Tracks a stat
     # boost on an ally (THW/ATK) or a minion (SCH/ATK); the blue half is THW or
     # SCH depending on the target, so a single token serves both.
@@ -1080,6 +1084,9 @@ valueTokenMax = {
     # RTL token: Retaliate values go up to 10. Same letter faces as the stat
     # tokens ("b".."k" = 1..10). Origine : Merlin - jeton Riposte (2026-12-18).
     'retaliate_token': 10,
+    # CHI hero token (Iron Fist): 0-10, same letter faces.
+    # Origine : Merlin - jetons de heros, Iron Fist (2026-12-18).
+    'chi_token': 10,
 }
 
 def isStatToken(cards, x = 0, y = 0):
@@ -1104,7 +1111,8 @@ def isChecklistToken(cards, x = 0, y = 0):
 def isSpecialToken(cards, x = 0, y = 0):
     for c in cards:
         # retaliate_token: RTL token. Origine : Merlin - jeton Riposte (2026-12-18).
-        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter', 'retaliate_token'):
+        # chi_token: Iron Fist's CHI hero token. Origine : Merlin - jetons de heros (2026-12-18).
+        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter', 'retaliate_token', 'chi_token'):
             return False
     return True
 
@@ -1287,6 +1295,8 @@ def createTokenSCH(group=None, x=0, y=0): createSpecialToken("SCH", x, y)
 def createTokenBUF(group=None, x=0, y=0): createSpecialToken("BUF", x, y)
 # Origine : Merlin - jeton Riposte (2026-12-18), voir statTokenIds.
 def createTokenRTL(group=None, x=0, y=0): createSpecialToken("RTL", x, y)
+# Origine : Merlin - jetons de heros, Iron Fist (2026-12-18), voir statTokenIds.
+def createTokenCHI(group=None, x=0, y=0): createSpecialToken("CHI", x, y)
 # Origine : Merlin - compteur de manigances annexes (2026-11-07), voir victoryCounterId.
 def createTokenVictory(group=None, x=0, y=0): createSpecialToken("Side Schemes in Victory", x, y)
 def createTokenClock(group=None, x=0, y=0): createSpecialToken("Action Clock", x, y)

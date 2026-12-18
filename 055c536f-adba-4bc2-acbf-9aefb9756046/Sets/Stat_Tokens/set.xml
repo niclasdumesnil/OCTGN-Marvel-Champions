@@ -52,6 +52,19 @@
 		<!-- RTL (Retaliate / Riposte) token, 0-10: Nightcrawler silhouette, value on it.
 		     Own type retaliate_token so the arrows go up to 10 (stat tokens stop at 9).
 		     Origine : Merlin - jeton Riposte (2026-12-18). -->
+		<card id="7f3a9c21-5e8b-4d2a-b6c4-1e9d0a2f6c33" name="CHI Token (0)" size="StatToken">
+			<property name="Type" value="chi_token" />
+			<alternate name="CHI Token (1)" size="StatToken" type="b"><property name="Type" value="chi_token" /></alternate>
+			<alternate name="CHI Token (2)" size="StatToken" type="c"><property name="Type" value="chi_token" /></alternate>
+			<alternate name="CHI Token (3)" size="StatToken" type="d"><property name="Type" value="chi_token" /></alternate>
+			<alternate name="CHI Token (4)" size="StatToken" type="e"><property name="Type" value="chi_token" /></alternate>
+			<alternate name="CHI Token (5)" size="StatToken" type="f"><property name="Type" value="chi_token" /></alternate>
+			<alternate name="CHI Token (6)" size="StatToken" type="g"><property name="Type" value="chi_token" /></alternate>
+			<alternate name="CHI Token (7)" size="StatToken" type="h"><property name="Type" value="chi_token" /></alternate>
+			<alternate name="CHI Token (8)" size="StatToken" type="i"><property name="Type" value="chi_token" /></alternate>
+			<alternate name="CHI Token (9)" size="StatToken" type="j"><property name="Type" value="chi_token" /></alternate>
+			<alternate name="CHI Token (10)" size="StatToken" type="k"><property name="Type" value="chi_token" /></alternate>
+		</card>
 		<card id="044171b2-fb85-447f-ba15-40627d745780" name="RTL Token (0)" size="StatToken">
 			<property name="Type" value="retaliate_token" />
 			<alternate name="RTL Token (1)" size="StatToken" type="b"><property name="Type" value="retaliate_token" /></alternate>
