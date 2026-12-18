@@ -134,6 +134,18 @@
         "titre": "Shadow Labyrinth: Trap Deck card",
         "texte": "A \"Trap Deck\" card is set under Shifting Corridors during setup; double-clicking it reveals the top card of the trap deck right beside it."
       }
+    },
+    {
+      "id": "statut-blanked",
+      "statut": "en_test",
+      "fr": {
+        "titre": "Statut Blanked (Alt+B / Ctrl+Alt+B)",
+        "texte": "Nouveau statut « Blanked » : la carte perd son texte imprimé. Menus « Add Blanked » et « Remove Blanked » à côté de Stun, Confuse et Tough, sur toutes les cartes."
+      },
+      "en": {
+        "titre": "Blanked status (Alt+B / Ctrl+Alt+B)",
+        "texte": "New \"Blanked\" status: the card loses its printed text. \"Add Blanked\" and \"Remove Blanked\" menus next to Stun, Confuse and Tough, on every card."
+      }
     }
   ],
   "tests": [
@@ -551,6 +563,32 @@
         ],
         "attendu": "All three actions work whoever triggers them, and the log names that player. After Ctrl+Shift+N the encounter deck is really shuffled: its top card is not necessarily the Ninja (check with Ctrl+M or by looking at the deck at the end of the test).",
         "signaler_si": "Nothing moves, a \"Can't move … / Can't shuffle … because they don't control it\" message, the Ninja card stays on top of the encounter deck, or the log names the wrong player."
+      }
+    },
+    {
+      "id": "statut-blanked",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Statut Blanked",
+        "pourquoi": "Nouveau statut pour une carte qui perd son texte imprimé.",
+        "etapes": [
+          "Clic droit sur un personnage : « Add Blanked » sous « Add Tough », « Remove Blanked » sous « Remove Tough ».",
+          "Alt+B sur une carte de soutien ou d'amélioration, puis Alt+B une seconde fois.",
+          "Ctrl+Alt+B sur la même carte."
+        ],
+        "attendu": "Le marqueur Blanked (cadre bleu) apparaît sur la carte, une seule fois même après deux Alt+B (un message privé le signale), et le journal l'annonce. Ctrl+Alt+B le retire. Les menus existent sur toutes les cartes, pas seulement les personnages.",
+        "signaler_si": "Image manquante ou illisible, deux marqueurs empilés, raccourci sans effet, ou un message d'erreur Python."
+      },
+      "en": {
+        "titre": "Blanked status",
+        "pourquoi": "New status for a card that loses its printed text.",
+        "etapes": [
+          "Right-click a character: \"Add Blanked\" under \"Add Tough\", \"Remove Blanked\" under \"Remove Tough\".",
+          "Alt+B on a support or upgrade card, then Alt+B a second time.",
+          "Ctrl+Alt+B on the same card."
+        ],
+        "attendu": "The Blanked marker (blue frame) shows on the card, only once even after two Alt+B (a private message says so), and the log announces it. Ctrl+Alt+B removes it. The menus exist on every card, not only characters.",
+        "signaler_si": "Missing or unreadable image, two stacked markers, a shortcut doing nothing, or a Python error message."
       }
     }
   ]
