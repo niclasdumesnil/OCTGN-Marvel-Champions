@@ -294,10 +294,10 @@
         "etapes": [
           "Installer le pack d'images Elektra (EN ou FR) depuis le hub.",
           "« Load Hero » → Elektra.",
-          "Ouvrir la pile Special, la pile Nemesis et le deck."
+          "Regarder la pile Special (le deck Ninja), la pile Nemesis et le deck."
         ],
-        "attendu": "Pile Special : le deck Ninja, 6 cartes mélangées (2 Ninja Stars, 2 Ninja Strike, 2 Ninja Vanish). Pile Nemesis : Aka, The Fist Fits In The Hand, Hand Katana, Hand Blademaster, Hand Archer et l'obligation Conditioned by the Hand. Toutes les cartes ont leur image ; en FR seule Dance with the Devil (illustration alternative) n'en a pas.",
-        "signaler_si": "Pile Nemesis vide ou incomplète, deck Ninja absent ou mêlé au deck du joueur, ou une autre carte sans image."
+        "attendu": "Pile Special : le deck Ninja, 6 cartes mélangées, masquées : face cachée, ni toi ni les autres joueurs ne voient leur contenu. Pile Nemesis : Aka, The Fist Fits In The Hand, Hand Katana, Hand Blademaster, Hand Archer et l'obligation Conditioned by the Hand. Toutes les cartes ont leur image ; en FR seule Dance with the Devil (illustration alternative) n'en a pas.",
+        "signaler_si": "Pile Nemesis vide ou incomplète, deck Ninja absent, mêlé au deck du joueur ou lisible par un joueur, ou une autre carte sans image."
       },
       "en": {
         "titre": "Elektra (official pack): Ninja deck, nemesis and images",
@@ -305,10 +305,10 @@
         "etapes": [
           "Install the Elektra image pack (EN or FR) from the hub.",
           "\"Load Hero\" → Elektra.",
-          "Open the Special pile, the Nemesis pile and the deck."
+          "Look at the Special pile (the Ninja deck), the Nemesis pile and the deck."
         ],
-        "attendu": "Special pile: the Ninja deck, 6 shuffled cards (2 Ninja Stars, 2 Ninja Strike, 2 Ninja Vanish). Nemesis pile: Aka, The Fist Fits In The Hand, Hand Katana, Hand Blademaster, Hand Archer and the Conditioned by the Hand obligation. Every card has its image; in FR only Dance with the Devil (alternate art) has none.",
-        "signaler_si": "Empty or incomplete Nemesis pile, Ninja deck missing or mixed into the player deck, or another card without image."
+        "attendu": "Special pile: the Ninja deck, 6 shuffled cards, hidden: facedown, neither you nor the other players can see its content. Nemesis pile: Aka, The Fist Fits In The Hand, Hand Katana, Hand Blademaster, Hand Archer and the Conditioned by the Hand obligation. Every card has its image; in FR only Dance with the Devil (alternate art) has none.",
+        "signaler_si": "Empty or incomplete Nemesis pile, Ninja deck missing, mixed into the player deck or readable by a player, or another card without image."
       }
     },
     {
