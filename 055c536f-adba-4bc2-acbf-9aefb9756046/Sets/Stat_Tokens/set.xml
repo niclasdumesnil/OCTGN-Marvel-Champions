@@ -88,7 +88,6 @@
 			<alternate name="BUF Token (7)" size="StatToken" type="h"><property name="Type" value="stat_token" /></alternate>
 			<alternate name="BUF Token (8)" size="StatToken" type="i"><property name="Type" value="stat_token" /></alternate>
 			<alternate name="BUF Token (9)" size="StatToken" type="j"><property name="Type" value="stat_token" /></alternate>
-			<!-- Negative faces -1..-9 (type "m1".."m9"): a boost can lower a stat. Origine : Merlin - BUF negatif (2026-12-18). -->
 			<alternate name="BUF Token (-1)" size="StatToken" type="m1"><property name="Type" value="stat_token" /></alternate>
 			<alternate name="BUF Token (-2)" size="StatToken" type="m2"><property name="Type" value="stat_token" /></alternate>
 			<alternate name="BUF Token (-3)" size="StatToken" type="m3"><property name="Type" value="stat_token" /></alternate>
