@@ -52,10 +52,12 @@ Un résultat non vide = le build va échouer sur ces lignes. Payé deux fois
    explicitement différés (ex. Kingpin/Typhoid Mary dans
    `modifications/fear-no-evil-mise-en-place.md` au 2026-08-24). Sans cette lecture, le
    risque est de refaire un travail déjà fait, ou de proposer un correctif déjà écarté.
-2. **`git status`** — l'arbre de travail accumule du code non commité d'une session à
-   l'autre, c'est normal sur ce chantier (commit seulement sur validation explicite en jeu,
-   jamais poussé sans demande). Ne pas s'alarmer d'un statut chargé, ne rien committer/
-   pousser sans instruction.
+2. **`git status`** — on travaille **uniquement sur la branche bêta**
+   `feature/lot1-pipeline-beta` (règle du 2026-12-18) : pas de branche par sujet. On y
+   commite dès que le travail est propre, Merlin teste ensuite la bêta dans son ensemble,
+   et les PR vers l'amont ne partent qu'après ce test global (branche éphémère par
+   `cherry-pick` sur `upstream/master`, supprimée au merge). Détail : skill
+   `octgn-mod-conventions`, section « Gouvernance git ». Jamais poussé sans demande.
    ➡️ Pour **récupérer les commits d'Ourob09** (ou vérifier si nos PR ont été mergées —
    il merge sans prévenir), charger le skill **`octgn-sync-upstream`** : il porte la
    procédure, les contrôles `tools\beta\verifier_rapprochement.py` et les pièges. Un merge
