@@ -1575,6 +1575,52 @@ def nextVillainStageSetup(vName = None):
                 villainSetup(vName)
                 notify("{} advances Villain to the next stage".format(me))
 
+    # Heart of Shadow (Shadowland): main scheme 1B, Dark Invitation, reads
+    # "Forced Response: After Krahllak is defeated, advance this scheme to
+    # stage 2A." The villain stage advance above is the defeat of Krahllak
+    # (I in standard, II in expert); the scheme only follows while it is
+    # still Dark Invitation - Beast Be Praised (2A/2B) is its last stage.
+    # Origine : Merlin - scenario Heart of Shadow (Shadowland), 2026-12-18.
+    if vName == 'Heart of Shadow':
+        darkInvitation = filter(lambda c: c.Type == "main_scheme" and c.CardNumber[:5] == "65060", table)
+        if len(darkInvitation) > 0:
+            notify("Krahllak is defeated: Dark Invitation advances to stage 2A.")
+            nextSchemeStageSetup(vName)
+
+
+def creepingCorruptionSetup(ccCards):
+    """Puts one Creeping Corruption into play under each player's control.
+
+    Black Flower (Shadowland) holds 4 copies of Creeping Corruption, an
+    encounter upgrade with the Setup keyword ("A card with setup begins the
+    game in play", Shadowland rulebook p. 3; "Max 1 per player"). Heart of
+    Shadow's main scheme 1A says it outright: "Each player puts a Creeping
+    Corruption upgrade into play. Set the rest aside." The same applies when
+    Black Flower is a modular set of another scenario, hence the dispatch on
+    the card rather than on the scenario name. Setup side (A) faceup; each
+    copy sits above its player's identity, the spare ones go to the Side
+    pile. Corruption counters are all-purpose markers.
+    Origine : Merlin - Black Flower (Shadowland), 2026-12-18.
+    """
+    players = getPlayers()
+    for idx, p in enumerate(players):
+        if idx >= len(ccCards):
+            break
+        card = ccCards[idx]
+        identity = filter(lambda c: c.controller == p and (c.Type == "hero" or c.Type == "alter_ego"), table)
+        if len(identity) > 0:
+            x, y = identity[0].position
+            y = y - 95
+        else:
+            x, y = playerX(idx), tableLocations['hero'][1] - 95
+        card.moveToTable(x, y)
+        card.alternate = ""
+        if p != me:
+            card.setController(p)
+    for card in ccCards[len(players):]:
+        card.moveTo(sideDeck())
+    notify("Black Flower: each player puts a Creeping Corruption into play, the rest is set aside (Side pile).")
+
 
 def initialUnderlingCard(villainCards):
     """
@@ -1734,6 +1780,15 @@ def villainSetup(vName = ''):
     msX, msY = msCardOnTable[0].position
     ssX = msX + 100
     ssY = msY
+
+    # Black Flower (Shadowland), in any scenario: one Creeping Corruption per
+    # player begins the game in play (Setup keyword). Only found in the
+    # encounter deck at the first setup, the spare copies being set aside
+    # then, so later calls (one per villain stage advance) do nothing.
+    # Origine : Merlin - Black Flower (Shadowland), 2026-12-18.
+    ccCards = filter(lambda card: card.CardNumber[:5] == "65072", encounterDeck())
+    if len(ccCards) > 0:
+        creepingCorruptionSetup(ccCards)
 
     """
     Specific instructions for the villain (official).
