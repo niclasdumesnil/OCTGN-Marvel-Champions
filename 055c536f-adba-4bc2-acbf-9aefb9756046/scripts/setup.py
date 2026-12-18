@@ -1307,6 +1307,7 @@ def nextSchemeStageSetup(vName = None):
                 notify("Chamber of Vile Secrets: the chosen Dark Protege is no longer in the game, nothing to reveal.")
             else:
                 villain = protege[0]
+                enters = villain.group != table
                 if villain.group == table:
                     vX, vY = villain.position
                     for m in [HealthMarker, DamageMarker, ToughMarker, StunnedMarker, ConfusedMarker, AllPurposeMarker]:
@@ -1319,7 +1320,14 @@ def nextSchemeStageSetup(vName = None):
                     villain.alternate = ""
                 update()
                 villain.markers[HealthMarker] = num(villain.properties["HP"]) * len(getPlayers())
-                if villain.alternate == "b" and villain.markers[ToughMarker] == 0:
+                # A villain coming from the Side pile enters the table: the
+                # OnCardsMoved automation (autoCharges) already gives side B its
+                # tough status, read after this function sets the side, and the
+                # marker is still 0 here, so calling it too gave 2 tough status
+                # cards (seen in game, 2026-12-18). Only a villain already in
+                # play (Whisper in the Dark) needs it from here.
+                # Origine : Merlin - scenario Shadow Labyrinth (Shadowland), 2026-12-18.
+                if not enters and villain.alternate == "b" and villain.markers[ToughMarker] == 0:
                     lookForToughness(villain)
                 notify("Chamber of Vile Secrets: Shifting Corridors is set aside, {} is revealed. Discard any card attached to it.".format(villain.Name))
 
