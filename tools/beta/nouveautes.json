@@ -40,127 +40,27 @@
   ],
   "fonctionnalites": [
     {
-      "id": "psi-knife-double-chargement-url",
-      "statut": "propose",
-      "pr": 40,
-      "fr": {
-        "titre": "Psylocke : Psi-Knife plus en double au chargement par URL",
-        "texte": "Un deck Psylocke chargé depuis une URL marvelcdb ou mc4db plaçait ses 2 Psi-Knife sur la table et en laissait 2 autres dans le deck. Les cartes qui ont leur propre emplacement de mise en place ne sont plus ajoutées au deck."
-      },
-      "en": {
-        "titre": "Psylocke: Psi-Knife no longer duplicated on URL deck load",
-        "texte": "A Psylocke deck loaded from a marvelcdb or mc4db URL put its 2 Psi-Knives on the table and left 2 more in the deck. Cards that declare their own setup location are no longer added to the deck."
-      }
-    },
-    {
-      "id": "jetons-de-ressource",
+      "id": "jetons-sch-buf-manigances-victoire",
       "statut": "a_proposer",
       "fr": {
-        "titre": "Jetons de ressource Physique / Énergie / Mental / Illimité",
-        "texte": "Quatre nouveaux jetons libres dans « Create Special Token », un par type de ressource, avec un compteur de 0 à 5. Ils servent aux cartes qui font accumuler des ressources d'un type donné sur elles — Blackout et Tic-Tac-Toe de Deadpool, par exemple — là où la carte imprimée n'a pas la place de le montrer. Mêmes gestes que les jetons de stat : flèches Haut/Bas pour ±1, double-clic pour remettre à zéro."
+        "titre": "Nouveaux jetons : SCH, BUF et manigances en pile de victoire",
+        "texte": "Trois nouveaux jetons dans « Create Special Token ». SCH est un compteur de manigance (0 à 9, comme THW/ATK/DEF). BUF, bicolore bleu/rouge, suit un boost de stats : THW/ATK pour un allié, SCH/ATK pour un sbire. « Side Schemes in Victory » compte tout seul les manigances annexes de la pile de victoire et apparaît à côté du méchant au chargement d'un scénario."
       },
       "en": {
-        "titre": "Physical / Energy / Mental / Wild resource tokens",
-        "texte": "Four new free-standing tokens in “Create Special Token”, one per resource type, counting 0 to 5. They are meant for cards that have you pile resources of a given type onto them — Deadpool's Blackout and Tic-Tac-Toe, for instance — where the printed card has no room to show it. Same gestures as the stat tokens: Up/Down arrows for +/-1, double-click to reset."
+        "titre": "New tokens: SCH, BUF and side schemes in the Victory Display",
+        "texte": "Three new tokens in “Create Special Token”. SCH is a scheme counter (0 to 9, like THW/ATK/DEF). BUF, two-tone blue/red, tracks a stat boost: THW/ATK for an ally, SCH/ATK for a minion. “Side Schemes in Victory” counts the side schemes in the Victory Display by itself and appears next to the villain when a scenario is loaded."
       }
     },
     {
-      "id": "mot-cle-starting-markup",
+      "id": "kang-acceleration-1b-2a",
       "statut": "a_proposer",
       "fr": {
-        "titre": "Cartes « Starting. » : celles en gras arrivent aussi en main",
-        "texte": "Le moteur ne reconnaissait le mot-clé Starting. que sur les cartes dont le texte commence par le mot nu. Perception innée et Inspiration innée (pack Jessica Jones) l'écrivent en gras et restaient donc dans la pioche, sans le moindre message — alors qu'Agression innée, dans le même pack, fonctionnait. Les six cartes du mot-clé arrivent désormais en main de départ."
+        "titre": "Kang : les jetons Accélération suivent la manigance",
+        "texte": "Correctif d'un bug ancien : les jetons Accélération suivent désormais la manigance principale du scénario Kang, de la 1B (Kang's Arrival) vers la 2A (The Master of Time) quand Kang I est vaincu, puis de la 2B vers la 4A (Kang's Wrath)."
       },
       "en": {
-        "titre": "\"Starting.\" cards: the bold ones now reach your hand too",
-        "texte": "The engine only recognised the Starting. keyword on cards whose text begins with the bare word. Innate Perception and Innate Inspiration (Jessica Jones pack) write it in bold and were silently left in the deck - while Innate Aggression, in the very same pack, worked. All six cards carrying the keyword now reach the starting hand."
-      }
-    },
-    {
-      "id": "environnement-homme-absorbant",
-      "statut": "propose",
-      "fr": {
-        "titre": "L'Homme Absorbant pose son environnement",
-        "texte": "La manigance principale du scénario de l'Homme Absorbant demande, avant le premier tour, de défausser des cartes de la rencontre jusqu'à en révéler un environnement, de le mettre en jeu, puis de remettre la défausse dans la pioche et de la mélanger. Le moteur ne le faisait pas : la partie démarrait sans environnement. C'est fait automatiquement à la mise en place, et le journal annonce l'environnement révélé."
-      },
-      "en": {
-        "titre": "Absorbing Man now sets up its environment",
-        "texte": "The scenario's stage 1 main scheme asks, before the first turn, to discard cards from the encounter deck until an environment is discarded, put it into play, then shuffle the discard pile back into the deck. Nothing did it, so the game started with no environment at all. It now happens during setup, and the log names the environment that came up."
-      },
-      "pr": 36
-    },
-    {
-      "id": "scenario-par-code-mission",
-      "statut": "a_proposer",
-      "fr": {
-        "titre": "Monter un scénario avec son code mission mc4db",
-        "texte": "Sur mc4db, chaque configuration de scénario a un « code mission » que l'on peut copier. Dans OCTGN : clic droit sur la table → Setup → « Load Scenario (mc4db mission code) », collez le code, et la table se monte entièrement — vilain, sets modulaires et difficulté tels que vous les avez choisis sur le site, sans répondre aux trois questions habituelles. Si un des packs nécessaires n'est pas installé chez vous, rien n'est chargé et la liste des sets manquants s'affiche."
-      },
-      "en": {
-        "titre": "Set a scenario up from its mc4db mission code",
-        "texte": "Every scenario setup on mc4db has a copyable \"mission code\". In OCTGN: right-click the table → Setup → \"Load Scenario (mc4db mission code)\", paste the code, and the table is set up in full - villain, modular sets and difficulty exactly as picked on the site, without going through the usual three questions. If one of the required packs is not installed, nothing is loaded and the missing set codes are listed."
-      }
-    },
-    {
-      "id": "convergence-mecanismes-generiques",
-      "statut": "propose",
-      "fr": {
-        "titre": "Tous les héros passent par les mécanismes génériques",
-        "texte": "Demandé par le mainteneur du mod officiel : les onze héros qui gardaient un traitement particulier dans le moteur (Doctor Strange, Storm, Iceman, Hercules pour leurs pioches annexes ; Wolverine, Vision, Shadowcat, Phoenix, X-23, Wonder Man, Nick Fury pour leurs cartes posées à la mise en place) utilisent désormais les mêmes propriétés génériques que les nouveaux packs. Rien ne doit changer en jeu — si un de ces héros se met en place différemment d'avant (carte en double, pioche manquante, marqueurs absents sur Phoenix Force), signalez-le."
-      },
-      "en": {
-        "titre": "Every hero now goes through the generic mechanisms",
-        "texte": "Requested by the official mod maintainer: the eleven heroes that still had special-case engine code (Doctor Strange, Storm, Iceman, Hercules for their side decks; Wolverine, Vision, Shadowcat, Phoenix, X-23, Wonder Man, Nick Fury for their setup cards) now use the same generic properties as new packs. Nothing should change in play - if one of these heroes sets up differently than before (duplicated card, missing side deck, missing markers on Phoenix Force), please report it."
-      },
-      "pr": 32
-    },
-    {
-      "id": "pre-built-heros-non-officiels",
-      "statut": "a_proposer",
-      "fr": {
-        "titre": "Plus de plantage sur « An out of the box deck »",
-        "texte": "Choisir le deck de la boîte pour un héros dont la boîte n'existe pas encore affichait une erreur Python brute. Un message clair vous oriente désormais vers les sources qui fonctionnent pour tous les héros."
-      },
-      "en": {
-        "titre": "No more crash on \"An out of the box deck\"",
-        "texte": "Picking the printed deck for a hero whose box does not exist yet used to throw a raw Python error. A clear message now points you to the sources that work for every hero."
-      }
-    },
-    {
-      "id": "jetons-de-stat",
-      "statut": "propose",
-      "fr": {
-        "titre": "Jetons de stat THW / ATK / DEF / REC",
-        "texte": "Quand une stat de héros ou d'allié change en cours de partie, posez un jeton libre sur la table : clic droit sur la table → « Create Special Token ». Flèches Haut/Bas pour ±1 (0 à 9), double-clic pour remettre à zéro. Le visuel reprend les écussons des cartes, et la valeur survit à la sauvegarde."
-      },
-      "en": {
-        "titre": "THW / ATK / DEF / REC stat tokens",
-        "texte": "When a hero or ally stat changes mid-game, drop a free-standing token on the table: right-click the table → \"Create Special Token\". Up/Down arrows for +/-1 (0 to 9), double-click to reset. The art matches the card stat badges, and the value survives saving."
-      },
-      "pr": 34
-    },
-    {
-      "id": "jetons-speciaux",
-      "statut": "a_proposer",
-      "fr": {
-        "titre": "Horloge d'actions et compteurs à cases",
-        "texte": "Trois nouveaux types de jetons libres dans le menu « Create Special Token » : une horloge 0-6 pour compter les actions, et des compteurs à cases qu'on allume une à une (Alt+1 à Alt+4 ou clic droit) — aspects (4 cases classiques, plus un petit jeton 'Pool/Determination) et ressources (4 cases). Un seul geste commun à tous les jetons spéciaux : double-clic = remise à zéro (Alt+0 aussi) ; flèches Haut/Bas = ±1 sur les jetons à valeur. Tout est manuel : le jeton est un pense-bête visible de tous, aucune règle n'y est câblée."
-      },
-      "en": {
-        "titre": "Action clock and checklist counters",
-        "texte": "Three new kinds of free-standing tokens in the \"Create Special Token\" menu: a 0-6 action clock, and checklist counters whose boxes you light one by one (Alt+1 to Alt+4, or right-click) - aspects (the four classic ones, plus a small 'Pool/Determination token) and resources (4 boxes). One single gesture across every special token: double-click = reset (Alt+0 too); Up/Down arrows = +/-1 on value tokens. Everything is manual: the token is a visual reminder everyone can see, no rule is wired to it."
-      }
-    },
-    {
-      "id": "instrumentation-save-load",
-      "statut": "beta",
-      "fr": {
-        "titre": "Trace de sauvegarde/chargement",
-        "texte": "Propre à la bêta : chaque étape d'une sauvegarde ou d'un chargement de partie est écrite dans un fichier de trace, à côté du fichier de sauvegarde. OCTGN n'affiche jamais les erreurs de script ailleurs que dans la fenêtre de jeu, où elles disparaissent ; joignez ce fichier à un signalement."
-      },
-      "en": {
-        "titre": "Save/load tracing",
-        "texte": "Beta only: every step of a game save or load is written to a trace file, next to the save file. OCTGN never reports script errors anywhere but the game window, where they scroll away; attach this file to a bug report."
+        "titre": "Kang: acceleration tokens follow the main scheme",
+        "texte": "Fix for a long-standing bug: acceleration tokens now follow the main scheme in the Kang scenario, from 1B (Kang's Arrival) to 2A (The Master of Time) when Kang I is defeated, then from 2B to 4A (Kang's Wrath)."
       }
     }
   ],
@@ -189,6 +89,138 @@
         ],
         "attendu": "2 threats per hero: 4 with 2 players, 6 with 3, 8 with 4. The log states that number (\"threats from Hinder keyword\"). In solo, the same scheme must start at 0 instead.",
         "signaler_si": "The count differs from 2 x the number of heroes, or the scheme starts at 0 while several of you are playing. Please give the scenario, the player count and the log line."
+      }
+    },
+    {
+      "id": "big-apple-mise-en-place",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "The Big Apple : grille des lieux, Capos et option Uptown",
+        "pourquoi": "La mise en place du plateau (grille 3×3, un Capo par rangée, extension Uptown) est entièrement automatique et n'a jamais été jouée.",
+        "etapes": [
+          "« Load FanMade Villain » → The Big Apple, mode standard, sans Uptown : choisir 3 Capos.",
+          "Recommencer, annuler la fenêtre de choix des Capos.",
+          "Recommencer en expert, avec l'extension Uptown."
+        ],
+        "attendu": "Sans Uptown : les 9 lieux en grille 3×3 dans l'ordre (1 Hell's Kitchen … 9 Chinatown), 3 Capos face A au bout des rangées avec leurs PV, manigance + The City + Never Sleeps en haut, 9 Leads dans la pile Side, un jeton de position par joueur sur Midtown. Fenêtre annulée : 3 Capos au hasard. Uptown expert : rangée Upper West Side / Harlem / The Bronx ajoutée en haut, 4 Capos face B, manigance et environnements en colonne à gauche, 12 Leads ; rien ne chevauche les cartes des héros.",
+        "signaler_si": "Un lieu, un Capo ou un Lead manque ou est en double, des cartes se chevauchent, ou une erreur s'affiche. Préciser le mode et le nombre de joueurs."
+      },
+      "en": {
+        "titre": "The Big Apple: location grid, Capos and Uptown option",
+        "pourquoi": "The board setup (3×3 grid, one Capo per row, Uptown expansion) is fully automatic and has never been played.",
+        "etapes": [
+          "\"Load FanMade Villain\" → The Big Apple, standard mode, without Uptown: pick 3 Capos.",
+          "Start again and cancel the Capo choice dialog.",
+          "Start again in expert mode, with the Uptown expansion."
+        ],
+        "attendu": "Without Uptown: the 9 locations in a 3×3 grid in order (1 Hell's Kitchen … 9 Chinatown), 3 Capos side A at the end of the rows with their hit points, main scheme + The City + Never Sleeps on top, 9 Leads in the Side pile, one position token per player on Midtown. Dialog cancelled: 3 random Capos. Uptown expert: Upper West Side / Harlem / The Bronx row added on top, 4 Capos side B, main scheme and environments in a column on the left, 12 Leads; nothing overlaps the heroes' cards.",
+        "signaler_si": "A location, Capo or Lead is missing or duplicated, cards overlap, or an error appears. Say which mode and how many players."
+      }
+    },
+    {
+      "id": "punishment-kingsfall",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Punishment et Kingsfall : bon vilain et cartes de campagne",
+        "pourquoi": "Punishment pose deux vilains (Punisher et un subordonné) et Kingsfall reprend la mise en place de Kingpin : deux mécanismes neufs, jamais joués.",
+        "etapes": [
+          "« Load FanMade Villain » → Punishment, avec un subordonné (Hobgoblin ou Jigsaw).",
+          "« Load FanMade Villain » → Kingsfall, en standard puis en expert.",
+          "Non-régression : charger Kingpin depuis la liste officielle."
+        ],
+        "attendu": "Punishment : Punisher ET le subordonné sur la table, le subordonné avec sa menace imprimée + 5 par joueur, les 8 cartes de campagne une seule fois dans la pile Campaign. Kingsfall : mise en place identique à Kingpin (vilain selon la difficulté, The King's Gambit), SWAT Team et Tracksuit Mafia dans la pioche Rencontre, aucune question de modulaire, campagne Big Apple + campagne Fear No Evil dans la pile Campaign. Kingpin officiel inchangé.",
+        "signaler_si": "Un seul vilain posé (ou le mauvais), une carte de campagne manquante ou en double, une question de modulaire pour Kingsfall, ou Kingpin officiel modifié."
+      },
+      "en": {
+        "titre": "Punishment and Kingsfall: right villain and campaign cards",
+        "pourquoi": "Punishment puts two villains in play (Punisher and an underling) and Kingsfall reuses Kingpin's setup: two new mechanisms, never played.",
+        "etapes": [
+          "\"Load FanMade Villain\" → Punishment, with an underling (Hobgoblin or Jigsaw).",
+          "\"Load FanMade Villain\" → Kingsfall, in standard then expert mode.",
+          "Non-regression: load Kingpin from the official list."
+        ],
+        "attendu": "Punishment: Punisher AND the underling on the table, the underling with its printed threat + 5 per player, the 8 campaign cards once in the Campaign pile. Kingsfall: same setup as Kingpin (villain by difficulty, The King's Gambit), SWAT Team and Tracksuit Mafia in the encounter deck, no modular question, Big Apple campaign + Fear No Evil campaign in the Campaign pile. Official Kingpin unchanged.",
+        "signaler_si": "Only one villain placed (or the wrong one), a campaign card missing or duplicated, a modular question for Kingsfall, or official Kingpin changed."
+      }
+    },
+    {
+      "id": "the-vault-mise-en-place",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "The Vault : aucun vilain en jeu au départ",
+        "pourquoi": "The Vault est le seul scénario qui démarre sans vilain sur la table : la mise en place et la révélation des vilains suivent un chemin neuf du moteur.",
+        "etapes": [
+          "« Load FanMade Villain » → The Vault, en standard.",
+          "Recommencer en expert.",
+          "Retourner la manigance en 1B et révéler la carte du dessus de la pile Villain.",
+          "Non-régression : charger un autre scénario fanmade classique."
+        ],
+        "attendu": "Standard : aucune carte vilain sur la table, The Vault en jeu avec 4 cartes face cachée dessous, 4 stades I restants dans la pile Villain, Inspection of the Vault dans la pile Side, chaque sbire de némésis passe sous The Vault au début de partie. Expert : idem avec les stades II. Le vilain révélé se range à sa place d'activation, sans erreur. L'autre scénario pose toujours son vilain.",
+        "signaler_si": "Un vilain posé sur la table au départ, un nombre de cartes différent sous The Vault, une erreur à la révélation, ou un autre scénario sans vilain."
+      },
+      "en": {
+        "titre": "The Vault: no villain in play at the start",
+        "pourquoi": "The Vault is the only scenario that starts with no villain on the table: its setup and villain reveal go through a new engine path.",
+        "etapes": [
+          "\"Load FanMade Villain\" → The Vault, standard mode.",
+          "Start again in expert mode.",
+          "Flip the main scheme to 1B and reveal the top card of the Villain pile.",
+          "Non-regression: load another, classic fan-made scenario."
+        ],
+        "attendu": "Standard: no villain card on the table, The Vault in play with 4 facedown cards beneath it, 4 stage I villains left in the Villain pile, Inspection of the Vault in the Side pile, each nemesis minion goes beneath The Vault when the game starts. Expert: same with stage II. The revealed villain moves to its activation slot, with no error. The other scenario still puts its villain in play.",
+        "signaler_si": "A villain on the table at the start, a different number of cards beneath The Vault, an error on reveal, or another scenario with no villain."
+      }
+    },
+    {
+      "id": "titannus-albert",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Titannus (silhouette du géant) et Albert",
+        "pourquoi": "Titannus dispose son corps et ses cinq parties autour de lui par un bloc moteur neuf ; Albert est un héros fanmade jamais chargé.",
+        "etapes": [
+          "« Load FanMade Villain » → Titannus, en standard.",
+          "« Load FanMade Hero Deck » → Albert."
+        ],
+        "attendu": "Titannus : modulaire Trellion Ruse proposé, stades I-II dans la pile Villain, Titannus's Body en jeu avec ses 5 parties face Intact en silhouette à gauche du vilain (tête en haut ; bras, corps, bras ; les deux jambes en dessous), rien sur la rangée des héros. Albert : deck et némésis chargés.",
+        "signaler_si": "Une partie du corps manque, est empilée ou recouvre les cartes des héros, ou le deck d'Albert est incomplet."
+      },
+      "en": {
+        "titre": "Titannus (the giant's silhouette) and Albert",
+        "pourquoi": "Titannus lays out its body and five parts around itself through a new engine block; Albert is a fan-made hero never loaded.",
+        "etapes": [
+          "\"Load FanMade Villain\" → Titannus, standard mode.",
+          "\"Load FanMade Hero Deck\" → Albert."
+        ],
+        "attendu": "Titannus: Trellion Ruse modular offered, stages I-II in the Villain pile, Titannus's Body in play with its 5 parts Intact side up as a silhouette left of the villain (head on top; arm, body, arm; both legs below), nothing on the heroes row. Albert: deck and nemesis loaded.",
+        "signaler_si": "A body part is missing, stacked or covers the heroes' cards, or Albert's deck is incomplete."
+      }
+    },
+    {
+      "id": "guardians-flarking-galaxy",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Guardians of The Flarking Galaxy : scénarios et Nova Prime",
+        "pourquoi": "Pack généré sans test en jeu, avec une boutique de campagne de 28 cartes et des piles spéciales par scénario.",
+        "etapes": [
+          "« Load FanMade Villain » → The Gardener.",
+          "« Load FanMade Villain » → Warbringer.",
+          "« Load FanMade Villain » → The Magus.",
+          "« Load FanMade Hero Deck » → Nova Prime."
+        ],
+        "attendu": "The Gardener : Ship Command II (le Milano en jeu chez le premier joueur), 8 Flora Sapling mélangées dans la pile Special, 28 cartes dans Campaign. Warbringer : Heavy Cannon et Hyper Thrusters dans Special. The Magus : 4 modulaires à choisir, les 4 recommandés proposés. Nova Prime : Nova Helmet en jeu, némésis chargée.",
+        "signaler_si": "Un nombre de cartes différent, une carte dans la mauvaise pile, ou une image manquante."
+      },
+      "en": {
+        "titre": "Guardians of The Flarking Galaxy: scenarios and Nova Prime",
+        "pourquoi": "Pack generated without any in-game test, with a 28-card campaign shop and special piles per scenario.",
+        "etapes": [
+          "\"Load FanMade Villain\" → The Gardener.",
+          "\"Load FanMade Villain\" → Warbringer.",
+          "\"Load FanMade Villain\" → The Magus.",
+          "\"Load FanMade Hero Deck\" → Nova Prime."
+        ],
+        "attendu": "The Gardener: Ship Command II (the Milano in play for the first player), 8 Flora Sapling shuffled in the Special pile, 28 cards in Campaign. Warbringer: Heavy Cannon and Hyper Thrusters in Special. The Magus: 4 modulars to choose, the 4 recommended ones offered. Nova Prime: Nova Helmet in play, nemesis loaded.",
+        "signaler_si": "A different number of cards, a card in the wrong pile, or a missing image."
       }
     }
   ]
