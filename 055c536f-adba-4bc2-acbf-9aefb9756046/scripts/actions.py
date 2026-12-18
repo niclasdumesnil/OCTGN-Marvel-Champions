@@ -1528,6 +1528,28 @@ def heroSideDeckHome(card):
             return (c.controller, "Special")
     return None
 
+def shuffleNinjaIntoEncounter(group, x = 0, y = 0):
+    """Shuffles the top card of Elektra's Ninja deck into the encounter deck.
+
+    Several Elektra cards read "shuffle a Ninja card into the encounter deck":
+    the Ninja deck is shuffled and hidden, so the top card is a random one.
+    Its name stays secret in the log. Refused on any other side deck sharing
+    the Special pile (Doctor Strange, Storm...), whose cards are not
+    encounter cards.
+    Origine : Merlin - deck Ninja d'Elektra, Shift+N (2026-12-18).
+    """
+    mute()
+    if len(group) == 0:
+        whisper("{} is empty.".format(group.name))
+        return
+    card = group.top()
+    if card.Owner != 'ninja_by_ffg':
+        whisper("The top card of {} is not a Ninja card: nothing shuffled.".format(group.name))
+        return
+    card.moveTo(encounterDeck())
+    shuffle(encounterDeck())
+    notify("{} shuffles a Ninja card into the encounter deck.".format(me))
+
 def isHeroSideDeckCard(cards, x = 0, y = 0):
     """Menu filter: every selected card belongs to a hero side deck.
 

@@ -98,6 +98,30 @@
         "titre": "RTL token (Retaliate, 0 to 10)",
         "texte": "New \"RTL Token (Retaliate, 0-10)\" in Create Special Token: a Nightcrawler silhouette with the Retaliate value, set with the arrows from 0 to 10, like the THW/ATK/DEF tokens."
       }
+    },
+    {
+      "id": "buf-negatif",
+      "statut": "en_test",
+      "fr": {
+        "titre": "Jeton BUF négatif (-9 à 9)",
+        "texte": "Le jeton BUF descend maintenant sous zéro avec la flèche bas, jusqu'à -9 : un signe moins apparaît devant le chiffre. Les autres jetons de valeur s'arrêtent toujours à 0."
+      },
+      "en": {
+        "titre": "Negative BUF token (-9 to 9)",
+        "texte": "The BUF token now goes below zero with the down arrow, down to -9: a minus sign shows before the digit. The other value tokens still stop at 0."
+      }
+    },
+    {
+      "id": "ninja-vers-rencontre",
+      "statut": "en_test",
+      "fr": {
+        "titre": "Shift+N : une carte Ninja dans le deck rencontre",
+        "texte": "Nouvelle action « Shuffle a Ninja Card into the Encounter Deck » (Shift+N) sur le deck Ninja d'Elektra (pile Special) : la carte du dessus part dans le deck rencontre, qui est mélangé ; son nom reste secret."
+      },
+      "en": {
+        "titre": "Shift+N: a Ninja card into the encounter deck",
+        "texte": "New \"Shuffle a Ninja Card into the Encounter Deck\" action (Shift+N) on Elektra's Ninja deck (Special pile): the top card goes into the encounter deck, which is shuffled; its name stays secret."
+      }
     }
   ],
   "tests": [
@@ -403,6 +427,60 @@
         ],
         "attendu": "Shifting Corridors in play with no error, with 10 (all purpose) counters per player (7 in expert). The Special pile holds the 8 shuffled Trap! cards (7 Deadly Contraptions and Whisper in the Dark), none left in the encounter deck. A Dark Protégé is hidden in Side; the other 5 and the other villains' linked cards are in Removed, its 5 linked cards in the encounter deck. A discarded Trap! card goes to Special Discard, any other to the encounter discard. At 2A: Shifting Corridors goes to Removed, the Dark Protégé takes its place, side A with its HP (side B with a Tough status in expert). Heart of Shadow: one Creeping Corruption per player, side A.",
         "signaler_si": "An error at setup, wrong counters, a Trap! card left in the encounter deck or discarded to the wrong pile, the Dark Protégé visible from the start or missing at 2A, a duplicated or missing Creeping Corruption."
+      }
+    },
+    {
+      "id": "buf-negatif",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Jeton BUF négatif (-9 à 9)",
+        "pourquoi": "Le BUF peut maintenant suivre une baisse de statistique.",
+        "etapes": [
+          "Create Special Token → « BUF Token ».",
+          "Flèche bas depuis 0 jusqu'au bout, puis flèche haut jusqu'à 9.",
+          "Poser un jeton THW et vérifier qu'il s'arrête toujours à 0."
+        ],
+        "attendu": "Le BUF descend de 0 à -9 (signe moins devant le chiffre, dans la bulle) et s'y arrête, puis remonte jusqu'à 9. Le journal annonce chaque valeur. Le THW s'arrête à 0.",
+        "signaler_si": "Image manquante ou blanche pour une valeur négative, signe moins qui déborde, BUF bloqué à 0, ou un autre jeton qui passe sous zéro."
+      },
+      "en": {
+        "titre": "Negative BUF token (-9 to 9)",
+        "pourquoi": "The BUF can now track a lowered stat.",
+        "etapes": [
+          "Create Special Token → \"BUF Token\".",
+          "Down arrow from 0 as far as it goes, then up arrow up to 9.",
+          "Put a THW token and check it still stops at 0."
+        ],
+        "attendu": "The BUF goes from 0 to -9 (minus sign before the digit, inside the burst) and stops there, then back up to 9. The log announces each value. The THW stops at 0.",
+        "signaler_si": "Missing or blank image for a negative value, a minus sign overflowing, the BUF stuck at 0, or another token going below zero."
+      }
+    },
+    {
+      "id": "ninja-vers-rencontre",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Shift+N : une carte Ninja dans le deck rencontre",
+        "pourquoi": "Plusieurs cartes d'Elektra font mélanger une carte Ninja dans le deck rencontre.",
+        "etapes": [
+          "Charger un scénario, puis « Load Hero » → Elektra.",
+          "Noter le nombre de cartes de la pile Special (deck Ninja) et du deck rencontre.",
+          "Clic droit sur la pile Special → « Shuffle a Ninja Card into the Encounter Deck » (ou Shift+N sur la pile).",
+          "Avec un autre héros à deck annexe (Doctor Strange), essayer Shift+N sur sa pile Special."
+        ],
+        "attendu": "Le deck Ninja perd une carte, le deck rencontre en gagne une et il est mélangé ; le journal dit qu'une carte Ninja a été mélangée sans la nommer. Avec Doctor Strange, rien ne bouge et un message privé l'explique.",
+        "signaler_si": "La carte part ailleurs, son nom apparaît dans le journal, le deck rencontre n'est pas mélangé, une carte non Ninja part dans le deck rencontre, ou un message d'erreur Python s'affiche."
+      },
+      "en": {
+        "titre": "Shift+N: a Ninja card into the encounter deck",
+        "pourquoi": "Several Elektra cards have a Ninja card shuffled into the encounter deck.",
+        "etapes": [
+          "Load a scenario, then \"Load Hero\" → Elektra.",
+          "Note how many cards the Special pile (Ninja deck) and the encounter deck hold.",
+          "Right-click the Special pile → \"Shuffle a Ninja Card into the Encounter Deck\" (or Shift+N on the pile).",
+          "With another side-deck hero (Doctor Strange), try Shift+N on their Special pile."
+        ],
+        "attendu": "The Ninja deck loses one card, the encounter deck gains one and is shuffled; the log says a Ninja card was shuffled without naming it. With Doctor Strange nothing moves and a private message says why.",
+        "signaler_si": "The card goes elsewhere, its name shows in the log, the encounter deck is not shuffled, a non-Ninja card goes into the encounter deck, or a Python error message shows."
       }
     }
   ]
