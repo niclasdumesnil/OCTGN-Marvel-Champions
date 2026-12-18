@@ -1112,6 +1112,10 @@ def statTokenValue(card):
     alt = card.alternate
     if alt == "":
         return 0
+    # BUF negative faces: "m1".."m9" = -1..-9.
+    # Origine : Merlin - BUF negatif (2026-12-18).
+    if len(alt) > 1 and alt[0] == "m" and alt[1:].isdigit():
+        return -int(alt[1:])
     if alt[0].lower().isalpha():
         return ord(alt[0].lower()) - ord('a')
     return num(alt)
@@ -1120,12 +1124,18 @@ def modifyStatToken(card, delta):
     """Steps a value token by delta, clamped to its own 0-max range."""
     mute()
     maxValue = valueTokenMax.get(card.Type, 9)
+    # The BUF token goes down to -9 (a boost can also lower a stat), every
+    # other value token stops at 0.
+    # Origine : Merlin - BUF negatif (2026-12-18).
+    minValue = -9 if card.Name.startswith("BUF ") else 0
     old = statTokenValue(card)
-    new = max(0, min(maxValue, old + delta))
+    new = max(minValue, min(maxValue, old + delta))
     if new == old:
         return
     if new == 0:
         card.alternate = ""
+    elif new < 0:
+        card.alternate = "m" + str(-new)
     elif card.Type == 'clock_token':
         card.alternate = str(new)
     else:

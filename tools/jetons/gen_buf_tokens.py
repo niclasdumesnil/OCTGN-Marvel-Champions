@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Generateur du jeton BUF (boost de stats, alli\u00e9s THW/ATK, minions SCH/ATK), 0-9.
+"""Generateur du jeton BUF (boost de stats, alli\u00e9s THW/ATK, minions SCH/ATK), -9 a 9.
 
 Meme forme que les jetons de stat : moitie gauche prise au jeton THW (bleu),
 moitie droite au jeton ATK (rouge) - les deux ont la meme silhouette et le meme
@@ -40,7 +40,18 @@ def draw_label(d, txt):
         d.text((x, 242), c, font=f, fill=(255, 255, 255, 255), anchor='lm')
         x += w + track
 
-def make(suffix, dst):
+def add_minus(im):
+    """Negative faces (-1..-9): a minus sign in the burst's left lobe, white with a
+    black rim and the same slant as the digits. Origine : Merlin - BUF negatif
+    (2026-12-18).
+    """
+    d = ImageDraw.Draw(im)
+    x0, y0, w, h, sk = 54, 121, 30, 13, 3
+    d.polygon([(x0 + sk - 5, y0 - 5), (x0 + w + sk + 5, y0 - 5), (x0 + w + 5, y0 + h + 5), (x0 - 5, y0 + h + 5)], fill=(0, 0, 0, 255))
+    d.polygon([(x0 + sk, y0), (x0 + w + sk, y0), (x0 + w, y0 + h), (x0, y0 + h)], fill=(255, 255, 255, 255))
+    return im
+
+def make(suffix, dst, negative=False):
     left = Image.open(os.path.join(CARDS, THW_ID + suffix + '.png')).convert('RGBA')
     right = Image.open(os.path.join(CARDS, ATK_ID + suffix + '.png')).convert('RGBA')
     im = left.copy()
@@ -48,6 +59,8 @@ def make(suffix, dst):
     d = ImageDraw.Draw(im)
     d.rectangle((60, 224, 240, 266), fill=(0, 0, 0, 255))
     draw_label(d, 'BUF')
+    if negative:
+        im = add_minus(im)
     im.save(dst)
 
 if __name__ == '__main__':
@@ -57,4 +70,7 @@ if __name__ == '__main__':
     for v in range(10):
         suffix = '' if v == 0 else '.' + chr(ord('a') + v)
         make(suffix, os.path.join(out, 'BUF%s.png' % suffix))
-    print('10 images generees dans', out)
+    # Negative faces, alternate type "m1".."m9" (BUF Token (-1)..(-9)).
+    for v in range(1, 10):
+        make('.' + chr(ord('a') + v), os.path.join(out, 'BUF.m%d.png' % v), negative=True)
+    print('19 images generees dans', out)
