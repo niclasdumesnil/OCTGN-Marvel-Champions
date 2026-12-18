@@ -346,29 +346,29 @@
       "joueurs": "1+ (2 conseillé)",
       "fr": {
         "titre": "Shadowland : scénario Heart of Shadow (Krahllak)",
-        "pourquoi": "Nouveau pack officiel Shadowland, lot 1 sur 3 : seul Heart of Shadow est jouable pour l'instant. Mise en place nouvelle : une Creeping Corruption par joueur ; la manigance passe en 2A quand Krahllak est vaincu.",
+        "pourquoi": "Nouveau pack officiel Shadowland, scénario 1 sur 3 (Heart of Shadow). Mise en place nouvelle : une Creeping Corruption par joueur, chargée dans la pile Side puis posée une seule fois ; la manigance passe en 2A quand Krahllak est vaincu.",
         "etapes": [
           "Installer les images Shadowland (EN ou FR) depuis le hub.",
           "Charger son héros, puis « Load Villain » → Heart of Shadow, en standard, avec Ninja Swarm.",
           "Regarder la table, la pile Side et le deck rencontre.",
-          "Vaincre Krahllak I (« Next Villain »).",
-          "Recommencer en expert."
+          "Vaincre Krahllak I (« Next Villain »), puis regarder de nouveau les Creeping Corruption.",
+          "Recommencer en expert, à deux joueurs si possible."
         ],
         "attendu": "Krahllak I et Dark Invitation en jeu (Krahllak II en expert). Chaque joueur a une Creeping Corruption au-dessus de son identité, sous son contrôle, côté Setup ; les copies en trop sont dans la pile Side, aucune dans le deck rencontre. Quand Krahllak est vaincu, le stade suivant arrive et Dark Invitation passe à Beast Be Praised (2A). Toutes les cartes ont leur image.",
-        "signaler_si": "Pas de Creeping Corruption, une Creeping Corruption au mauvais joueur ou restée dans le deck rencontre, manigance qui n'avance pas à la défaite de Krahllak, carte sans image, ou « Dark Protégé » proposé comme scénario."
+        "signaler_si": "Pas de Creeping Corruption, une Creeping Corruption au mauvais joueur, restée dans le deck rencontre ou reposée en double quand Krahllak change de stade, manigance qui n'avance pas à la défaite de Krahllak, carte sans image, ou « Dark Protégé » proposé comme scénario."
       },
       "en": {
         "titre": "Shadowland: Heart of Shadow scenario (Krahllak)",
-        "pourquoi": "New official Shadowland pack, batch 1 of 3: only Heart of Shadow is playable for now. New setup: one Creeping Corruption per player; the main scheme moves to 2A when Krahllak is defeated.",
+        "pourquoi": "New official Shadowland pack, scenario 1 of 3 (Heart of Shadow). New setup: one Creeping Corruption per player, loaded into the Side pile then put into play only once; the main scheme moves to 2A when Krahllak is defeated.",
         "etapes": [
           "Install the Shadowland images (EN or FR) from the hub.",
           "Load your hero, then \"Load Villain\" → Heart of Shadow, standard, with Ninja Swarm.",
           "Look at the table, the Side pile and the encounter deck.",
-          "Defeat Krahllak I (\"Next Villain\").",
-          "Do it again in expert."
+          "Defeat Krahllak I (\"Next Villain\"), then look at the Creeping Corruptions again.",
+          "Do it again in expert, with two players if possible."
         ],
         "attendu": "Krahllak I and Dark Invitation in play (Krahllak II in expert). Each player has a Creeping Corruption above their identity, under their control, Setup side up; the spare copies are in the Side pile, none in the encounter deck. When Krahllak is defeated, the next stage comes in and Dark Invitation moves to Beast Be Praised (2A). Every card has its image.",
-        "signaler_si": "No Creeping Corruption, one given to the wrong player or left in the encounter deck, main scheme not advancing when Krahllak is defeated, a card without image, or \"Dark Protégé\" offered as a scenario."
+        "signaler_si": "No Creeping Corruption, one under the wrong player, left in the encounter deck or put into play a second time when Krahllak changes stage, a main scheme that does not advance on Krahllak's defeat, a card without image, or \"Dark Protégé\" offered as a scenario."
       }
     },
     {
