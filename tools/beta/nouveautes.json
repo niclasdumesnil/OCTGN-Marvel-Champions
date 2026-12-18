@@ -385,8 +385,8 @@
           "Vaincre le vilain une seconde fois.",
           "Recommencer en expert, en notant les PV du vilain."
         ],
-        "attendu": "Un des six Dark Protégés, côté A, avec 15 PV par joueur (18 par joueur en expert). Deux environnements « The Streets Below » en jeu (Villain Position et Hero Position). Le deck rencontre contient 5 cartes Dark Protégé liées au vilain tiré ; les 5 autres vilains et les autres cartes liées sont dans Removed. Première défaite : le vilain passe côté B avec 18 PV par joueur (21 en expert), l'environnement Villain Position se retourne en « Atop the Tenshu », et le journal rappelle de distribuer une carte rencontre face cachée à chacun. En passant à Fortress Lockdown (2A), la position du vilain change encore. Seconde défaite : le journal annonce la victoire.",
-        "signaler_si": "Pas de vilain, vilain tiré toujours le même, mauvaises cartes liées dans le deck, PV faux, environnement qui ne se retourne pas, ou « Next Villain » sans effet."
+        "attendu": "Un des six Dark Protégés, côté A, avec 15 PV par joueur (18 par joueur en expert). Deux environnements « The Streets Below » en jeu (Villain Position et Hero Position). Le deck rencontre contient 5 cartes Dark Protégé liées au vilain tiré ; les 5 autres vilains et les autres cartes liées sont dans Removed. Première défaite : le vilain passe côté B avec 18 PV par joueur (21 en expert) et un jeton Tough (Ténacité), l'environnement Villain Position se retourne en « Atop the Tenshu », et le journal rappelle de distribuer une carte rencontre face cachée à chacun. En passant à Fortress Lockdown (2A), la position du vilain change encore. Seconde défaite : le journal annonce la victoire.",
+        "signaler_si": "Pas de vilain, vilain tiré toujours le même, mauvaises cartes liées dans le deck, PV faux, pas de jeton Tough côté B, environnement qui ne se retourne pas, ou « Next Villain » sans effet."
       },
       "en": {
         "titre": "Shadowland: Shadows in the Night scenario (Dark Protégé)",
@@ -399,8 +399,8 @@
           "Defeat the villain a second time.",
           "Do it again in expert, noting the villain's hit points."
         ],
-        "attendu": "One of the six Dark Protégés, side A, with 15 HP per player (18 per player in expert). Two \"The Streets Below\" environments in play (Villain Position and Hero Position). The encounter deck holds the 5 Dark Protégé cards linked to the drawn villain; the other 5 villains and linked cards are in Removed. First defeat: the villain flips to side B with 18 HP per player (21 in expert), the Villain Position environment flips to \"Atop the Tenshu\", and the log reminds to deal each player a facedown encounter card. Moving to Fortress Lockdown (2A) changes the villain's position again. Second defeat: the log announces the win.",
-        "signaler_si": "No villain, always the same villain, wrong linked cards in the deck, wrong HP, an environment that does not flip, or \"Next Villain\" doing nothing."
+        "attendu": "One of the six Dark Protégés, side A, with 15 HP per player (18 per player in expert). Two \"The Streets Below\" environments in play (Villain Position and Hero Position). The encounter deck holds the 5 Dark Protégé cards linked to the drawn villain; the other 5 villains and linked cards are in Removed. First defeat: the villain flips to side B with 18 HP per player (21 in expert) and a Tough status (Toughness), the Villain Position environment flips to \"Atop the Tenshu\", and the log reminds to deal each player a facedown encounter card. Moving to Fortress Lockdown (2A) changes the villain's position again. Second defeat: the log announces the win.",
+        "signaler_si": "No villain, always the same villain, wrong linked cards in the deck, wrong HP, no Tough status on side B, an environment that does not flip, or \"Next Villain\" doing nothing."
       }
     },
     {

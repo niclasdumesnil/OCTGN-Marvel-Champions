@@ -1643,9 +1643,10 @@ def nextVillainStageSetup(vName = None):
     # hit points, and change the villain's position. Deal each player 1
     # facedown encounter card. If the villain is defeated on side B, the
     # players win the game." The generic branch below would look for another
-    # villain card instead. No tough status card on the flip: flipping is not
-    # entering play (Toughness, RRG). Dealing the facedown cards is left to
-    # the players (Ctrl+U on the encounter deck), as everywhere else.
+    # villain card instead. Side B with Toughness gets its tough status card
+    # (Merlin's call, 2026-12-18: the new side is treated like a new villain
+    # stage, as Next Villain does elsewhere). Dealing the facedown cards is
+    # left to the players (Ctrl+U on the encounter deck), as everywhere else.
     # Origine : Merlin - scenario Shadows in the Night (Shadowland), 2026-12-18.
     elif vName == 'Shadows in the Night':
         vCardOnTable = filter(lambda card: card.Type == "villain" and card.Owner == 'dark_protege', table)
@@ -1655,6 +1656,9 @@ def nextVillainStageSetup(vName = None):
         if villain.alternate == "":
             villain.alternate = "b"
             villain.markers[HealthMarker] = darkProtegeHP(villain)
+            update()
+            if villain.markers[ToughMarker] == 0:
+                lookForToughness(villain)
             notify("{} flips to side B, hit points reset.".format(villain.Name))
             changeVillainPosition()
             notify("Deal each player 1 facedown encounter card (Ctrl+U on the encounter deck).")
