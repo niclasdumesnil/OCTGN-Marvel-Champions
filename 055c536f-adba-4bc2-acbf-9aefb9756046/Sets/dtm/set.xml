@@ -252,7 +252,7 @@ Max 1 per player.
       <property name="Resource_Physical" value="1"/>
       <property name="Attribute" value="Condition."/>
       <property name="Text" value="While your hero's remaining hit points are less than half your hero's maximum hit points, your hero gains retaliate 1."/>
-      <property name="Quote" value="“Feel the pain, killer! Feel it burn! Feel what you have inflicted on others!” –Daniel Ketch"/>
+      <property name="Quote" value="“Feel the pain, killer! Feel it burn! Feel what you have inflicted on others!” -Daniel Ketch"/>
     </card>
     <card name="Galvanize" id="65becd33-a610-4313-9d2f-27670e044019">
       <property name="CardNumber" value="44119"/>
@@ -303,9 +303,9 @@ Max 1 per player.
       <property name="Cost" value="3"/>
       <property name="HP" value="2"/>
       <property name="Attack" value="1"/>
-      <property name="AttackCost" value="2"/>
-      <property name="Thwart" value="3"/>
-      <property name="ThwartCost" value="2"/>
+      <property name="AttackCost" value="1"/>
+      <property name="Thwart" value="2"/>
+      <property name="ThwartCost" value="1"/>
       <property name="Unique" value="True"/>
       <property name="Resource_Mental" value="1"/>
       <property name="Attribute" value="Avenger. X-Men."/>
@@ -362,7 +362,7 @@ Elektra's attacks gain piercing and ranged.</property>
       <property name="ThwartCost" value="1"/>
       <property name="Unique" value="True"/>
       <property name="Resource_Physical" value="1"/>
-      <property name="Attribute" value="Avenger."/>
+      <property name="Attribute" value="Avenger. Hero For Hire."/>
       <property name="Text">Fragile. (&lt;i&gt;Attacks against this character gain overkill.&lt;/i&gt;)
 &lt;b&gt;Response&lt;/b&gt;: After Shang-Chi removes the last threat from a scheme or defeats a minion, ready him.</property>
     </card>
@@ -1262,7 +1262,7 @@ While your hero's remaining hit points are less than half your hero's starting h
       <property name="Cost" value="1"/>
       <property name="Unique" value="False"/>
       <property name="Resource_Mental" value="1"/>
-      <property name="Attribute" value="Attack. Psionic."/>
+      <property name="Attribute" value="Attack. Tactic."/>
       <property name="Text">Attach to an enemy.
 &lt;b&gt;Hero Interrupt&lt;/b&gt; (&lt;i&gt;attack&lt;/i&gt;): When you attack attached enemy, discard each [[TACTIC]] upgrade attached to them → deal 2 damage to that enemy for each upgrade discarded this way. This attack gains overkill.</property>
     </card>
@@ -1840,7 +1840,7 @@ Retaliate 2.
       <property name="Text">Max 1 per round.
 &lt;b&gt;Hero Action&lt;/b&gt;: Heal 2 damage from each damaged enemy → ready a friendly character for each enemy healed this way.</property>
       <property name="Quote">“You are fortunate Doom is graciou-“
-“Shut up.” –Doctor Doom &amp; Doctor Strange</property>
+“Shut up.” -Doctor Doom &amp; Doctor Strange</property>
     </card>
     <card name="MRVL Network" id="65becd33-a610-4313-9d2f-27670e044128">
       <property name="CardNumber" value="44228"/>
@@ -1854,7 +1854,7 @@ Retaliate 2.
       <property name="Attribute" value="Location."/>
       <property name="Text">Uses (3 replay counters).
 &lt;b&gt;Response&lt;/b&gt;: After an enemy takes damage during the villain phase, remove 1 replay counter from here → ready a character you control.</property>
-      <property name="Quote" value="“They say he favors his left. Let's go!” –Microbe"/>
+      <property name="Quote" value="“They say he favors his left. Let's go!” -Microbe"/>
     </card>
     <card name="Determined Conditioning" id="65becd33-a610-4313-9d2f-27670e044129">
       <property name="CardNumber" value="44229"/>
@@ -2014,7 +2014,7 @@ Attached minion gains fragile.
       <property name="Attribute" value="Condition."/>
       <property name="Text">Attach to an ally or non-[[Elite]] minion.
 Treat attached character's printed text box as blank (except for [[Traits]]).</property>
-      <property name="Quote" value="“Something is off here.” –Daredevil"/>
+      <property name="Quote" value="“Something is off here.” -Daredevil"/>
     </card>
     <card name="Path Of Mercy" id="65becd33-a610-4313-9d2f-27670e000140">
       <property name="CardNumber" value="44240"/>
@@ -2063,7 +2063,7 @@ Treat attached character's printed text box as blank (except for [[Traits]]).</p
       <property name="Attribute" value="Condition."/>
       <property name="Text">Starting. (&lt;i&gt;You may add this card to your hand before drawing your starting hand.&lt;/i&gt;)
 Your identity gets -6 hit points and your hero gets +1 hand size.</property>
-      <property name="Quote" value="“This may be trickier than usual.” –Tony Stark"/>
+      <property name="Quote" value="“This may be trickier than usual.” -Tony Stark"/>
     </card>
     <card name="Revenger" id="65becd33-a610-4313-9d2f-27670e000144">
       <property name="CardNumber" value="44244"/>
@@ -2126,7 +2126,7 @@ Your identity gets -6 hit points and your hero gets +1 hand size.</property>
       <property name="Text">Victory 0. Personal &lt;i&gt;(characters other than the identity of the player who put this card into play cannot interact with it.&lt;/i&gt;)
 &lt;b&gt;Action&lt;/b&gt;: Exhaust your identity → remove 3 threat from here.
 &lt;b&gt;When Defeated&lt;/b&gt;: Draw 3 cards. Summon the Black Belt upgrade and attach it to your identity.</property>
-      <property name="Quote" value="“Show me what you got.” –Shang-Chi"/>
+      <property name="Quote" value="“Show me what you got.” -Shang-Chi"/>
     </card>
     <card name="&quot;suit Up.&quot;" id="65becd33-a610-4313-9d2f-27670e000148">
       <property name="CardNumber" value="44248"/>
@@ -2139,7 +2139,80 @@ Your identity gets -6 hit points and your hero gets +1 hand size.</property>
       <property name="Attribute" value="Condition."/>
       <property name="Text">Starting. &lt;i&gt;(You may add this card to your hand before drawing your starting hand.)&lt;/i&gt;
 Your hero gets -1 hand size and your identity gets +6 hit points.</property>
-      <property name="Quote" value="“Luke, you get to knock on the door.” –Iron Man"/>
+      <property name="Quote" value="“Luke, you get to knock on the door.” -Iron Man"/>
+    </card>
+    <card name="Luke Cage" id="65becd33-a610-4313-9d2f-27670e000149">
+      <property name="CardNumber" value="44249"/>
+      <property name="Position" value="149"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="ally"/>
+      <property name="Faction" value="determination"/>
+      <property name="Cost" value="4"/>
+      <property name="HP" value="3"/>
+      <property name="Attack" value="2"/>
+      <property name="AttackCost" value="1"/>
+      <property name="Thwart" value="1"/>
+      <property name="ThwartCost" value="1"/>
+      <property name="Unique" value="True"/>
+      <property name="Resource_Physical" value="1"/>
+      <property name="Attribute" value="Hero For Hire."/>
+      <property name="Text">Luke Cage can have any number of tough status cards and enters play with 2.
+&lt;b&gt;Action&lt;/b&gt;: Discard a tough status card from Luke Cage → place 1 all-purpose counter on either Iron Fist or Luke Cage.
+&lt;b&gt;Interrupt&lt;/b&gt;: When Iron Fist or Luke Cage uses a basic power, discard 1 all-purpose counter from him → he gets +2 or +1 or -1 for that use.</property>
+    </card>
+    <card name="Mind Over Matter" id="65becd33-a610-4313-9d2f-27670e000150">
+      <property name="CardNumber" value="44250"/>
+      <property name="Position" value="150"/>
+      <property name="Quantity" value="3"/>
+      <property name="Type" value="upgrade"/>
+      <property name="Faction" value="determination"/>
+      <property name="Cost" value="1"/>
+      <property name="Unique" value="False"/>
+      <property name="Resource_Mental" value="1"/>
+      <property name="Attribute" value="Skill."/>
+      <property name="Text">[star] Discount 1 ([[Martial Artist]] or [[Spy]]).
+Temporary. Max 1 per player.
+&lt;b&gt;Response&lt;/b&gt;: After you play a card &lt;i&gt;(including this one)&lt;/i&gt; take 1 damage → choose to either remove 1 threat from a scheme, deal 1 damage to an enemy, or heal 1 damage from a character.</property>
+    </card>
+    <card name="Simple Clarification" id="65becd33-a610-4313-9d2f-27670e000151">
+      <property name="CardNumber" value="44251"/>
+      <property name="Position" value="151"/>
+      <property name="Quantity" value="3"/>
+      <property name="Type" value="event"/>
+      <property name="Faction" value="determination"/>
+      <property name="Cost" value="0"/>
+      <property name="Unique" value="False"/>
+      <property name="Resource_Physical" value="1"/>
+      <property name="Attribute" value="Tactic."/>
+      <property name="Text" value="&lt;b&gt;Hero Action&lt;/b&gt;: You may treat the next damage you deal as a basic attack. Discard 1 stunned or confused status card from an enemy → deal 5 damage to that enemy."/>
+      <property name="Quote" value="“Still confused? Let me clarify.” -Elektra"/>
+    </card>
+    <card name="Switcheroo" id="65becd33-a610-4313-9d2f-27670e000152">
+      <property name="CardNumber" value="44252"/>
+      <property name="Position" value="152"/>
+      <property name="Quantity" value="3"/>
+      <property name="Type" value="event"/>
+      <property name="Faction" value="determination"/>
+      <property name="Cost" value="0"/>
+      <property name="Unique" value="False"/>
+      <property name="Resource_Energy" value="1"/>
+      <property name="Attribute" value="Tactic."/>
+      <property name="Text" value="&lt;b&gt;Hero Action&lt;/b&gt;: You may stun/confuse a character you control or give an enemy a tough status card. Choose 2 status cards among enemies and characters you control → swap those status cards."/>
+      <property name="Quote" value="“This is weird. Jinx.” -Ms. Marvel &amp; Spider-Man"/>
+    </card>
+    <card name="Seeing Red" id="65becd33-a610-4313-9d2f-27670e000153">
+      <property name="CardNumber" value="44253"/>
+      <property name="Position" value="153"/>
+      <property name="Quantity" value="3"/>
+      <property name="Type" value="upgrade"/>
+      <property name="Faction" value="determination"/>
+      <property name="Cost" value="0"/>
+      <property name="Unique" value="False"/>
+      <property name="Resource_Physical" value="1"/>
+      <property name="Attribute" value="Condition."/>
+      <property name="Text">Play under the control of any player whose identity has sustained 6 or more damage.
+Temporary.
+Your hero gets -1 THW and gains villainous.</property>
     </card>
   </cards>
 </set>
