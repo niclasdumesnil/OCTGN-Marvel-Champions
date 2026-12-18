@@ -337,6 +337,10 @@
         <globalvariable name="done" value="" />
         <globalvariable name="heroPlayed" value="" />
         <globalvariable name="cardForm" value="alter_ego" />
+        <!-- CHI tokens tied to the Iron Fist cards that hold chi counters
+             (Embody The Dragon, Lack Of Chi): {token id: card id}.
+             Origine : Merlin - CHI des cartes d'Iron Fist (2026-12-18). -->
+        <globalvariable name="chiLinks" value="{}" />
         <counter name="Max HP" default="0" reset="True" icon="symbols/health.png" />
         <counter name="Default Card Draw" default="0" reset="True" icon="symbols/open-hands.png" />
         <counter name="Additionnal Alter-Ego Card Draw" default="0" reset="True" icon="symbols/open-hands-alter.png" />

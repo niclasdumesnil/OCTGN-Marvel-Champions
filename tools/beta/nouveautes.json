@@ -152,11 +152,11 @@
       "statut": "en_test",
       "fr": {
         "titre": "Menu « Create Hero Token » : jeton CHI d'Iron Fist (0-10)",
-        "texte": "Nouveau menu « Create Hero Token » sous « Create Special Token », pour les jetons propres à un héros. Premier jeton : CHI d'Iron Fist, de 0 à 10, réglé avec les flèches comme les autres jetons de valeur."
+        "texte": "Nouveau menu « Create Hero Token » sous « Create Special Token », pour les jetons propres à un héros. Premier jeton : CHI d'Iron Fist, de 0 à 10, réglé avec les flèches comme les autres jetons de valeur. Embody The Dragon et Lack Of Chi reçoivent leur propre jeton CHI à 0 en arrivant sur la table ; il disparaît quand la carte quitte la table."
       },
       "en": {
         "titre": "\"Create Hero Token\" menu: Iron Fist's CHI token (0-10)",
-        "texte": "New \"Create Hero Token\" menu under \"Create Special Token\", for hero-specific tokens. First token: Iron Fist's CHI, 0 to 10, set with the arrows like the other value tokens."
+        "texte": "New \"Create Hero Token\" menu under \"Create Special Token\", for hero-specific tokens. First token: Iron Fist's CHI, 0 to 10, set with the arrows like the other value tokens. Embody The Dragon and Lack Of Chi get their own CHI token at 0 when they enter play; it is removed when the card leaves the table."
       }
     }
   ],
@@ -629,6 +629,34 @@
         ],
         "attendu": "The CHI token (black burst, gold 氣 character, CHI band) shows at 0, goes up to 10 and stops there, back down to 0 without going negative; double-click resets it to 0. The log announces each value.",
         "signaler_si": "Menu missing or misplaced, missing or blank image for a value, token stuck, value above 10 or below 0, or a Python error message."
+      }
+    },
+    {
+      "id": "jetons-hors-piles-chi-cartes",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Jetons jamais dans une pile, CHI des cartes d'Iron Fist",
+        "pourquoi": "Un jeton n'est pas une carte : il ne doit jamais finir dans une défausse ou un deck. Les cartes d'Iron Fist qui portent des chi ont leur jeton.",
+        "etapes": [
+          "Créer un jeton (BUF, RTL ou CHI) et appuyer sur Suppr ; en créer un autre et le glisser à la souris dans une défausse.",
+          "Shadow Labyrinth : Suppr sur la carte Trap Deck.",
+          "Avec Iron Fist : jouer Embody The Dragon, monter son jeton CHI à 3, puis défausser la carte (Suppr).",
+          "Si possible, recevoir l'obligation Lack Of Chi et la défausser."
+        ],
+        "attendu": "Suppr et le glisser-déposer suppriment le jeton ou la carte Trap Deck, aucune défausse ne les reçoit. Embody The Dragon et Lack Of Chi arrivent avec un jeton CHI à 0 à leur gauche, qui disparaît avec la carte quelle que soit sa valeur. Le CHI de l'identité n'est pas touché.",
+        "signaler_si": "Jeton ou Trap Deck retrouvé dans une pile, jeton CHI absent, en double, ou qui reste sur la table après la défausse, CHI de l'identité supprimé, ou un message d'erreur Python."
+      },
+      "en": {
+        "titre": "Tokens never in a pile, CHI on Iron Fist's cards",
+        "pourquoi": "A token is not a card: it must never end up in a discard pile or deck. Iron Fist's cards that hold chi get their token.",
+        "etapes": [
+          "Create a token (BUF, RTL or CHI) and press Del; create another and drag it into a discard pile.",
+          "Shadow Labyrinth: Del on the Trap Deck card.",
+          "With Iron Fist: play Embody The Dragon, raise its CHI token to 3, then discard the card (Del).",
+          "If possible, get the Lack Of Chi obligation and discard it."
+        ],
+        "attendu": "Del and drag-and-drop delete the token or the Trap Deck card, no discard pile receives them. Embody The Dragon and Lack Of Chi come with a CHI token at 0 on their left, removed with the card whatever its value. The identity's CHI is untouched.",
+        "signaler_si": "Token or Trap Deck found in a pile, CHI token missing, duplicated, or left on the table after the discard, identity CHI deleted, or a Python error message."
       }
     }
   ]

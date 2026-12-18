@@ -449,6 +449,12 @@ def moveCards(args):
     magneticGrid(args)
     autoCharges(args)
     magikDeck(args)
+    # Tokens that are not cards never stay in a pile, and a card holding a
+    # CHI token takes it with it when it leaves the table.
+    # Origine : Merlin - jetons hors des piles, CHI des cartes d'Iron Fist (2026-12-18).
+    # CHI first: tokensNeverInPiles() may delete a card of the move.
+    chiTokensFollowCards(args)
+    tokensNeverInPiles(args)
     # Keep the side-schemes-won counter in step with the Victory Display.
     # Origine : Merlin - compteur de manigances annexes (2026-11-07).
     refreshVictoryCounters()
@@ -1464,6 +1470,13 @@ def discard(card, x = 0, y = 0):
         notify("{} removes the {} token.".format(me, card.Name.split(" (")[0]))
         card.delete()
         return
+    # Shadow Labyrinth's Trap Deck card is a table marker too: Del removes it
+    # instead of dropping it in a player's discard pile.
+    # Origine : Merlin - jetons hors des piles (2026-12-18).
+    if card.Type == "trap_deck":
+        notify("{} removes the Trap Deck card.".format(me))
+        card.delete()
+        return
     card.controller = me
 
     # A player card can name the pile of its OWN player it goes back to when it
@@ -2177,6 +2190,79 @@ def autoCharges(args):
                 # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
                 if card.Type == "villain" and getGlobalVariable("villainSetup") == "The Vault":
                     vaultVillainSlot(card)
+
+def tokensNeverInPiles(args):
+    """A special token or the Trap Deck card dragged by hand into a pile (a
+    discard pile, a deck, a hand) is deleted: it is not a card, and once
+    there it would come back with the deck at the next reshuffle. The shared
+    Removed pile is let through, it is where the Shadow Labyrinth setup puts
+    the Trap Deck card away (stage 2A).
+    Origine : Merlin - jetons hors des piles (2026-12-18).
+    """
+    for i in range(len(args.cards)):
+        card = args.cards[i]
+        dest = args.toGroups[i]
+        if dest == table or card.controller != me:
+            continue
+        if dest == removedFromGameDeck():
+            continue
+        if isSpecialToken([card]) or card.Type == "trap_deck":
+            notify("{} removes {} (a token never goes into a pile).".format(me, card.Name.split(" (")[0]))
+            card.delete()
+
+# Cards that hold chi counters of their own: Embody The Dragon (64009, "the
+# number of chi counters on this card") and Lack Of Chi (64026, the Danny
+# Rand obligation that takes them). The other Temporary upgrades of Iron Fist
+# only remove counters from the identity: they get no token.
+# Origine : Merlin - CHI des cartes d'Iron Fist (2026-12-18).
+chiHoldingCards = ("64009", "64026")
+
+def chiLinks():
+    """Which CHI token belongs to which card, kept in the player's chiLinks
+    global variable as {token id: card id}."""
+    return eval(me.getGlobalVariable("chiLinks") or "{}")
+
+def addChiToken(card):
+    """Creates a CHI token at 0 just left of a chi-holding card entering play
+    and remembers the link, so that the token leaves with the card.
+    Origine : Merlin - CHI des cartes d'Iron Fist (2026-12-18).
+    """
+    links = chiLinks()
+    if card._id in links.values():
+        return
+    x, y = card.position
+    token = table.create(statTokenIds["CHI"], x - 38, y, 1, True)
+    links[token._id] = card._id
+    me.setGlobalVariable("chiLinks", str(links))
+    notify("{} places a CHI token at 0 next to {}.".format(me, card))
+
+def chiTokensFollowCards(args):
+    """Pile to table: a chi-holding card gets its CHI token, at 0.
+    Table to anywhere else (discard, hand, deck): its CHI token is removed,
+    whatever its value - like markers, which vanish with the card.
+    Origine : Merlin - CHI des cartes d'Iron Fist (2026-12-18).
+    """
+    for i in range(len(args.cards)):
+        card = args.cards[i]
+        if card.controller != me:
+            continue
+        src, dest = args.fromGroups[i], args.toGroups[i]
+        if src != table and dest == table and card.isFaceUp and card.CardNumber in chiHoldingCards:
+            addChiToken(card)
+        elif src == table and dest != table:
+            links = chiLinks()
+            gone = [t for t, c in links.items() if c == card._id]
+            for t in gone:
+                del links[t]
+                token = Card(t)
+                if token.group == table:
+                    if token.controller == me:
+                        token.delete()
+                    else:
+                        remoteCall(token.controller, "deleteCards", [[token]])
+            if len(gone) > 0:
+                me.setGlobalVariable("chiLinks", str(links))
+                notify("{} removes the CHI token of {}.".format(me, card))
 
 def magikDeck(args):
     mute()
