@@ -318,21 +318,6 @@ Uses (3 shuriken counters).
       <property name="Attribute" value="Tactic."/>
       <property name="Text" value="&lt;b&gt;Hero Action&lt;/b&gt;: Search the top 8 cards of the encounter deck for a card and set it aside. Shuffle the encounter deck and put the set-aside card on top of it."/>
     </card>
-    <card name="Dance with the Devil" id="e67e1207-3c6e-4bd1-8711-925324063027">
-      <property name="CardNumber" value="63027"/>
-      <property name="Position" value="27"/>
-      <property name="Quantity" value="1"/>
-      <property name="Type" value="upgrade"/>
-      <property name="Faction" value="basic"/>
-      <property name="Cost" value="0"/>
-      <property name="Unique" value="False"/>
-      <property name="Resource_Wild" value="1"/>
-      <property name="Attribute" value="Dance."/>
-      <property name="Text">Team-Up (Daredevil and Elektra).
-Max 1 per deck.
- Attach to an enemy.
-&lt;b&gt;Hero Action&lt;/b&gt; (&lt;i&gt;attack&lt;/i&gt;): Discard this card → deal 3 damage to attached enemy.</property>
-    </card>
     <card name="Double-Cross" id="eeb5c2b3-826e-484c-aa5e-796e72063034" size="PlayerSchemeCard">
       <property name="CardNumber" value="63034"/>
       <property name="Position" value="34"/>
