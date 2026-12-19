@@ -304,7 +304,12 @@ def heroSetup(group=table, x = 0, y = 0):
             if c.hasProperty("DefaultSetupLocation") and c.properties["DefaultSetupLocation"].strip().lower() == "table":
                 c.moveToTable(playerX(id)+70+shift,tableLocations['hero'][1])
                 shift += 70
-                if c.hasProperty("DefaultSetupMarkers") and c.properties["DefaultSetupMarkers"].strip() != "":
+                # Phoenix Force's power counters go on its PWR hero token,
+                # not on markers (setupMarkersAsToken, actions.py).
+                # Origine : Merlin - jetons de heros, Phoenix (2026-12-19).
+                if c.CardNumber in setupMarkersAsToken and c.hasProperty("DefaultSetupMarkers") and c.properties["DefaultSetupMarkers"].strip() != "":
+                    placeSetupToken(c, num(c.properties["DefaultSetupMarkers"]))
+                elif c.hasProperty("DefaultSetupMarkers") and c.properties["DefaultSetupMarkers"].strip() != "":
                     if c.hasProperty("DefaultMarkerType") and c.DefaultMarkerType not in ["", "Any"]:
                         markerKey = globals()[c.DefaultMarkerType + "Marker"]
                     else:

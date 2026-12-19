@@ -100,6 +100,20 @@
 			<alternate name="TOON Token (9)" size="StatToken" type="j"><property name="Type" value="toon_token" /></alternate>
 			<alternate name="TOON Token (10)" size="StatToken" type="k"><property name="Type" value="toon_token" /></alternate>
 		</card>
+		<!-- PWR hero token (Phoenix Force), 0-10. Origine : Merlin - jetons de heros, Phoenix (2026-12-19). -->
+		<card id="e5b2d8f1-4c7a-4e93-b6d0-7f1a3c9e2b85" name="PWR Token (0)" size="StatToken">
+			<property name="Type" value="power_token" />
+			<alternate name="PWR Token (1)" size="StatToken" type="b"><property name="Type" value="power_token" /></alternate>
+			<alternate name="PWR Token (2)" size="StatToken" type="c"><property name="Type" value="power_token" /></alternate>
+			<alternate name="PWR Token (3)" size="StatToken" type="d"><property name="Type" value="power_token" /></alternate>
+			<alternate name="PWR Token (4)" size="StatToken" type="e"><property name="Type" value="power_token" /></alternate>
+			<alternate name="PWR Token (5)" size="StatToken" type="f"><property name="Type" value="power_token" /></alternate>
+			<alternate name="PWR Token (6)" size="StatToken" type="g"><property name="Type" value="power_token" /></alternate>
+			<alternate name="PWR Token (7)" size="StatToken" type="h"><property name="Type" value="power_token" /></alternate>
+			<alternate name="PWR Token (8)" size="StatToken" type="i"><property name="Type" value="power_token" /></alternate>
+			<alternate name="PWR Token (9)" size="StatToken" type="j"><property name="Type" value="power_token" /></alternate>
+			<alternate name="PWR Token (10)" size="StatToken" type="k"><property name="Type" value="power_token" /></alternate>
+		</card>
 		<card id="044171b2-fb85-447f-ba15-40627d745780" name="RTL Token (0)" size="StatToken">
 			<property name="Type" value="retaliate_token" />
 			<alternate name="RTL Token (1)" size="StatToken" type="b"><property name="Type" value="retaliate_token" /></alternate>

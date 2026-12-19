@@ -1054,6 +1054,10 @@ statTokenIds = {
     # toon_token. Black Spider-Ham silhouette on a red-over-blue burst.
     # Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19).
     "TOON": "8d2c5f6e-1a3b-4e7d-9c0f-2b4a6d8e0c52",
+    # PWR, the power counters of Phoenix Force, 0-10 (no cap in Phoenix's
+    # texts), own type power_token. Phoenix emblem inside CHI's black burst.
+    # Origine : Merlin - jetons de heros, Phoenix (2026-12-19).
+    "PWR": "e5b2d8f1-4c7a-4e93-b6d0-7f1a3c9e2b85",
     # BUF (boost) token: two-tone blue/red, ONE shared value 0-9. Tracks a stat
     # boost on an ally (THW/ATK) or a minion (SCH/ATK); the blue half is THW or
     # SCH depending on the target, so a single token serves both.
@@ -1122,6 +1126,9 @@ valueTokenMax = {
     # TOON hero token (Spider-Ham): no cap in his texts, 10 like the others.
     # Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19).
     'toon_token': 10,
+    # PWR hero token (Phoenix Force): no cap in Phoenix's texts.
+    # Origine : Merlin - jetons de heros, Phoenix (2026-12-19).
+    'power_token': 10,
 }
 
 def isStatToken(cards, x = 0, y = 0):
@@ -1150,7 +1157,8 @@ def isSpecialToken(cards, x = 0, y = 0):
         # vengeance_token: Drax's VEN hero token. Origine : Merlin - jetons de heros, Drax (2026-12-19).
         # growth_token: Groot's GROW hero token. Origine : Merlin - jetons de heros, Groot (2026-12-19).
         # toon_token: Spider-Ham's TOON hero token. Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19).
-        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter', 'retaliate_token', 'chi_token', 'vengeance_token', 'growth_token', 'toon_token'):
+        # power_token: Phoenix Force's PWR hero token. Origine : Merlin - jetons de heros, Phoenix (2026-12-19).
+        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter', 'retaliate_token', 'chi_token', 'vengeance_token', 'growth_token', 'toon_token', 'power_token'):
             return False
     return True
 
@@ -1341,6 +1349,29 @@ def createTokenVEN(group=None, x=0, y=0): createSpecialToken("VEN", x, y)
 def createTokenGROW(group=None, x=0, y=0): createSpecialToken("GROW", x, y)
 # Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19), voir statTokenIds.
 def createTokenTOON(group=None, x=0, y=0): createSpecialToken("TOON", x, y)
+# Origine : Merlin - jetons de heros, Phoenix (2026-12-19), voir statTokenIds.
+def createTokenPWR(group=None, x=0, y=0): createSpecialToken("PWR", x, y)
+
+# Cards whose setup counters (DefaultSetupMarkers) go on a hero token instead
+# of markers, keyed by CardNumber: Phoenix Force starts with 4 power counters
+# ("Setup: [...] Place 4 power counters on it.", Jean Grey). See heroSetup()
+# in loadHero.py. Origine : Merlin - jetons de heros, Phoenix (2026-12-19).
+setupMarkersAsToken = {
+    '34002a': "PWR",
+}
+
+def placeSetupToken(card, value):
+    """Creates the card's hero token on the lower half of the card, where
+    its setup markers used to sit, set to value (clamped to the token's max).
+    Origine : Merlin - jetons de heros, Phoenix (2026-12-19).
+    """
+    name = setupMarkersAsToken[card.CardNumber]
+    x, y = card.position
+    token = table.create(statTokenIds[name], x + 16, y + 48, 1, True)
+    value = min(value, valueTokenMax.get(token.Type, value))
+    token.alternate = "" if value <= 0 else chr(ord('a') + value)
+    notify("{} places a {} token at {} on {}.".format(me, name, value, card))
+    return token
 
 # Hero token put next to the identity when the hero is loaded, keyed by the
 # hero set Owner (official set only: a fan-made Drax has its own Owner and
