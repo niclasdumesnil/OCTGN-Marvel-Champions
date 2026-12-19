@@ -224,11 +224,11 @@
       "statut": "en_test",
       "fr": {
         "titre": "Saï d'Elektra : deux illustrations",
-        "texte": "Les deux exemplaires d'Elektra's Sai ont maintenant chacun leur illustration (12/15 et 13/15), en deck prêt à jouer comme en import par URL marvelcdb ou mc4db."
+        "texte": "⚠️ À faire avant de jouer Elektra : réinstaller le pack d'images Elektra (EN ou FR) du 2026-12-19 depuis la page des packs d'images, sinon le second Saï s'affiche sans illustration. Les deux exemplaires d'Elektra's Sai ont maintenant chacun leur illustration (12/15 et 13/15), en deck prêt à jouer comme en import par URL marvelcdb ou mc4db."
       },
       "en": {
         "titre": "Elektra's Sai: two artworks",
-        "texte": "The two copies of Elektra's Sai now each have their own artwork (12/15 and 13/15), with the out-of-the-box deck as with a marvelcdb or mc4db URL import."
+        "texte": "⚠️ Before playing Elektra: reinstall the Elektra image pack (EN or FR) of 2026-12-19 from the image packs page, otherwise the second Sai shows no artwork. The two copies of Elektra's Sai now each have their own artwork (12/15 and 13/15), with the out-of-the-box deck as with a marvelcdb or mc4db URL import."
       }
     }
   ],
@@ -872,7 +872,7 @@
         "titre": "Saï d'Elektra, deux illustrations",
         "pourquoi": "Les deux exemplaires du Saï doivent montrer deux illustrations différentes, sans casser le chargement des decks.",
         "etapes": [
-          "Installer les packs d'images Elektra EN et FR du 2026-12-19.",
+          "Réinstaller le pack d'images Elektra (EN ou FR) du 2026-12-19 depuis la page des packs d'images du hub.",
           "Charger Elektra avec son deck prêt à jouer, chercher les deux Saï dans le deck.",
           "Recommencer avec un deck Elektra importé par URL (marvelcdb ou mc4db)."
         ],
@@ -883,7 +883,7 @@
         "titre": "Elektra's Sai, two artworks",
         "pourquoi": "The two Sai copies must show two different artworks, without breaking deck loading.",
         "etapes": [
-          "Install the Elektra EN and FR image packs of 2026-12-19.",
+          "Reinstall the Elektra image pack (EN or FR) of 2026-12-19 from the hub's image packs page.",
           "Load Elektra with her out-of-the-box deck, find both Sai in the deck.",
           "Do it again with an Elektra deck imported by URL (marvelcdb or mc4db)."
         ],
