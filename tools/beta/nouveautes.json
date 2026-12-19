@@ -182,6 +182,18 @@
         "titre": "Groot's GROW token (0-10)",
         "texte": "New hero token in Create Hero Token: GROW, Groot's growth, from 0 to 10 (his cap), Groot silhouette on a wood-brown star. It is placed at 0 left of Groot when the hero is loaded."
       }
+    },
+    {
+      "id": "jeton-toon",
+      "statut": "en_test",
+      "fr": {
+        "titre": "Jeton TOON de Spider-Ham (0-10)",
+        "texte": "Nouveau jeton de héros dans Create Hero Token : TOON, les compteurs toon de Spider-Ham, de 0 à 10, silhouette de Spider-Ham sur une étoile rouge en haut et bleue en bas. Il est posé à 0 à gauche de Spider-Ham quand on charge le héros."
+      },
+      "en": {
+        "titre": "Spider-Ham's TOON token (0-10)",
+        "texte": "New hero token in Create Hero Token: TOON, Spider-Ham's toon counters, from 0 to 10, Spider-Ham silhouette on a red-over-blue star. It is placed at 0 left of Spider-Ham when the hero is loaded."
+      }
     }
   ],
   "tests": [
@@ -735,6 +747,32 @@
         ],
         "attendu": "The token stops at 10 and goes back down to 0. The menu token is created and Del deletes it.",
         "signaler_si": "Token missing at load or duplicated, value above 10, unreadable silhouette, or a Python error message."
+      }
+    },
+    {
+      "id": "jeton-toon-spiderham",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Jeton TOON de Spider-Ham",
+        "pourquoi": "Spider-Ham suit ses compteurs toon sur un jeton dédié.",
+        "etapes": [
+          "Charger Spider-Ham : un jeton TOON à 0 doit apparaître à gauche de son identité.",
+          "Monter le jeton avec la flèche haut jusqu'à 10, puis redescendre.",
+          "Créer un second TOON par Create Hero Token > Spider-Ham: TOON Token (0-10), puis Suppr dessus."
+        ],
+        "attendu": "Le jeton va de 0 à 10. Le jeton du menu se crée et Suppr le supprime.",
+        "signaler_si": "Jeton absent au chargement ou en double, valeur hors de 0-10, silhouette illisible, ou un message d'erreur Python."
+      },
+      "en": {
+        "titre": "Spider-Ham's TOON token",
+        "pourquoi": "Spider-Ham tracks his toon counters on a dedicated token.",
+        "etapes": [
+          "Load Spider-Ham: a TOON token at 0 must appear left of his identity.",
+          "Raise the token with the up arrow to 10, then lower it.",
+          "Create a second TOON via Create Hero Token > Spider-Ham: TOON Token (0-10), then press Del on it."
+        ],
+        "attendu": "The token goes from 0 to 10. The menu token is created and Del deletes it.",
+        "signaler_si": "Token missing at load or duplicated, value outside 0-10, unreadable silhouette, or a Python error message."
       }
     }
   ]

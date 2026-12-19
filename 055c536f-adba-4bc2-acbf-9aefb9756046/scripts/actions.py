@@ -1050,6 +1050,10 @@ statTokenIds = {
     # own type growth_token. Groot silhouette on a wood-brown burst.
     # Origine : Merlin - jetons de heros, Groot (2026-12-19).
     "GROW": "a4f7c2e9-6b1d-4c3a-8e5f-0d9b3a7c1e63",
+    # TOON, Spider-Ham's toon counters, 0-10 (no cap in his texts), own type
+    # toon_token. Black Spider-Ham silhouette on a red-over-blue burst.
+    # Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19).
+    "TOON": "8d2c5f6e-1a3b-4e7d-9c0f-2b4a6d8e0c52",
     # BUF (boost) token: two-tone blue/red, ONE shared value 0-9. Tracks a stat
     # boost on an ally (THW/ATK) or a minion (SCH/ATK); the blue half is THW or
     # SCH depending on the target, so a single token serves both.
@@ -1115,6 +1119,9 @@ valueTokenMax = {
     # GROW hero token (Groot): growth capped at 10.
     # Origine : Merlin - jetons de heros, Groot (2026-12-19).
     'growth_token': 10,
+    # TOON hero token (Spider-Ham): no cap in his texts, 10 like the others.
+    # Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19).
+    'toon_token': 10,
 }
 
 def isStatToken(cards, x = 0, y = 0):
@@ -1142,7 +1149,8 @@ def isSpecialToken(cards, x = 0, y = 0):
         # chi_token: Iron Fist's CHI hero token. Origine : Merlin - jetons de heros (2026-12-18).
         # vengeance_token: Drax's VEN hero token. Origine : Merlin - jetons de heros, Drax (2026-12-19).
         # growth_token: Groot's GROW hero token. Origine : Merlin - jetons de heros, Groot (2026-12-19).
-        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter', 'retaliate_token', 'chi_token', 'vengeance_token', 'growth_token'):
+        # toon_token: Spider-Ham's TOON hero token. Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19).
+        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter', 'retaliate_token', 'chi_token', 'vengeance_token', 'growth_token', 'toon_token'):
             return False
     return True
 
@@ -1331,6 +1339,8 @@ def createTokenCHI(group=None, x=0, y=0): createSpecialToken("CHI", x, y)
 def createTokenVEN(group=None, x=0, y=0): createSpecialToken("VEN", x, y)
 # Origine : Merlin - jetons de heros, Groot (2026-12-19), voir statTokenIds.
 def createTokenGROW(group=None, x=0, y=0): createSpecialToken("GROW", x, y)
+# Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19), voir statTokenIds.
+def createTokenTOON(group=None, x=0, y=0): createSpecialToken("TOON", x, y)
 
 # Hero token put next to the identity when the hero is loaded, keyed by the
 # hero set Owner (official set only: a fan-made Drax has its own Owner and
@@ -1340,6 +1350,8 @@ heroTokenByOwner = {
     'drax': "VEN",
     # Origine : Merlin - jetons de heros, Groot (2026-12-19).
     'groot': "GROW",
+    # Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19).
+    'spiderham': "TOON",
 }
 
 def placeHeroToken(heroCard):

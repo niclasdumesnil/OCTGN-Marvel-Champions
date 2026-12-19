@@ -224,6 +224,8 @@
             <groupaction menu="Drax: VEN Token (0-3)" default="False" execute="createTokenVEN" />
             <!-- Origine : Merlin - jetons de heros, Groot (2026-12-19). -->
             <groupaction menu="Groot: GROW Token (0-10)" default="False" execute="createTokenGROW" />
+            <!-- Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19). -->
+            <groupaction menu="Spider-Ham: TOON Token (0-10)" default="False" execute="createTokenTOON" />
         </groupactions>
         <groupactions menu="Setup">
             <groupaction menu="Load Villain" shortcut="ctrl+V" execute="loadVillain" />
