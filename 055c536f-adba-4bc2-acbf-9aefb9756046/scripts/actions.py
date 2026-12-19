@@ -2374,10 +2374,14 @@ def addChiToken(card):
     if card._id in links.values():
         return
     x, y = card.position
-    token = table.create(statTokenIds["CHI"], x - 38, y, 1, True)
+    # On the lower half of the card, like the PWR token on Phoenix Force: left
+    # of it, the token sat on the neighbouring card (Feel The Flow) and read
+    # as belonging to it.
+    # Origine : Merlin - CHI des cartes d'Iron Fist, position (2026-12-19).
+    token = table.create(statTokenIds["CHI"], x + 16, y + 48, 1, True)
     links[token._id] = card._id
     me.setGlobalVariable("chiLinks", str(links))
-    notify("{} places a CHI token at 0 next to {}.".format(me, card))
+    notify("{} places a CHI token at 0 on {}.".format(me, card))
 
 def chiTokensFollowCards(args):
     """Pile to table: a chi-holding card gets its CHI token, at 0.
