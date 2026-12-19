@@ -152,11 +152,11 @@
       "statut": "en_test",
       "fr": {
         "titre": "Menu « Create Hero Token » : jeton CHI d'Iron Fist (0-10)",
-        "texte": "Nouveau menu « Create Hero Token » sous « Create Special Token », pour les jetons propres à un héros. Premier jeton : CHI d'Iron Fist, de 0 à 10, réglé avec les flèches comme les autres jetons de valeur. Embody The Dragon et Lack Of Chi reçoivent leur propre jeton CHI à 0 en arrivant sur la table ; il disparaît quand la carte quitte la table."
+        "texte": "Nouveau menu « Create Hero Token » sous « Create Special Token », pour les jetons propres à un héros. Premier jeton : CHI d'Iron Fist, de 0 à 10, posé à 0 à gauche de l'identité au chargement du héros, réglé avec les flèches comme les autres jetons de valeur. Embody The Dragon et Lack Of Chi reçoivent leur propre jeton CHI à 0 en arrivant sur la table ; il disparaît quand la carte quitte la table."
       },
       "en": {
         "titre": "\"Create Hero Token\" menu: Iron Fist's CHI token (0-10)",
-        "texte": "New \"Create Hero Token\" menu under \"Create Special Token\", for hero-specific tokens. First token: Iron Fist's CHI, 0 to 10, set with the arrows like the other value tokens. Embody The Dragon and Lack Of Chi get their own CHI token at 0 when they enter play; it is removed when the card leaves the table."
+        "texte": "New \"Create Hero Token\" menu under \"Create Special Token\", for hero-specific tokens. First token: Iron Fist's CHI, 0 to 10, placed at 0 left of the identity when the hero is loaded, set with the arrows like the other value tokens. Embody The Dragon and Lack Of Chi get their own CHI token at 0 when they enter play; it is removed when the card leaves the table."
       }
     },
     {
@@ -682,25 +682,27 @@
         "titre": "Jeton CHI d'Iron Fist",
         "pourquoi": "Premier jeton du nouveau menu des jetons de héros.",
         "etapes": [
+          "Charger Iron Fist : un jeton CHI à 0 doit apparaître à gauche de son identité.",
           "Clic droit sur la table : le menu « Create Hero Token » est sous « Create Special Token ».",
           "Create Hero Token → « Iron Fist: CHI Token (0-10) ».",
           "Flèche haut jusqu'au bout, puis flèche bas jusqu'à 0.",
           "Double-cliquer sur le jeton à une valeur non nulle."
         ],
         "attendu": "Le jeton CHI (étoile noire, caractère 氣 en or, bandeau CHI) apparaît à 0, monte jusqu'à 10 et s'y arrête, redescend à 0 sans passer en négatif ; le double clic le remet à 0. Le journal annonce chaque valeur.",
-        "signaler_si": "Menu absent ou mal placé, image manquante ou blanche pour une valeur, jeton bloqué, valeur au-delà de 10 ou sous 0, ou un message d'erreur Python."
+        "signaler_si": "Pas de jeton CHI au chargement d'Iron Fist, deux jetons CHI, menu absent ou mal placé, image manquante ou blanche pour une valeur, jeton bloqué, valeur au-delà de 10 ou sous 0, ou un message d'erreur Python."
       },
       "en": {
         "titre": "Iron Fist's CHI token",
         "pourquoi": "First token of the new hero token menu.",
         "etapes": [
+          "Load Iron Fist: a CHI token at 0 must appear left of his identity.",
           "Right-click the table: the \"Create Hero Token\" menu is under \"Create Special Token\".",
           "Create Hero Token → \"Iron Fist: CHI Token (0-10)\".",
           "Up arrow as far as it goes, then down arrow to 0.",
           "Double-click the token at a non-zero value."
         ],
         "attendu": "The CHI token (black burst, gold 氣 character, CHI band) shows at 0, goes up to 10 and stops there, back down to 0 without going negative; double-click resets it to 0. The log announces each value.",
-        "signaler_si": "Menu missing or misplaced, missing or blank image for a value, token stuck, value above 10 or below 0, or a Python error message."
+        "signaler_si": "No CHI token when Iron Fist is loaded, two CHI tokens, menu missing or misplaced, missing or blank image for a value, token stuck, value above 10 or below 0, or a Python error message."
       }
     },
     {

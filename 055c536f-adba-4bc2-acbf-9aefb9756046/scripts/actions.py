@@ -1429,6 +1429,10 @@ heroTokenByOwner = {
     'spiderham': "TOON",
     # Origine : Merlin - jetons de heros, Ironheart (2026-12-19).
     'ironheart': "PROG",
+    # Iron Fist places chi counters on his identity ("Martial Arts Master"):
+    # his CHI token was only reachable through the menu, never at load.
+    # Origine : Merlin - jetons de heros, CHI d'Iron Fist au chargement (2026-12-19).
+    'iron_fist': "CHI",
 }
 
 def placeHeroToken(heroCard):
