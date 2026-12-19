@@ -65,6 +65,13 @@
 			<alternate name="CHI Token (9)" size="StatToken" type="j"><property name="Type" value="chi_token" /></alternate>
 			<alternate name="CHI Token (10)" size="StatToken" type="k"><property name="Type" value="chi_token" /></alternate>
 		</card>
+		<!-- VEN hero token (Drax), 0-3. Origine : Merlin - jetons de heros, Drax (2026-12-19). -->
+		<card id="3b8e1d47-2c6a-4f9e-8d15-6a0c7e2b9f41" name="VEN Token (0)" size="StatToken">
+			<property name="Type" value="vengeance_token" />
+			<alternate name="VEN Token (1)" size="StatToken" type="b"><property name="Type" value="vengeance_token" /></alternate>
+			<alternate name="VEN Token (2)" size="StatToken" type="c"><property name="Type" value="vengeance_token" /></alternate>
+			<alternate name="VEN Token (3)" size="StatToken" type="d"><property name="Type" value="vengeance_token" /></alternate>
+		</card>
 		<card id="044171b2-fb85-447f-ba15-40627d745780" name="RTL Token (0)" size="StatToken">
 			<property name="Type" value="retaliate_token" />
 			<alternate name="RTL Token (1)" size="StatToken" type="b"><property name="Type" value="retaliate_token" /></alternate>

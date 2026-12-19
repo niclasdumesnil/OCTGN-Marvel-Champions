@@ -742,6 +742,14 @@ def changeForm(card, x = 0, y = 0):
 
 def specific_hero_flip(card, x = 0, y = 0):
     mute()
+    # Drax's alter-ego side: "remove all vengeance counters from Drax", so his
+    # VEN token goes back to 0 (the healing stays manual).
+    # Origine : Merlin - jetons de heros, Drax (2026-12-19).
+    if card.Owner == 'drax' and card.Type == "alter_ego":
+        for t in [c for c in table if c.Type == "vengeance_token" and c.controller == me]:
+            if t.alternate != "":
+                notify("{} removes all vengeance counters from {}.".format(me, card))
+            t.alternate = ""
     if card.Owner == 'warm':
         if card.Type == "hero":
             card.markers[AllPurposeMarker] = 5
@@ -1034,6 +1042,10 @@ statTokenIds = {
     # 0-10, own type chi_token (see valueTokenMax).
     # Origine : Merlin - jetons de heros, Iron Fist (2026-12-18).
     "CHI": "7f3a9c21-5e8b-4d2a-b6c4-1e9d0a2f6c33",
+    # VEN, Drax's vengeance counters, 0-3 (his hero side: "to a maximum of
+    # 3"), own type vengeance_token. Drax silhouette on a dark green burst.
+    # Origine : Merlin - jetons de heros, Drax (2026-12-19).
+    "VEN": "3b8e1d47-2c6a-4f9e-8d15-6a0c7e2b9f41",
     # BUF (boost) token: two-tone blue/red, ONE shared value 0-9. Tracks a stat
     # boost on an ally (THW/ATK) or a minion (SCH/ATK); the blue half is THW or
     # SCH depending on the target, so a single token serves both.
@@ -1093,6 +1105,9 @@ valueTokenMax = {
     # CHI hero token (Iron Fist): 0-10, same letter faces.
     # Origine : Merlin - jetons de heros, Iron Fist (2026-12-18).
     'chi_token': 10,
+    # VEN hero token (Drax): his vengeance is capped at 3.
+    # Origine : Merlin - jetons de heros, Drax (2026-12-19).
+    'vengeance_token': 3,
 }
 
 def isStatToken(cards, x = 0, y = 0):
@@ -1118,7 +1133,8 @@ def isSpecialToken(cards, x = 0, y = 0):
     for c in cards:
         # retaliate_token: RTL token. Origine : Merlin - jeton Riposte (2026-12-18).
         # chi_token: Iron Fist's CHI hero token. Origine : Merlin - jetons de heros (2026-12-18).
-        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter', 'retaliate_token', 'chi_token'):
+        # vengeance_token: Drax's VEN hero token. Origine : Merlin - jetons de heros, Drax (2026-12-19).
+        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter', 'retaliate_token', 'chi_token', 'vengeance_token'):
             return False
     return True
 
@@ -1303,6 +1319,28 @@ def createTokenBUF(group=None, x=0, y=0): createSpecialToken("BUF", x, y)
 def createTokenRTL(group=None, x=0, y=0): createSpecialToken("RTL", x, y)
 # Origine : Merlin - jetons de heros, Iron Fist (2026-12-18), voir statTokenIds.
 def createTokenCHI(group=None, x=0, y=0): createSpecialToken("CHI", x, y)
+# Origine : Merlin - jetons de heros, Drax (2026-12-19), voir statTokenIds.
+def createTokenVEN(group=None, x=0, y=0): createSpecialToken("VEN", x, y)
+
+# Hero token put next to the identity when the hero is loaded, keyed by the
+# hero set Owner (official set only: a fan-made Drax has its own Owner and
+# gets none). Called by heroSetup() in loadHero.py.
+# Origine : Merlin - jetons de heros, Drax (2026-12-19).
+heroTokenByOwner = {
+    'drax': "VEN",
+}
+
+def placeHeroToken(heroCard):
+    """Creates the hero's own token, at 0, just left of its identity card.
+    Origine : Merlin - jetons de heros, Drax (2026-12-19).
+    """
+    name = heroTokenByOwner.get(heroCard.Owner)
+    if name is None:
+        return None
+    x, y = heroCard.position
+    token = table.create(statTokenIds[name], x - 38, y, 1, True)
+    notify("{} places a {} token at 0 next to {}.".format(me, name, heroCard))
+    return token
 # Origine : Merlin - compteur de manigances annexes (2026-11-07), voir victoryCounterId.
 def createTokenVictory(group=None, x=0, y=0): createSpecialToken("Side Schemes in Victory", x, y)
 def createTokenClock(group=None, x=0, y=0): createSpecialToken("Action Clock", x, y)

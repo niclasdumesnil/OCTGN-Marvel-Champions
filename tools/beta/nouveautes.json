@@ -158,6 +158,18 @@
         "titre": "\"Create Hero Token\" menu: Iron Fist's CHI token (0-10)",
         "texte": "New \"Create Hero Token\" menu under \"Create Special Token\", for hero-specific tokens. First token: Iron Fist's CHI, 0 to 10, set with the arrows like the other value tokens. Embody The Dragon and Lack Of Chi get their own CHI token at 0 when they enter play; it is removed when the card leaves the table."
       }
+    },
+    {
+      "id": "jeton-ven",
+      "statut": "en_test",
+      "fr": {
+        "titre": "Jeton VEN de Drax (0-3)",
+        "texte": "Nouveau jeton de héros dans Create Hero Token : VEN, la vengeance de Drax, de 0 à 3 (son plafond), silhouette de Drax sur une étoile vert foncé. Il est posé à 0 à gauche de Drax quand on charge le héros, et revient à 0 quand Drax passe en alter ego."
+      },
+      "en": {
+        "titre": "Drax's VEN token (0-3)",
+        "texte": "New hero token in Create Hero Token: VEN, Drax's vengeance, from 0 to 3 (his cap), Drax silhouette on a dark green star. It is placed at 0 left of Drax when the hero is loaded, and goes back to 0 when Drax flips to alter ego."
+      }
     }
   ],
   "tests": [
@@ -657,6 +669,34 @@
         ],
         "attendu": "Del and drag-and-drop delete the token or the Trap Deck card, no discard pile receives them. Embody The Dragon and Lack Of Chi come with a CHI token at 0 on their left, removed with the card whatever its value. The identity's CHI is untouched.",
         "signaler_si": "Token or Trap Deck found in a pile, CHI token missing, duplicated, or left on the table after the discard, identity CHI deleted, or a Python error message."
+      }
+    },
+    {
+      "id": "jeton-ven-drax",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Jeton VEN de Drax",
+        "pourquoi": "Drax suit ses compteurs de vengeance (3 au plus) sur un jeton dédié.",
+        "etapes": [
+          "Charger Drax : un jeton VEN à 0 doit apparaître à gauche de son identité.",
+          "Monter le jeton avec la flèche haut jusqu'à 3, puis insister.",
+          "Retourner Drax en alter ego.",
+          "Créer un second VEN par Create Hero Token > Drax: VEN Token (0-3), puis Suppr dessus."
+        ],
+        "attendu": "Le jeton s'arrête à 3. Le passage en alter ego le remet à 0 (les soins restent à faire à la main). Le jeton du menu se crée et Suppr le supprime.",
+        "signaler_si": "Jeton absent au chargement ou en double, valeur au-delà de 3, jeton non remis à 0 au retournement, silhouette illisible, ou un message d'erreur Python."
+      },
+      "en": {
+        "titre": "Drax's VEN token",
+        "pourquoi": "Drax tracks his vengeance counters (3 at most) on a dedicated token.",
+        "etapes": [
+          "Load Drax: a VEN token at 0 must appear left of his identity.",
+          "Raise the token with the up arrow to 3, then keep pressing.",
+          "Flip Drax to alter ego.",
+          "Create a second VEN via Create Hero Token > Drax: VEN Token (0-3), then press Del on it."
+        ],
+        "attendu": "The token stops at 3. Flipping to alter ego resets it to 0 (the healing stays manual). The menu token is created and Del deletes it.",
+        "signaler_si": "Token missing at load or duplicated, value above 3, token not reset on flip, unreadable silhouette, or a Python error message."
       }
     }
   ]

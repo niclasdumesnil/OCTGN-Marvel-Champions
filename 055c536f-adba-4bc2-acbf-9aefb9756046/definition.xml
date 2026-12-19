@@ -220,6 +220,8 @@
              Origine : Merlin - jetons de heros (2026-12-18). -->
         <groupactions menu="Create Hero Token">
             <groupaction menu="Iron Fist: CHI Token (0-10)" default="False" execute="createTokenCHI" />
+            <!-- Origine : Merlin - jetons de heros, Drax (2026-12-19). -->
+            <groupaction menu="Drax: VEN Token (0-3)" default="False" execute="createTokenVEN" />
         </groupactions>
         <groupactions menu="Setup">
             <groupaction menu="Load Villain" shortcut="ctrl+V" execute="loadVillain" />
