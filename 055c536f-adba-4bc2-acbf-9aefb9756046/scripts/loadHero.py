@@ -201,7 +201,7 @@ def heroSetup(group=table, x = 0, y = 0):
         me.counters['Default Card Draw'].value = num(heroCard.HandSize)
         notify("{} places his Hero on the table".format(me))
         # The hero's own counter token (Drax's vengeance, Groot's growth,
-        # Spider-Ham's toon), at 0.
+        # Spider-Ham's toon, Ironheart's progress), at 0.
         # Origine : Merlin - jetons de heros, Drax (2026-12-19).
         placeHeroToken(heroCard)
 

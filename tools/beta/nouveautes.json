@@ -206,6 +206,18 @@
         "titre": "Phoenix Force's PWR token (0-10)",
         "texte": "New hero token in Create Hero Token: PWR, Phoenix Force's power counters, from 0 to 10, gold phoenix emblem in the green-rimmed black star. At Phoenix's setup it replaces the 4 markers: it is placed at 4 on the Phoenix Force card."
       }
+    },
+    {
+      "id": "jeton-prog",
+      "statut": "en_test",
+      "fr": {
+        "titre": "Jeton PROG d'Ironheart (0-99)",
+        "texte": "Nouveau jeton de héros dans Create Hero Token : PROG, la progression d'Ironheart, de 0 à 99, Riri face à son armure en silhouette sur une étoile rouge bordée d'or. Il est posé à 0 à gauche de Riri quand on charge l'héroïne, et le passage à la version suivante d'Ironheart lui retire 6 progressions."
+      },
+      "en": {
+        "titre": "Ironheart's PROG token (0-99)",
+        "texte": "New hero token in Create Hero Token: PROG, Ironheart's progress, from 0 to 99, Riri facing her armour in silhouette on a gold-rimmed red star. It is placed at 0 left of Riri when the hero is loaded, and switching to Ironheart's next version removes 6 progress from it."
+      }
     }
   ],
   "tests": [
@@ -811,6 +823,34 @@
         ],
         "attendu": "PWR token at 4 on Phoenix Force, no markers on the card. It goes from 0 to 10. Flipping Phoenix Force stays manual. The menu token is created and Del deletes it.",
         "signaler_si": "Markers still placed on Phoenix Force, token missing or at a value other than 4, misplaced token, or a Python error message."
+      }
+    },
+    {
+      "id": "jeton-prog-ironheart",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Jeton PROG d'Ironheart",
+        "pourquoi": "La progression d'Ironheart passe sur un jeton qui va jusqu'à 99, et le Level Up en retire 6.",
+        "etapes": [
+          "Charger Ironheart : un jeton PROG à 0 doit apparaître à gauche de Riri.",
+          "Monter le jeton à 8 avec la flèche haut (vérifier 9, 10, 11 au passage).",
+          "Passer à la Version 2 (sortir l'identité suivante du pile Special sur la table, comme d'habitude).",
+          "Créer un second PROG par Create Hero Token > Ironheart: PROG Token (0-99), le monter au-delà de 99, puis Suppr dessus."
+        ],
+        "attendu": "Les faces suivent la valeur (10, 11...). Après le passage en Version 2, le jeton est à 2 (8 - 6). Le jeton s'arrête à 99. Suppr le supprime.",
+        "signaler_si": "Jeton absent au chargement, face qui ne correspond pas à la valeur, pas de retrait de 6 (ou retrait en double) au changement de version, valeur au-delà de 99, ou un message d'erreur Python."
+      },
+      "en": {
+        "titre": "Ironheart's PROG token",
+        "pourquoi": "Ironheart's progress moves to a token going up to 99, and Level Up removes 6 from it.",
+        "etapes": [
+          "Load Ironheart: a PROG token at 0 must appear left of Riri.",
+          "Raise the token to 8 with the up arrow (check 9, 10, 11 on the way).",
+          "Switch to Version 2 (bring the next identity from the Special pile onto the table, as usual).",
+          "Create a second PROG via Create Hero Token > Ironheart: PROG Token (0-99), raise it past 99, then press Del on it."
+        ],
+        "attendu": "The faces follow the value (10, 11...). After switching to Version 2, the token is at 2 (8 - 6). The token stops at 99. Del deletes it.",
+        "signaler_si": "Token missing at load, a face not matching the value, no 6 removed (or removed twice) on the version change, value above 99, or a Python error message."
       }
     }
   ]

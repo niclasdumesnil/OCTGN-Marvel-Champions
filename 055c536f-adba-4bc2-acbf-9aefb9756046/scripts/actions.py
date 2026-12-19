@@ -1058,6 +1058,12 @@ statTokenIds = {
     # texts), own type power_token. Phoenix emblem inside CHI's black burst.
     # Origine : Merlin - jetons de heros, Phoenix (2026-12-19).
     "PWR": "e5b2d8f1-4c7a-4e93-b6d0-7f1a3c9e2b85",
+    # PROG, Ironheart's progress counters, 0-99 (Merlin's choice: Version 3
+    # keeps piling them up), own type progress_token. Its faces are named by
+    # the value itself ("1".."99", like the Action Clock): the letter faces
+    # of the other tokens stop at "z". Riri and her armour in silhouette.
+    # Origine : Merlin - jetons de heros, Ironheart (2026-12-19).
+    "PROG": "b71e4a93-0d5c-4f28-9a6e-3c8d2f5b1e47",
     # BUF (boost) token: two-tone blue/red, ONE shared value 0-9. Tracks a stat
     # boost on an ally (THW/ATK) or a minion (SCH/ATK); the blue half is THW or
     # SCH depending on the target, so a single token serves both.
@@ -1129,6 +1135,9 @@ valueTokenMax = {
     # PWR hero token (Phoenix Force): no cap in Phoenix's texts.
     # Origine : Merlin - jetons de heros, Phoenix (2026-12-19).
     'power_token': 10,
+    # PROG hero token (Ironheart): 0-99, digit faces (see modifyStatToken).
+    # Origine : Merlin - jetons de heros, Ironheart (2026-12-19).
+    'progress_token': 99,
 }
 
 def isStatToken(cards, x = 0, y = 0):
@@ -1158,7 +1167,8 @@ def isSpecialToken(cards, x = 0, y = 0):
         # growth_token: Groot's GROW hero token. Origine : Merlin - jetons de heros, Groot (2026-12-19).
         # toon_token: Spider-Ham's TOON hero token. Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19).
         # power_token: Phoenix Force's PWR hero token. Origine : Merlin - jetons de heros, Phoenix (2026-12-19).
-        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter', 'retaliate_token', 'chi_token', 'vengeance_token', 'growth_token', 'toon_token', 'power_token'):
+        # progress_token: Ironheart's PROG hero token. Origine : Merlin - jetons de heros, Ironheart (2026-12-19).
+        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter', 'retaliate_token', 'chi_token', 'vengeance_token', 'growth_token', 'toon_token', 'power_token', 'progress_token'):
             return False
     return True
 
@@ -1195,7 +1205,9 @@ def modifyStatToken(card, delta):
         card.alternate = ""
     elif new < 0:
         card.alternate = "m" + str(-new)
-    elif card.Type == 'clock_token':
+    # progress_token (PROG, 0-99) has digit faces like the clock.
+    # Origine : Merlin - jetons de heros, Ironheart (2026-12-19).
+    elif card.Type in ('clock_token', 'progress_token'):
         card.alternate = str(new)
     else:
         card.alternate = chr(ord('a') + new)
@@ -1351,6 +1363,8 @@ def createTokenGROW(group=None, x=0, y=0): createSpecialToken("GROW", x, y)
 def createTokenTOON(group=None, x=0, y=0): createSpecialToken("TOON", x, y)
 # Origine : Merlin - jetons de heros, Phoenix (2026-12-19), voir statTokenIds.
 def createTokenPWR(group=None, x=0, y=0): createSpecialToken("PWR", x, y)
+# Origine : Merlin - jetons de heros, Ironheart (2026-12-19), voir statTokenIds.
+def createTokenPROG(group=None, x=0, y=0): createSpecialToken("PROG", x, y)
 
 # Cards whose setup counters (DefaultSetupMarkers) go on a hero token instead
 # of markers, keyed by CardNumber: Phoenix Force starts with 4 power counters
@@ -1383,6 +1397,8 @@ heroTokenByOwner = {
     'groot': "GROW",
     # Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19).
     'spiderham': "TOON",
+    # Origine : Merlin - jetons de heros, Ironheart (2026-12-19).
+    'ironheart': "PROG",
 }
 
 def placeHeroToken(heroCard):
@@ -2569,6 +2585,15 @@ def setHPOnCharacter(card):
                 description_search = re.search('.*Version 3.*', new_ironheart[0].properties["Attribute"], re.IGNORECASE)
                 if description_search and new_ironheart[0].markers[ToughMarker] == 0:
                     tough(new_ironheart[0])
+                # "Level Up! - Remove 6 progress counters from Ironheart":
+                # the swap to the next version pays its 6 counters off her
+                # PROG token (none removed before, the markers were copied).
+                # Origine : Merlin - jetons de heros, Ironheart (2026-12-19).
+                for t in [c for c in table if c.Type == "progress_token" and c.controller == me]:
+                    old = statTokenValue(t)
+                    modifyStatToken(t, -6)
+                    if old < 6:
+                        whisper("Ironheart had only {} progress counters: check the Level Up cost.".format(old))
 
     # A character with infinite hit points prints no value: Shifting Corridors
     # (Shadow Labyrinth, Shadowland rulebook p. 13) "cannot be defeated by

@@ -228,6 +228,8 @@
             <groupaction menu="Spider-Ham: TOON Token (0-10)" default="False" execute="createTokenTOON" />
             <!-- Origine : Merlin - jetons de heros, Phoenix (2026-12-19). -->
             <groupaction menu="Phoenix: PWR Token (0-10)" default="False" execute="createTokenPWR" />
+            <!-- Origine : Merlin - jetons de heros, Ironheart (2026-12-19). -->
+            <groupaction menu="Ironheart: PROG Token (0-99)" default="False" execute="createTokenPROG" />
         </groupactions>
         <groupactions menu="Setup">
             <groupaction menu="Load Villain" shortcut="ctrl+V" execute="loadVillain" />
