@@ -218,6 +218,18 @@
         "titre": "Ironheart's PROG token (0-99)",
         "texte": "New hero token in Create Hero Token: PROG, Ironheart's progress, from 0 to 99, Riri facing her armour in silhouette on a gold-rimmed red star. It is placed at 0 left of Riri when the hero is loaded, and switching to Ironheart's next version removes 6 progress from it."
       }
+    },
+    {
+      "id": "sai-deux-illustrations",
+      "statut": "en_test",
+      "fr": {
+        "titre": "Saï d'Elektra : deux illustrations",
+        "texte": "Les deux exemplaires d'Elektra's Sai ont maintenant chacun leur illustration (12/15 et 13/15), en deck prêt à jouer comme en import par URL marvelcdb ou mc4db."
+      },
+      "en": {
+        "titre": "Elektra's Sai: two artworks",
+        "texte": "The two copies of Elektra's Sai now each have their own artwork (12/15 and 13/15), with the out-of-the-box deck as with a marvelcdb or mc4db URL import."
+      }
     }
   ],
   "tests": [
@@ -851,6 +863,32 @@
         ],
         "attendu": "The faces follow the value (10, 11...). After switching to Version 2, the token is at 2 (8 - 6). The token stops at 99. Del deletes it.",
         "signaler_si": "Token missing at load, a face not matching the value, no 6 removed (or removed twice) on the version change, value above 99, or a Python error message."
+      }
+    },
+    {
+      "id": "sai-deux-illustrations",
+      "joueurs": "1",
+      "fr": {
+        "titre": "Saï d'Elektra, deux illustrations",
+        "pourquoi": "Les deux exemplaires du Saï doivent montrer deux illustrations différentes, sans casser le chargement des decks.",
+        "etapes": [
+          "Installer les packs d'images Elektra EN et FR du 2026-12-19.",
+          "Charger Elektra avec son deck prêt à jouer, chercher les deux Saï dans le deck.",
+          "Recommencer avec un deck Elektra importé par URL (marvelcdb ou mc4db)."
+        ],
+        "attendu": "Deux Saï, l'un avec le saï à gauche du visage (12/15), l'autre à droite (13/15), dans les deux cas. Le deck compte toujours le bon nombre de cartes.",
+        "signaler_si": "Deux fois la même illustration, un Saï sans image, un troisième Saï, ou un message d'erreur Python au chargement."
+      },
+      "en": {
+        "titre": "Elektra's Sai, two artworks",
+        "pourquoi": "The two Sai copies must show two different artworks, without breaking deck loading.",
+        "etapes": [
+          "Install the Elektra EN and FR image packs of 2026-12-19.",
+          "Load Elektra with her out-of-the-box deck, find both Sai in the deck.",
+          "Do it again with an Elektra deck imported by URL (marvelcdb or mc4db)."
+        ],
+        "attendu": "Two Sai, one with the sai left of the face (12/15), the other on the right (13/15), in both cases. The deck still has the right card count.",
+        "signaler_si": "The same artwork twice, a Sai without image, a third Sai, or a Python error message on load."
       }
     }
   ]

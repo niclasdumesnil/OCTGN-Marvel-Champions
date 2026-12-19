@@ -144,7 +144,7 @@
     <card name="Elektra's Sai" id="eeb5c2b3-826e-484c-aa5e-796e72063012">
       <property name="CardNumber" value="63012"/>
       <property name="Position" value="12"/>
-      <property name="Quantity" value="2"/>
+      <property name="Quantity" value="1"/>
       <property name="Type" value="upgrade"/>
       <property name="Faction" value="hero"/>
       <property name="Owner" value="elektra_by_ffg"/>
@@ -399,6 +399,20 @@ Uses (3 shuriken counters).
 [energy] – Prevent 2 damage from this attack.
 [mental] – Discard 1 boost card from the attacker.
 [physical] – Deal 2 damage to the attacker.</property>
+    </card>
+    <card name="Elektra's Sai" id="eeb5c2b3-826e-484c-aa5e-796e72063040">
+      <property name="CardNumber" value="63040"/>
+      <property name="Position" value="12"/>
+      <property name="Quantity" value="1"/>
+      <property name="Type" value="upgrade"/>
+      <property name="Faction" value="hero"/>
+      <property name="Owner" value="elektra_by_ffg"/>
+      <property name="Cost" value="2"/>
+      <property name="Unique" value="False"/>
+      <property name="Resource_Physical" value="1"/>
+      <property name="Attribute" value="Weapon."/>
+      <property name="Text">Restricted.
+&lt;b&gt;Hero Action&lt;/b&gt;: Exhaust Elektra's Sai → deal 1 damage to an enemy and reduce the cost of the next [[Acrobatic]] or [[Attack]] event you play this phase by 1.</property>
     </card>
     <card name="Ninja Stars" id="eeb5c2b3-826e-484c-aa5e-796e72063002" size="EncounterCard">
       <property name="CardNumber" value="63002"/>
