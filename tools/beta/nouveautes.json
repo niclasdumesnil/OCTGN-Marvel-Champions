@@ -447,6 +447,36 @@
         "attendu": "Expert: Reclaim the Green in play right of the main scheme from setup, with 2 threat per player. Standard: the same when stage II arrives. If it is already in play: no second copy, and one Groot deck card is revealed per player.",
         "signaler_si": "Reclaim the Green missing, duplicated or without threat, a number of Groot cards other than the number of players, or a Python error."
       }
+    },
+    {
+      "id": "gardener-manigances",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "The Gardener : manigances 1B, 2B et 3A",
+        "pourquoi": "Les effets « Une fois révélée » de ces manigances sont maintenant appliqués, et le vote de la 2B choisit le stade 3.",
+        "etapes": [
+          "« Load FanMade Villain » → The Gardener, charger les héros, puis retourner la manigance 1A en 1B.",
+          "La retourner en 1A puis encore en 1B.",
+          "Next Scheme jusqu'à Branching Path, puis Next Scheme : répondre « Confront the Gardener ».",
+          "Refaire une partie jusqu'à Branching Path et répondre « Defend Knowhere ».",
+          "Refaire ce dernier cas avec un deck Groot vide ou plus court que le nombre de joueurs. À deux si possible."
+        ],
+        "attendu": "1B : une carte du deck Groot révélée par joueur, une seule fois même si la manigance est retournée à nouveau. « Confront the Gardener » : Confront the Root arrive, chaque joueur pioche 1 carte et le premier joueur 2. « Defend Knowhere » : Leaf No Survivors arrive et chaque joueur révèle une carte Groot ; sans carte disponible, il reçoit une carte rencontre face cachée. Au stade 3, Next Scheme ne fait plus rien et un message le dit.",
+        "signaler_si": "Mauvaise manigance, mauvais nombre de cartes révélées ou piochées, ou une erreur Python."
+      },
+      "en": {
+        "titre": "The Gardener: main schemes 1B, 2B and 3A",
+        "pourquoi": "The When Revealed effects of these schemes are now applied, and the vote on 2B chooses stage 3.",
+        "etapes": [
+          "\"Load FanMade Villain\" → The Gardener, load the heroes, then flip main scheme 1A to 1B.",
+          "Flip it back to 1A, then to 1B again.",
+          "Next Scheme until Branching Path, then Next Scheme: answer \"Confront the Gardener\".",
+          "Play again until Branching Path and answer \"Defend Knowhere\".",
+          "Repeat that last case with the Groot deck empty or shorter than the number of players. With two players if possible."
+        ],
+        "attendu": "1B: one Groot deck card revealed per player, only once even if the scheme is flipped again. \"Confront the Gardener\": Confront the Root arrives, each player draws 1 card and the first player 2. \"Defend Knowhere\": Leaf No Survivors arrives and each player reveals a Groot card; with none available, they get a facedown encounter card. At stage 3, Next Scheme does nothing more and a message says so.",
+        "signaler_si": "Wrong scheme, wrong number of cards revealed or drawn, or a Python error."
+      }
     }
   ]
 }

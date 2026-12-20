@@ -556,7 +556,7 @@ def startGame(group = None, x = 0, y = 0):
         # after the obligations have joined the encounter deck.
         # Origine : Merlin - scenario Warbringer, effet de la 1B (2026-12-20).
         if getGlobalVariable("villainSetup") == "Warbringer" and getGlobalVariable("difficulty") == "1":
-            remoteCall(p, "warbringerDeal", [])
+            remoteCall(p, "dealFacedownEncounter", [])
         checkPoolcards(p.piles['Deck'])
     update()
     advanceGame()
@@ -1682,6 +1682,11 @@ def revealHide(card, x = 0, y = 0):
                 # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
                 if card.CardNumber == "209017b" and getGlobalVariable("villainSetup") == "The Vault":
                     vaultFirstVillain()
+                # The Gardener, 1B: "When Revealed: Each player reveals the top
+                # card of the GROOT deck."
+                # Origine : Merlin - scenario The Gardener (2026-12-20).
+                if card.CardNumber == "502104b" and getGlobalVariable("villainSetup") == "The Gardener":
+                    gardenerGrootInvasion()
 
             if isVillain([card]):
                 setHPOnCharacter(card)

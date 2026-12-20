@@ -138,13 +138,7 @@ def gardenerReclaim(x, y):
     update()
     if len(filter(lambda c: c.isFaceUp and c.CardNumber == "502112", table)) > 0:
         notify("The Gardener (II): Reclaim the Green is already in play, each player reveals the top card of the Groot deck.")
-        markers = filter(lambda c: c.Type == "groot_deck", table)
-        if len(markers) == 0:
-            notify("The Groot Deck card is not on the table: reveal these cards from the Special pile by hand.")
-            return
-        for p in getPlayers():
-            revealGroot(markers[0], 0, 0, p)
-            update()
+        gardenerRevealAll()
         return
     # Side schemes already in play may hold the spot right of the main scheme.
     while len(filter(lambda c: c.position == (x, y), table)) > 0:
@@ -152,6 +146,99 @@ def gardenerReclaim(x, y):
     if revealFanmadeCardOnSetup("Reclaim the Green", "502112", "the_gardener_by_justatuna", x, y) is not None:
         notify("The Gardener (II): Reclaim the Green is revealed.")
         shuffle(encounterDeck(), silence = True)
+
+
+def gardenerPlayers():
+    """
+    The players in turn order, starting with the first player.
+    Origine : Merlin - scenario The Gardener (2026-12-20).
+    """
+    ids = [num(i) for i in JavaScriptSerializer().DeserializeObject(getGlobalVariable("playerList"))]
+    if len(ids) != len(getPlayers()):
+        return list(getPlayers())
+    first = num(getGlobalVariable("firstPlayer"))
+    return [Player(i) for i in ids[first:] + ids[:first]]
+
+
+def gardenerRevealAll():
+    """
+    "Each player reveals the top card of the GROOT deck." Returns the players who
+    could not, the deck being too short. Cards are laid out by revealGroot() next
+    to the Groot Deck card, and the log says who revealed which one.
+    Origine : Merlin - scenario The Gardener (2026-12-20).
+    """
+    order = gardenerPlayers()
+    markers = filter(lambda c: c.Type == "groot_deck", table)
+    if len(markers) == 0:
+        notify("The Groot Deck card is not on the table: reveal these cards from the Special pile by hand.")
+        return []
+    # Counted first: the reveals may run on another client (revealGroot()).
+    available = len(specialDeck())
+    for p in order[:available]:
+        revealGroot(markers[0], 0, 0, p)
+        update()
+    return order[available:]
+
+
+def gardenerGrootInvasion():
+    """
+    Groot Invasion (1B), When Revealed: "Each player reveals the top card of the
+    GROOT deck." Called by revealHide() when the scheme is flipped to 1B.
+    Skipped once a Flora Sapling is in play, so that flipping the scheme back and
+    forth does not reveal more of them.
+    Origine : Merlin - scenario The Gardener (2026-12-20).
+    """
+    if len(filter(lambda c: c.CardNumber == "502117", table)) > 0:
+        return
+    gardenerRevealAll()
+
+
+def gardenerNextScheme():
+    """
+    The Gardener: next main scheme stage. Branching Path (2B) has the players
+    vote, then advance to one of two stages 3A, where the generic code always
+    takes the next card number (Confront the Root), and would go on from there to
+    the other one. Then resolves the When Revealed of the stage 3A reached.
+    Origine : Merlin - scenario The Gardener (2026-12-20).
+    """
+    current = filter(lambda c: c.Type == "main_scheme", table)
+    if len(current) == 0:
+        return
+    current = current[0]
+    stage = num(current.CardNumber[:-1])
+    if stage >= 502106:
+        whisper("{} is the last stage of the main scheme.".format(current.Name))
+        return
+    target = stage + 1
+    if stage == 502105:
+        choice = askChoice("Branching Path: what did the players vote for? (The first player's vote breaks ties.)", ["Defend Knowhere", "Confront the Gardener"])
+        if choice == 0:
+            return
+        target = 502107 if choice == 1 else 502106
+    cards = filter(lambda c: num(c.CardNumber[:-1]) == target, mainSchemeDeck())
+    if len(cards) == 0:
+        notify("The next main scheme stage was not found in the Scheme pile.")
+        return
+    x, y = current.position
+    acceleration = current.markers[AccelerationMarker]
+    current.moveToBottom(removedFromGameDeck())
+    cards[0].moveToTable(x, y)
+    cards[0].anchor = False
+    cards[0].markers[AccelerationMarker] = acceleration
+    notify("{} advances scheme to '{}'".format(me, cards[0]))
+
+    if target == 502107:
+        # Leaf No Survivors (3A): "Each player reveals the top card of the GROOT
+        # deck. Each player who cannot deals themselves a facedown encounter card."
+        for p in gardenerRevealAll():
+            dealFacedownEncounter(playerX(playerID(p)), p, "Leaf No Survivors")
+            update()
+    elif target == 502106:
+        # Confront the Root (3A): "Each player draws 1 card. (The first player
+        # draws 1 additional card.)"
+        for i, p in enumerate(gardenerPlayers()):
+            remoteCall(p, "drawMany", [p.piles['Deck'], 2 if i == 0 else 1, False])
+        notify("Confront the Root: each player draws 1 card, the first player draws 2.")
 
 
 def magusSetup():
@@ -181,7 +268,7 @@ def warbringerSetup():
     mode, deal each player a facedown encounter card and deal 1 damage to the
     Milano." Called by loadVillain() after getSetupCards(), which puts the
     Milano into play. The expert facedown cards are dealt later, when the game
-    starts: see warbringerDeal().
+    starts: see dealFacedownEncounter().
     Origine : Merlin - scenario Warbringer, effet de la 1B (2026-12-20).
     """
     update()
@@ -198,11 +285,12 @@ def warbringerSetup():
     notify("Warbringer: main scheme 1B is already resolved (Blockade revealed, Milano exhausted).")
 
 
-def warbringerDeal(x = None, who = None):
+def dealFacedownEncounter(x = None, who = None, source = "Warbringer"):
     """
-    Warbringer 1B in expert mode: deals one facedown encounter card to a player.
-    Called on each player's client by startGame(), once that player's obligation
-    is in the encounter deck; the deck's controller then makes the move.
+    Deals one facedown encounter card to a player; the encounter deck's
+    controller makes the move. Used by Warbringer 1B in expert mode (called on
+    each player's client by startGame(), once that player's obligation is in the
+    encounter deck) and by The Gardener's Leaf No Survivors (3A).
     Origine : Merlin - scenario Warbringer, effet de la 1B (2026-12-20).
     """
     mute()
@@ -210,7 +298,7 @@ def warbringerDeal(x = None, who = None):
         x, who = playerX(playerID(me)), me
     deck = encounterDeck()
     if deck.controller != me:
-        remoteCall(deck.controller, "warbringerDeal", [x, who])
+        remoteCall(deck.controller, "dealFacedownEncounter", [x, who, source])
         return
     if len(deck) == 0:
         return
@@ -218,7 +306,7 @@ def warbringerDeal(x = None, who = None):
     card.moveToTable(x, 0, True)
     if who != me:
         card.controller = who
-    notify("Warbringer: {} is dealt a facedown encounter card.".format(who))
+    notify("{}: {} is dealt a facedown encounter card.".format(source, who))
 
 
 def vaultNemesisMinion():
@@ -1383,6 +1471,11 @@ def nextSchemeStageSetup(vName = None):
     Reveal the next Scheme Stage at random else reveal the next scheme stage in numerical order.
     """
     if vName == None: return
+
+    # Origine : Merlin - scenario The Gardener, vote de la 2B (2026-12-20).
+    elif vName == 'The Gardener':
+        gardenerNextScheme()
+        return
 
     elif vName == 'Mansion Attack':
         msCards = sorted(filter(lambda card: card.Type == "main_scheme", mainSchemeDeck()), key=lambda c: c.CardNumber)
