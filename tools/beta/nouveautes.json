@@ -161,7 +161,7 @@
     },
     {
       "id": "jeton-ven",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Jeton VEN de Drax (0-3)",
         "texte": "Nouveau jeton de héros dans Create Hero Token : VEN, la vengeance de Drax, de 0 à 3 (son plafond), silhouette de Drax sur une étoile vert foncé. Il est posé à 0 à gauche de Drax quand on charge le héros, et revient à 0 quand Drax passe en alter ego."
@@ -481,34 +481,6 @@
         ],
         "attendu": "Both actions work whoever triggers them, and the log names that player.",
         "signaler_si": "Nothing moves, a \"Can't move … / Can't shuffle … because they don't control it\" message, or the log names the wrong player."
-      }
-    },
-    {
-      "id": "jeton-ven-drax",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Jeton VEN de Drax",
-        "pourquoi": "Drax suit ses compteurs de vengeance (3 au plus) sur un jeton dédié.",
-        "etapes": [
-          "Charger Drax : un jeton VEN à 0 doit apparaître à gauche de son identité.",
-          "Monter le jeton avec la flèche haut jusqu'à 3, puis insister.",
-          "Retourner Drax en alter ego.",
-          "Créer un second VEN par Create Hero Token > Drax: VEN Token (0-3), puis Suppr dessus."
-        ],
-        "attendu": "Le jeton s'arrête à 3. Le passage en alter ego le remet à 0 (les soins restent à faire à la main). Le jeton du menu se crée et Suppr le supprime.",
-        "signaler_si": "Jeton absent au chargement ou en double, valeur au-delà de 3, jeton non remis à 0 au retournement, silhouette illisible, ou un message d'erreur Python."
-      },
-      "en": {
-        "titre": "Drax's VEN token",
-        "pourquoi": "Drax tracks his vengeance counters (3 at most) on a dedicated token.",
-        "etapes": [
-          "Load Drax: a VEN token at 0 must appear left of his identity.",
-          "Raise the token with the up arrow to 3, then keep pressing.",
-          "Flip Drax to alter ego.",
-          "Create a second VEN via Create Hero Token > Drax: VEN Token (0-3), then press Del on it."
-        ],
-        "attendu": "The token stops at 3. Flipping to alter ego resets it to 0 (the healing stays manual). The menu token is created and Del deletes it.",
-        "signaler_si": "Token missing at load or duplicated, value above 3, token not reset on flip, unreadable silhouette, or a Python error message."
       }
     },
     {
