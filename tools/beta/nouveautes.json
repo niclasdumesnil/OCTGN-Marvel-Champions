@@ -351,58 +351,6 @@
       }
     },
     {
-      "id": "warbringer-1b",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Warbringer : effet de la 1B à la mise en place",
-        "pourquoi": "L'effet « When Revealed » de la manigance 1B est maintenant résolu par la mise en place.",
-        "etapes": [
-          "« Load FanMade Villain » → Warbringer, en standard, puis charger les héros.",
-          "Recommencer en expert, à deux si possible.",
-          "Retourner la manigance en 1B (double clic)."
-        ],
-        "attendu": "Standard : Blockade en jeu à côté de la manigance avec sa menace, le Milano en jeu et épuisé, sans dégât. Expert : idem, avec 1 dégât sur le Milano et, une fois les héros chargés, une carte rencontre face cachée devant chaque joueur. Retourner la manigance ne refait pas l'effet.",
-        "signaler_si": "Blockade absente ou sans menace, Milano redressé, carte face cachée manquante, en trop ou chez le mauvais joueur, ou une erreur Python."
-      },
-      "en": {
-        "titre": "Warbringer: 1B effect resolved during setup",
-        "pourquoi": "The \"When Revealed\" effect of main scheme 1B is now resolved by the setup.",
-        "etapes": [
-          "\"Load FanMade Villain\" → Warbringer, standard mode, then load the heroes.",
-          "Start again in expert mode, with two players if possible.",
-          "Flip the main scheme to 1B (double-click)."
-        ],
-        "attendu": "Standard: Blockade in play beside the main scheme with its threat, the Milano in play and exhausted, with no damage. Expert: same, with 1 damage on the Milano and, once the heroes are loaded, a facedown encounter card in front of each player. Flipping the scheme does not resolve the effect again.",
-        "signaler_si": "Blockade missing or without threat, Milano ready, a facedown card missing, extra or given to the wrong player, or a Python error."
-      }
-    },
-    {
-      "id": "escape-the-church",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Escape the Church : mise en place",
-        "pourquoi": "Church Homeworld, la face B de Raker et le deck CAPTURED sont maintenant mis en place par le moteur.",
-        "etapes": [
-          "« Load FanMade Villain » → Escape the Church, en standard, puis charger les héros.",
-          "Ouvrir la pile Side Deck de son joueur.",
-          "Recommencer en expert, à deux si possible."
-        ],
-        "attendu": "Church Homeworld à gauche de Raker, en un seul exemplaire. Standard : Raker face A, 8 points de vie quel que soit le nombre de joueurs. Expert : face B, 12 points de vie. Au début de partie, chaque joueur a dans sa pile Side Deck, cachée et mélangée, tous les alliés et les cartes Armor, Item, Location, Persona, Tech, Vehicle et Weapon de son deck ; sa main de départ est complète et n'en contient aucune.",
-        "signaler_si": "Une carte de ces types restée dans le deck ou la main, une carte sans rapport dans Side Deck, une main incomplète, de mauvais points de vie, ou une erreur Python."
-      },
-      "en": {
-        "titre": "Escape the Church: setup",
-        "pourquoi": "Church Homeworld, Raker's side B and the CAPTURED deck are now set up by the engine.",
-        "etapes": [
-          "\"Load FanMade Villain\" → Escape the Church, standard mode, then load the heroes.",
-          "Open your own Side Deck pile.",
-          "Start again in expert mode, with two players if possible."
-        ],
-        "attendu": "Church Homeworld left of Raker, only once. Standard: Raker on side A, 8 hit points whatever the number of players. Expert: side B, 12 hit points. When the game starts, each player's Side Deck pile, hidden and shuffled, holds every ally and every Armor, Item, Location, Persona, Tech, Vehicle and Weapon card of their deck; their opening hand is full and holds none of them.",
-        "signaler_si": "A card of these kinds left in the deck or the hand, an unrelated card in Side Deck, an incomplete hand, wrong hit points, or a Python error."
-      }
-    },
-    {
       "id": "gardener-ii",
       "joueurs": "1+",
       "fr": {
