@@ -25,27 +25,31 @@ def scheme_pile(d, cx, cy):
     d.rectangle((cx - 4, y + 50, cx + 4, y + 70), fill=WHITE)
     d.rectangle((cx - 4, y + 75, cx + 4, y + 83), fill=WHITE)
 
-def card():
+def deck_card(title, lines, frame, dark, dark2, draw):
+    """Common layout of the deck cards: frame, hatch, title band, 3 lines, drawing."""
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     cut, m = 26, 12
-    d.polygon([(cut, 0), (W, 0), (W, H - cut), (W - cut, H), (0, H), (0, cut)], fill=RED)
+    d.polygon([(cut, 0), (W, 0), (W, H - cut), (W - cut, H), (0, H), (0, cut)], fill=frame)
     inner = [(cut + m, m), (W - m, m), (W - m, H - cut - m // 2), (W - cut - m // 2, H - m), (m, H - m), (m, cut + m)]
-    hatch = Image.new('RGBA', (W, H), DARK)
+    hatch = Image.new('RGBA', (W, H), dark)
     hd = ImageDraw.Draw(hatch)
     for x in range(-H, W, 22):
-        hd.line([(x, H), (x + H, 0)], fill=DARK2, width=8)
+        hd.line([(x, H), (x + H, 0)], fill=dark2, width=8)
     mask = Image.new('L', (W, H), 0)
     ImageDraw.Draw(mask).polygon(inner, fill=255)
     im.paste(hatch, (0, 0), mask)
     d.polygon([(m, 34), (W - 70, 34), (W - 40, 96), (m, 96)], fill=BLACK)
     d.polygon([(m, 40), (W - 76, 40), (W - 50, 90), (m, 90)], fill=WHITE)
-    d.text((40, 65), 'SIDE DECK', font=ImageFont.truetype(FUTURA, 46), fill=BLACK, anchor='lm')
-    scheme_pile(d, 500, 206)
+    d.text((40, 65), title, font=ImageFont.truetype(FUTURA, 46), fill=BLACK, anchor='lm')
+    draw(d, 500, 206)
     fb = ImageFont.truetype(BODY, 26)
-    for y, s in ((160, 'Double-click: put the top'), (198, 'card of the side-scheme'), (236, 'deck into play.')):
+    for y, s in zip((160, 198, 236), lines):
         d.text((40, y), s, font=fb, fill=WHITE, anchor='lm')
     return im
+
+def card():
+    return deck_card('SIDE DECK', ('Double-click: put the top', 'card of the side-scheme', 'deck into play.'), RED, DARK, DARK2, scheme_pile)
 
 if __name__ == '__main__':
     out = os.path.join(HERE, 'side_deck')

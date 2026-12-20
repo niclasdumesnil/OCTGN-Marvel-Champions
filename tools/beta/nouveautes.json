@@ -251,6 +251,18 @@
         "titre": "Red Skull: Side Deck card",
         "texte": "A \"Side Deck\" card is set under the main scheme during setup; double-clicking it puts the top card of the side-scheme deck into play. When that deck runs out, its discard pile is shuffled back in automatically."
       }
+    },
+    {
+      "id": "gardener-groot-deck",
+      "statut": "en_test",
+      "fr": {
+        "titre": "The Gardener : carte Groot Deck",
+        "texte": "Une carte « Groot Deck » est posée sous le vilain à la mise en place ; un double clic dessus met en jeu la carte du dessus du deck Groot. Une Flora Sapling vaincue (Suppr) retourne sous ce deck."
+      },
+      "en": {
+        "titre": "The Gardener: Groot Deck card",
+        "texte": "A \"Groot Deck\" card is set under the villain during setup; double-clicking it puts the top card of the Groot deck into play. A defeated Flora Sapling (Del) goes back to the bottom of that deck."
+      }
     }
   ],
   "tests": [
@@ -310,6 +322,36 @@
         ],
         "attendu": "The Gardener: Ship Command II (the Milano in play for the first player), 8 Flora Sapling shuffled in the Special pile, 28 cards in Campaign. Warbringer: Heavy Cannon and Hyper Thrusters in Special. The Magus: 4 modulars to choose, the 4 recommended ones offered. Nova Prime: Nova Helmet in play, nemesis loaded.",
         "signaler_si": "A different number of cards, a card in the wrong pile, or a missing image."
+      }
+    },
+    {
+      "id": "gardener-groot-deck",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "The Gardener : carte Groot Deck",
+        "pourquoi": "Révéler une carte du deck Groot demandait d'aller la chercher dans la pile Special, et Suppr envoyait les Flora Sapling dans la défausse rencontre.",
+        "etapes": [
+          "« Load FanMade Villain » → The Gardener.",
+          "Vérifier la carte « Groot Deck » sous le vilain.",
+          "Double-cliquer dessus deux fois.",
+          "Défausser (Suppr) une Flora Sapling révélée.",
+          "Continuer à double-cliquer jusqu'à vider le deck."
+        ],
+        "attendu": "Chaque double clic pose la carte du dessus face visible à droite de Groot Deck (la seconde un peu plus bas) et le journal la nomme. La Flora Sapling défaussée retourne sous le deck, dans la pile Special, et non dans la défausse rencontre. Deck vide : un message le dit.",
+        "signaler_si": "Carte absente, sans image ou mal placée, double clic sans effet, Flora Sapling dans une autre pile, ou une erreur Python."
+      },
+      "en": {
+        "titre": "The Gardener: Groot Deck card",
+        "pourquoi": "Revealing a card of the Groot deck meant fetching it from the Special pile, and Del sent Flora Saplings to the encounter discard pile.",
+        "etapes": [
+          "\"Load FanMade Villain\" → The Gardener.",
+          "Check the \"Groot Deck\" card under the villain.",
+          "Double-click it twice.",
+          "Discard (Del) a revealed Flora Sapling.",
+          "Keep double-clicking until the deck is empty."
+        ],
+        "attendu": "Each double-click puts the top card faceup to the right of Groot Deck (the second one a little lower) and the log names it. The discarded Flora Sapling goes back under the deck, in the Special pile, not to the encounter discard pile. Empty deck: a message says so.",
+        "signaler_si": "Card missing, without its image or misplaced, double-click doing nothing, Flora Sapling in another pile, or a Python error."
       }
     }
   ]

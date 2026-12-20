@@ -416,6 +416,11 @@ def defaultCardAction(args):
         if args.card.Type == "side_deck":
             revealSideScheme(args.card)
             return
+        # The Gardener's Groot Deck card: double-click reveals its top card.
+        # Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
+        if args.card.Type == "groot_deck":
+            revealGroot(args.card)
+            return
         # The Vault: double-click reveals a random card beneath it.
         # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
         if args.card.CardNumber == "209018" and getGlobalVariable("villainSetup") == "The Vault":
@@ -1425,6 +1430,37 @@ def revealSideScheme(card, x = 0, y = 0, who = None):
     if len(deck) == 0:
         shuffleDiscardIntoDeck(sideDeckDiscard())
 
+# The Gardener's Groot Deck card (Stat_Tokens set, size TrapDeckCard).
+# Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
+grootDeckCardId = "c82b5e19-6d07-4f3a-a1c4-95e7d3f0b268"
+
+def revealGroot(card, x = 0, y = 0, who = None):
+    """Puts the top card of The Gardener's GROOT deck (shared Special pile)
+    into play next to the Groot Deck card: many cards of the scenario read
+    "reveal the top card of the GROOT deck". Laid out like revealTrap(). An
+    empty deck is not rebuilt: defeated Flora Saplings go back under it by
+    themselves (see discard()), and cards say what to do when it is empty.
+    Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
+    """
+    mute()
+    if who is None:
+        who = me
+    deck = specialDeck()
+    # The pile's controller makes the move, see revealTrap().
+    if deck.controller != me:
+        remoteCall(deck.controller, "revealGroot", [card, 0, 0, who])
+        return
+    if len(deck) == 0:
+        notify("The Groot deck is empty: no card to reveal.")
+        return
+    groot = deck.top()
+    cx, cy = card.position
+    tx, ty = cx + 70, cy
+    while len([c for c in table if c.position == (tx, ty)]) > 0:
+        ty += 20
+    groot.moveToTable(tx, ty)
+    notify("{} reveals the top card of the Groot deck: {}.".format(who, groot))
+
 def createTokenTHW(group=None, x=0, y=0): createSpecialToken("THW", x, y)
 def createTokenATK(group=None, x=0, y=0): createSpecialToken("ATK", x, y)
 def createTokenDEF(group=None, x=0, y=0): createSpecialToken("DEF", x, y)
@@ -1673,11 +1709,11 @@ def discard(card, x = 0, y = 0):
         notify("{} removes the {} token.".format(me, card.Name.split(" (")[0]))
         card.delete()
         return
-    # Shadow Labyrinth's Trap Deck card and Red Skull's Side Deck card are table
-    # markers too: Del removes them instead of dropping them in a player's
-    # discard pile.
+    # The Trap Deck (Shadow Labyrinth), Side Deck (Red Skull) and Groot Deck
+    # (The Gardener) cards are table markers too: Del removes them instead of
+    # dropping them in a player's discard pile.
     # Origine : Merlin - jetons hors des piles (2026-12-18, 2026-12-20).
-    if card.Type in ("trap_deck", "side_deck"):
+    if card.Type in ("trap_deck", "side_deck", "groot_deck"):
         notify("{} removes the {} card.".format(me, card.Name))
         card.delete()
         return
@@ -1736,6 +1772,12 @@ def discard(card, x = 0, y = 0):
     elif getGlobalVariable("villainSetup") == 'Shadow Labyrinth' and "Trap!" in card.properties["Attribute"]:
         notify("{} discards {} to the trap discard pile (Special Discard).".format(me, card))
         card.moveTo(specialDeckDiscard())
+    # Flora Sapling (The Gardener): "When Defeated: Place Flora Sapling at the
+    # bottom of the GROOT deck" - the shared Special pile.
+    # Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
+    elif getGlobalVariable("villainSetup") == "The Gardener" and card.Type == "minion" and card.Owner == "groot_by_justatuna":
+        notify("{} places {} at the bottom of the Groot deck.".format(me, card))
+        card.moveToBottom(specialDeck())
     # The Vault: "After a unique minion is defeated, place it beneath The Vault
     # facedown" - the shared Special pile, see vaultRevealBeneath() in setup.py.
     # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
@@ -2422,7 +2464,7 @@ def tokensNeverInPiles(args):
             continue
         if dest == removedFromGameDeck():
             continue
-        if isSpecialToken([card]) or card.Type in ("trap_deck", "side_deck", "position_token"):
+        if isSpecialToken([card]) or card.Type in ("trap_deck", "side_deck", "groot_deck", "position_token"):
             notify("{} removes {} (a token never goes into a pile).".format(me, card.Name.split(" (")[0]))
             card.delete()
 

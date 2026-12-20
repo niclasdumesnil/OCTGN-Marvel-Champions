@@ -1204,6 +1204,13 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
         mainSchemeCards[0].moveToTable(tableLocations['mainScheme'][0], tableLocations['mainScheme'][1])
         villainCards[0].moveToTable(villainX(1, 0), tableLocations['villain'][1])
 
+        # The Gardener (Guardians of The Flarking Galaxy): Groot Deck card under
+        # the villain, double-click it to put the top card of the GROOT deck
+        # (shared Special pile) into play, see revealGroot() in actions.py.
+        # Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
+        if vName == 'The Gardener':
+            table.create(grootDeckCardId, villainX(1, 0), tableLocations['villain'][1] + 92, 1, True)
+
     update()
     shuffle(encounterDeck())
     villainSetup(vName)
