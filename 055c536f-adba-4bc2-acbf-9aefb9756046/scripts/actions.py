@@ -1609,7 +1609,10 @@ def discard(card, x = 0, y = 0):
     # deck at the next reshuffle. Discarding one means taking it off the table.
     # Checked first: none of the tests below mean anything for a token.
     # Origine : Merlin - jetons speciaux (2026).
-    if isSpecialToken([card]):
+    # The player position token (The Big Apple) is not one of the value tokens,
+    # but it must not reach a pile either.
+    # Origine : Merlin - jeton de position (2026-12-20).
+    if isSpecialToken([card]) or card.Type == "position_token":
         notify("{} removes the {} token.".format(me, card.Name.split(" (")[0]))
         card.delete()
         return
@@ -2355,7 +2358,7 @@ def tokensNeverInPiles(args):
             continue
         if dest == removedFromGameDeck():
             continue
-        if isSpecialToken([card]) or card.Type == "trap_deck":
+        if isSpecialToken([card]) or card.Type in ("trap_deck", "position_token"):
             notify("{} removes {} (a token never goes into a pile).".format(me, card.Name.split(" (")[0]))
             card.delete()
 
