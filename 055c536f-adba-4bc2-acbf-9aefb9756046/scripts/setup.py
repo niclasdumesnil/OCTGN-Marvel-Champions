@@ -1331,6 +1331,13 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
         if vName == 'High Evolutionary':
             update()
             mainSchemeCards[0].markers[AllPurposeMarker] = 1
+            # Order in Entropy, side scheme of the recommended modular set: put
+            # right of the main scheme; its "Setup." keyword alone would drop it
+            # under the villain (getSetupCards()). Skipped when the set was not
+            # chosen.
+            # Origine : Merlin - scenario High Evolutionary (2026-12-20).
+            if len(filter(lambda c: c.Name == "Order in Entropy" and c.Owner == "order_in_entropy_by_justatuna", encounterDeck())) > 0:
+                revealFanmadeCardOnSetup("Order in Entropy", "502190", "order_in_entropy_by_justatuna", tableLocations['mainScheme'][0] + 100, tableLocations['mainScheme'][1])
 
     update()
     shuffle(encounterDeck())
