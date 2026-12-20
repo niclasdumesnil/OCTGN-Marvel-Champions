@@ -179,7 +179,7 @@
     },
     {
       "id": "jeton-grow",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Jeton GROW de Groot (0-10)",
         "texte": "Nouveau jeton de héros dans Create Hero Token : GROW, la croissance de Groot, de 0 à 10 (son plafond), silhouette de Groot sur une étoile brun bois. Il est posé à 0 à gauche de Groot quand on charge le héros."
@@ -488,32 +488,6 @@
         ],
         "attendu": "Both actions work whoever triggers them, and the log names that player.",
         "signaler_si": "Nothing moves, a \"Can't move … / Can't shuffle … because they don't control it\" message, or the log names the wrong player."
-      }
-    },
-    {
-      "id": "jeton-grow-groot",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Jeton GROW de Groot",
-        "pourquoi": "Groot suit ses compteurs de croissance (10 au plus) sur un jeton dédié.",
-        "etapes": [
-          "Charger Groot : un jeton GROW à 0 doit apparaître à gauche de son identité.",
-          "Monter le jeton avec la flèche haut jusqu'à 10, puis insister ; redescendre.",
-          "Créer un second GROW par Create Hero Token > Groot: GROW Token (0-10), puis Suppr dessus."
-        ],
-        "attendu": "Le jeton s'arrête à 10 et redescend à 0. Le jeton du menu se crée et Suppr le supprime.",
-        "signaler_si": "Jeton absent au chargement ou en double, valeur au-delà de 10, silhouette illisible, ou un message d'erreur Python."
-      },
-      "en": {
-        "titre": "Groot's GROW token",
-        "pourquoi": "Groot tracks his growth counters (10 at most) on a dedicated token.",
-        "etapes": [
-          "Load Groot: a GROW token at 0 must appear left of his identity.",
-          "Raise the token with the up arrow to 10, then keep pressing; lower it again.",
-          "Create a second GROW via Create Hero Token > Groot: GROW Token (0-10), then press Del on it."
-        ],
-        "attendu": "The token stops at 10 and goes back down to 0. The menu token is created and Del deletes it.",
-        "signaler_si": "Token missing at load or duplicated, value above 10, unreadable silhouette, or a Python error message."
       }
     }
   ]
