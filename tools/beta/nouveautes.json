@@ -275,6 +275,18 @@
         "titre": "Right-click: bottom of the Special or Side deck",
         "texte": "New \"Move to Bottom of Encounter Special Deck\" and \"Move to Bottom of Encounter Side Deck\" actions when right-clicking a card: it goes to the bottom of the shared Special pile (Groot deck, trap deck, cards beneath The Vault...) or Side pile (Red Skull's side schemes...)."
       }
+    },
+    {
+      "id": "obligations-set-nemesis",
+      "statut": "en_test",
+      "fr": {
+        "titre": "Obligations du set némésis",
+        "texte": "Les obligations d'un set némésis (les 3 Suggestion de Jessica Jones) restent dans la pile Nemesis au début de la partie, au lieu d'être mélangées au deck Rencontre avec l'obligation du héros."
+      },
+      "en": {
+        "titre": "Nemesis set obligations",
+        "texte": "Obligations of a nemesis set (Jessica Jones' 3 Suggestion cards) stay in the Nemesis pile when the game starts, instead of being shuffled into the encounter deck with the hero's own obligation."
+      }
     }
   ],
   "tests": [
@@ -476,6 +488,32 @@
         ],
         "attendu": "1B: one Groot deck card revealed per player, only once even if the scheme is flipped again. \"Confront the Gardener\": Confront the Root arrives, each player draws 1 card and the first player 2. \"Defend Knowhere\": Leaf No Survivors arrives and each player reveals a Groot card; with none available, they get a facedown encounter card. At stage 3, Next Scheme does nothing more and a message says so.",
         "signaler_si": "Wrong scheme, wrong number of cards revealed or drawn, or a Python error."
+      }
+    },
+    {
+      "id": "obligations-set-nemesis",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Jessica Jones : set némésis complet",
+        "pourquoi": "Ses 3 cartes Suggestion partaient dans le deck Rencontre au début de la partie.",
+        "etapes": [
+          "Charger Jessica Jones et un scénario, jusqu'au début de la partie.",
+          "Ouvrir sa pile Nemesis, puis le deck Rencontre.",
+          "Facultatif : recommencer avec Moon Knight (by Hax)."
+        ],
+        "attendu": "La pile Nemesis contient les 3 Suggestion (énergie, mentale, physique) avec Purple Man et Indomitable Will. Le deck Rencontre contient Work-Life Balance, et aucune Suggestion. Moon Knight : son obligation Seek Help est toujours dans le deck Rencontre.",
+        "signaler_si": "Une Suggestion dans le deck Rencontre, ou l'obligation d'un héros absente de ce deck."
+      },
+      "en": {
+        "titre": "Jessica Jones: complete nemesis set",
+        "pourquoi": "Her 3 Suggestion cards went into the encounter deck when the game started.",
+        "etapes": [
+          "Load Jessica Jones and a scenario, until the game starts.",
+          "Open her Nemesis pile, then the encounter deck.",
+          "Optional: start again with Moon Knight (by Hax)."
+        ],
+        "attendu": "The Nemesis pile holds the 3 Suggestion cards (energy, mental, physical) with Purple Man and Indomitable Will. The encounter deck holds Work-Life Balance and no Suggestion. Moon Knight: his obligation Seek Help is still in the encounter deck.",
+        "signaler_si": "A Suggestion card in the encounter deck, or a hero's obligation missing from that deck."
       }
     }
   ]
