@@ -283,28 +283,6 @@
       }
     },
     {
-      "id": "albert",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Albert (héros fanmade)",
-        "pourquoi": "Albert est un héros fanmade jamais chargé.",
-        "etapes": [
-          "« Load FanMade Hero Deck » → Albert."
-        ],
-        "attendu": "Deck et némésis chargés, au complet.",
-        "signaler_si": "Une carte manque dans le deck ou la némésis, ou une erreur s'affiche."
-      },
-      "en": {
-        "titre": "Albert (fan-made hero)",
-        "pourquoi": "Albert is a fan-made hero never loaded.",
-        "etapes": [
-          "\"Load FanMade Hero Deck\" → Albert."
-        ],
-        "attendu": "Deck and nemesis loaded, complete.",
-        "signaler_si": "A card is missing from the deck or the nemesis set, or an error appears."
-      }
-    },
-    {
       "id": "guardians-flarking-galaxy",
       "joueurs": "1+",
       "fr": {
