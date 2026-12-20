@@ -41,7 +41,8 @@
   "fonctionnalites": [
     {
       "id": "jetons-sch-buf-manigances-victoire",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 49,
       "fr": {
         "titre": "Nouveaux jetons : SCH, BUF et manigances en pile de victoire",
         "texte": "Trois nouveaux jetons dans « Create Special Token ». SCH est un compteur de manigance (0 à 9, comme THW/ATK/DEF). BUF, bicolore bleu/rouge, suit un boost de stats : THW/ATK pour un allié, SCH/ATK pour un sbire. « Side Schemes in Victory » compte tout seul les manigances annexes de la pile de victoire et apparaît à côté du méchant au chargement d'un scénario."
@@ -65,7 +66,8 @@
     },
     {
       "id": "melanger-dans-deck-annexe",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 48,
       "fr": {
         "titre": "Remélanger une carte dans son deck annexe (Ctrl+N)",
         "texte": "Nouvelle action « Shuffle into its Side Deck » (Ctrl+N) sur une carte d'un deck annexe de héros, comme le deck Ninja d'Elektra ou le deck SENSE de Daredevil : la carte retourne dans la pile de son héros, qui est mélangée. L'action n'apparaît que sur ces cartes."
@@ -101,7 +103,8 @@
     },
     {
       "id": "buf-negatif",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 49,
       "fr": {
         "titre": "Jeton BUF négatif (-9 à 9)",
         "texte": "Le jeton BUF descend maintenant sous zéro avec la flèche bas, jusqu'à -9 : un signe moins apparaît devant le chiffre. Les autres jetons de valeur s'arrêtent toujours à 0."
@@ -113,7 +116,8 @@
     },
     {
       "id": "ninja-vers-rencontre",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 48,
       "fr": {
         "titre": "Ctrl+Shift+N : une carte Ninja dans le deck rencontre",
         "texte": "Nouvelle action « Shuffle a Ninja Card into the Encounter Deck » (Ctrl+Shift+N) sur le deck Ninja d'Elektra (pile Special) : la carte du dessus part dans le deck rencontre, qui est mélangé ; son nom reste secret."
@@ -137,7 +141,8 @@
     },
     {
       "id": "statut-blanked",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 50,
       "fr": {
         "titre": "Statut Blanked (Alt+B / Ctrl+Alt+B)",
         "texte": "Nouveau statut « Blanked » : la carte perd son texte imprimé. Menus « Add Blanked » et « Remove Blanked » à côté de Stun, Confuse et Tough, sur toutes les cartes."
@@ -149,7 +154,8 @@
     },
     {
       "id": "jeton-chi",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 47,
       "fr": {
         "titre": "Menu « Create Hero Token » : jeton CHI d'Iron Fist (0-10)",
         "texte": "Nouveau menu « Create Hero Token » sous « Create Special Token », pour les jetons propres à un héros. Premier jeton : CHI d'Iron Fist, de 0 à 10, posé à 0 à gauche de l'identité au chargement du héros, réglé avec les flèches comme les autres jetons de valeur. Embody The Dragon et Lack Of Chi reçoivent leur propre jeton CHI à 0 en arrivant sur la table ; il disparaît quand la carte quitte la table."
@@ -209,7 +215,7 @@
     },
     {
       "id": "jeton-prog",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Jeton PROG d'Ironheart (0-99)",
         "texte": "Nouveau jeton de héros dans Create Hero Token : PROG, la progression d'Ironheart, de 0 à 99, Riri face à son armure en silhouette sur une étoile rouge bordée d'or. Il est posé à 0 à gauche de Riri quand on charge l'héroïne, et le passage à la version suivante d'Ironheart lui retire 6 progressions."
@@ -221,7 +227,8 @@
     },
     {
       "id": "sai-deux-illustrations",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 48,
       "fr": {
         "titre": "Saï d'Elektra : deux illustrations",
         "texte": "⚠️ À faire avant de jouer Elektra : réinstaller le pack d'images Elektra (EN ou FR) du 2026-12-19 depuis la page des packs d'images, sinon le second Saï s'affiche sans illustration. Les deux exemplaires d'Elektra's Sai ont maintenant chacun leur illustration (12/15 et 13/15), en deck prêt à jouer comme en import par URL marvelcdb ou mc4db."
@@ -559,34 +566,6 @@
         ],
         "attendu": "PWR token at 4 on Phoenix Force, no markers on the card. It goes from 0 to 10. Flipping Phoenix Force stays manual. The menu token is created and Del deletes it.",
         "signaler_si": "Markers still placed on Phoenix Force, token missing or at a value other than 4, misplaced token, or a Python error message."
-      }
-    },
-    {
-      "id": "jeton-prog-ironheart",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Jeton PROG d'Ironheart",
-        "pourquoi": "La progression d'Ironheart passe sur un jeton qui va jusqu'à 99, et le Level Up en retire 6.",
-        "etapes": [
-          "Charger Ironheart : un jeton PROG à 0 doit apparaître à gauche de Riri.",
-          "Monter le jeton à 8 avec la flèche haut (vérifier 9, 10, 11 au passage).",
-          "Passer à la Version 2 (sortir l'identité suivante du pile Special sur la table, comme d'habitude).",
-          "Créer un second PROG par Create Hero Token > Ironheart: PROG Token (0-99), le monter au-delà de 99, puis Suppr dessus."
-        ],
-        "attendu": "Les faces suivent la valeur (10, 11...). Après le passage en Version 2, le jeton est à 2 (8 - 6). Le jeton s'arrête à 99. Suppr le supprime.",
-        "signaler_si": "Jeton absent au chargement, face qui ne correspond pas à la valeur, pas de retrait de 6 (ou retrait en double) au changement de version, valeur au-delà de 99, ou un message d'erreur Python."
-      },
-      "en": {
-        "titre": "Ironheart's PROG token",
-        "pourquoi": "Ironheart's progress moves to a token going up to 99, and Level Up removes 6 from it.",
-        "etapes": [
-          "Load Ironheart: a PROG token at 0 must appear left of Riri.",
-          "Raise the token to 8 with the up arrow (check 9, 10, 11 on the way).",
-          "Switch to Version 2 (bring the next identity from the Special pile onto the table, as usual).",
-          "Create a second PROG via Create Hero Token > Ironheart: PROG Token (0-99), raise it past 99, then press Del on it."
-        ],
-        "attendu": "The faces follow the value (10, 11...). After switching to Version 2, the token is at 2 (8 - 6). The token stops at 99. Del deletes it.",
-        "signaler_si": "Token missing at load, a face not matching the value, no 6 removed (or removed twice) on the version change, value above 99, or a Python error message."
       }
     }
   ]
