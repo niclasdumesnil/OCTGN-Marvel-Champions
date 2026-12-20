@@ -131,7 +131,7 @@
     },
     {
       "id": "trap-deck",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Shadow Labyrinth : carte Trap Deck",
         "texte": "Une carte « Trap Deck » est posée sous Shifting Corridors à la mise en place ; un double clic dessus révèle la carte du dessus du deck Piège juste à côté."
@@ -350,36 +350,6 @@
         ],
         "attendu": "Shifting Corridors in play with no error, with 10 (all purpose) counters per player (7 in expert). The Special pile holds the 8 shuffled Trap! cards (7 Deadly Contraptions and Whisper in the Dark), none left in the encounter deck. A Dark Protégé is hidden in Side; the other 5 and the other villains' linked cards are in Removed, its 5 linked cards in the encounter deck. A discarded Trap! card goes to Special Discard, any other to the encounter discard. At 2A: Shifting Corridors goes to Removed, the Dark Protégé takes its place, side A with its HP (side B with a single Tough status in expert, whether it comes from Side or is already in play through Whisper in the Dark). Heart of Shadow: one Creeping Corruption per player, side A.",
         "signaler_si": "An error at setup, wrong counters, a Trap! card left in the encounter deck or discarded to the wrong pile, the Dark Protégé visible from the start or missing at 2A, two Tough statuses at 2A, a duplicated or missing Creeping Corruption."
-      }
-    },
-    {
-      "id": "trap-deck",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Shadow Labyrinth : carte Trap Deck",
-        "pourquoi": "Révéler un piège demandait d'aller chercher la pile Special.",
-        "etapes": [
-          "Lancer le scénario Shadow Labyrinth.",
-          "Vérifier la carte « Trap Deck » sous Shifting Corridors.",
-          "Double-cliquer dessus deux fois.",
-          "Défausser un des pièges révélés (Suppr).",
-          "Passer à l'étape 2A (Chamber of Vile Secrets)."
-        ],
-        "attendu": "Chaque double clic pose la carte du dessus du deck Piège face visible à droite de Trap Deck (la seconde un peu plus bas) et le journal la nomme ; la pile Special perd une carte à chaque fois. Le piège défaussé part dans la pile Special Discard. À l'étape 2A, Trap Deck quitte la table avec Shifting Corridors. Deck vide : un message le dit.",
-        "signaler_si": "Carte Trap Deck absente, sans image ou mal placée, double clic sans effet, piège posé face cachée ou sur un autre piège, ou un message d'erreur Python."
-      },
-      "en": {
-        "titre": "Shadow Labyrinth: Trap Deck card",
-        "pourquoi": "Revealing a trap meant digging into the Special pile.",
-        "etapes": [
-          "Start the Shadow Labyrinth scenario.",
-          "Check the \"Trap Deck\" card under Shifting Corridors.",
-          "Double-click it twice.",
-          "Discard one of the revealed traps (Del).",
-          "Advance to stage 2A (Chamber of Vile Secrets)."
-        ],
-        "attendu": "Each double-click puts the top card of the trap deck faceup to the right of Trap Deck (the second one a little lower) and the log names it; the Special pile loses one card each time. The discarded trap goes to the Special Discard pile. At stage 2A, Trap Deck leaves the table with Shifting Corridors. Empty deck: a message says so.",
-        "signaler_si": "Trap Deck card missing, without image or misplaced, double-click doing nothing, a trap placed facedown or on top of another trap, or a Python error message."
       }
     }
   ]
