@@ -242,7 +242,7 @@
     },
     {
       "id": "red-skull-side-deck",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Red Skull : carte Side Deck",
         "texte": "Une carte « Side Deck » est posée sous la manigance principale à la mise en place ; un double clic dessus met en jeu la carte du dessus du deck des manigances annexes. Quand ce deck est vide, sa défausse y est remélangée automatiquement."
@@ -330,38 +330,6 @@
         ],
         "attendu": "The Gardener: Ship Command II (the Milano in play for the first player), 8 Flora Sapling shuffled in the Special pile, 28 cards in Campaign. Warbringer: Heavy Cannon and Hyper Thrusters in Special. The Magus: 4 modulars to choose, the 4 recommended ones offered. Nova Prime: Nova Helmet in play, nemesis loaded.",
         "signaler_si": "A different number of cards, a card in the wrong pile, or a missing image."
-      }
-    },
-    {
-      "id": "red-skull-side-deck",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Red Skull : carte Side Deck",
-        "pourquoi": "Révéler une manigance annexe demandait d'aller la chercher dans la pile Side.",
-        "etapes": [
-          "Lancer le scénario Red Skull.",
-          "Vérifier la carte « Side Deck » sous la manigance principale et The Red House en jeu.",
-          "Double-cliquer sur Side Deck plusieurs fois.",
-          "Défausser une manigance annexe révélée (Suppr).",
-          "Continuer jusqu'à vider le deck, puis double-cliquer encore.",
-          "À deux si possible : le joueur qui n'héberge pas double-clique."
-        ],
-        "attendu": "Chaque double clic pose une manigance annexe face visible avec sa menace de départ, trois par ligne, sans recouvrir une autre carte, et le journal la nomme. La manigance défaussée part dans la pile Side Discard. Deck vide : la défausse est remélangée dans le deck, sans jeton d'accélération.",
-        "signaler_si": "Carte absente, sans image ou mal placée, menace absente ou doublée, manigance posée sur une autre, deck vide non reconstitué, ou un message d'erreur Python."
-      },
-      "en": {
-        "titre": "Red Skull: Side Deck card",
-        "pourquoi": "Revealing a side scheme meant fetching it from the Side pile.",
-        "etapes": [
-          "Start the Red Skull scenario.",
-          "Check the \"Side Deck\" card under the main scheme, and The Red House in play.",
-          "Double-click Side Deck several times.",
-          "Discard a revealed side scheme (Del).",
-          "Keep going until the deck is empty, then double-click again.",
-          "With two players if possible: the player who is not hosting double-clicks."
-        ],
-        "attendu": "Each double-click puts a side scheme into play faceup with its starting threat, three per row, never covering another card, and the log names it. The discarded side scheme goes to the Side Discard pile. Empty deck: the discard pile is shuffled back in, with no acceleration token.",
-        "signaler_si": "Card missing, without its image or misplaced, threat missing or doubled, a side scheme covering another card, an empty deck that is not rebuilt, or a Python error message."
       }
     }
   ]
