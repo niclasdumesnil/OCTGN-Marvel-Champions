@@ -317,11 +317,11 @@
         "etapes": [
           "« Load FanMade Villain » → The Gardener.",
           "« Load FanMade Villain » → Warbringer.",
-          "« Load FanMade Villain » → Escape the Church.",
+          "« Load FanMade Villain » → Escape the Church, en standard puis en expert.",
           "« Load FanMade Villain » → The Magus.",
           "« Load FanMade Hero Deck » → Nova Prime."
         ],
-        "attendu": "The Gardener : Ship Command II (le Milano en jeu chez le premier joueur), 8 Flora Sapling mélangées dans la pile Special, 28 cartes dans Campaign. Warbringer : Heavy Cannon et Hyper Thrusters dans Special. Escape the Church : l'environnement Church Homeworld à gauche du vilain, en un seul exemplaire. The Magus : 4 modulaires à choisir, les 4 recommandés proposés. Nova Prime : Nova Helmet en jeu, némésis chargée.",
+        "attendu": "The Gardener : Ship Command II (le Milano en jeu chez le premier joueur), 8 Flora Sapling mélangées dans la pile Special, 28 cartes dans Campaign. Warbringer : Heavy Cannon et Hyper Thrusters dans Special. Escape the Church : l'environnement Church Homeworld à gauche du vilain, en un seul exemplaire ; Raker face A en standard, face B en expert, avec les points de vie de sa face. The Magus : 4 modulaires à choisir, les 4 recommandés proposés. Nova Prime : Nova Helmet en jeu, némésis chargée.",
         "signaler_si": "Un nombre de cartes différent, une carte dans la mauvaise pile, ou une image manquante."
       },
       "en": {
@@ -330,11 +330,11 @@
         "etapes": [
           "\"Load FanMade Villain\" → The Gardener.",
           "\"Load FanMade Villain\" → Warbringer.",
-          "\"Load FanMade Villain\" → Escape the Church.",
+          "\"Load FanMade Villain\" → Escape the Church, standard then expert mode.",
           "\"Load FanMade Villain\" → The Magus.",
           "\"Load FanMade Hero Deck\" → Nova Prime."
         ],
-        "attendu": "The Gardener: Ship Command II (the Milano in play for the first player), 8 Flora Sapling shuffled in the Special pile, 28 cards in Campaign. Warbringer: Heavy Cannon and Hyper Thrusters in Special. Escape the Church: the Church Homeworld environment left of the villain, only once. The Magus: 4 modulars to choose, the 4 recommended ones offered. Nova Prime: Nova Helmet in play, nemesis loaded.",
+        "attendu": "The Gardener: Ship Command II (the Milano in play for the first player), 8 Flora Sapling shuffled in the Special pile, 28 cards in Campaign. Warbringer: Heavy Cannon and Hyper Thrusters in Special. Escape the Church: the Church Homeworld environment left of the villain, only once; Raker on side A in standard, side B in expert, with the hit points of that side. The Magus: 4 modulars to choose, the 4 recommended ones offered. Nova Prime: Nova Helmet in play, nemesis loaded.",
         "signaler_si": "A different number of cards, a card in the wrong pile, or a missing image."
       }
     },

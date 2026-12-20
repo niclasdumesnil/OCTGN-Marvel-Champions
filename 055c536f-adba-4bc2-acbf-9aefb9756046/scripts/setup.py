@@ -1264,6 +1264,10 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
         # Origine : Merlin - scenario Escape the Church (2026-12-20).
         if vName == 'Escape the Church':
             revealFanmadeCardOnSetup("Church Homeworld", "502141", "escape_the_church_by_justatuna", tableLocations['environment'][0], tableLocations['environment'][1])
+            # Contents: "Raker (A). (Raker (B) instead for expert mode.)" His hit
+            # points follow the face shown when he enters play (autoCharges()).
+            if getGlobalVariable("difficulty") == "1":
+                villainCards[0].alternate = 'b'
 
     update()
     shuffle(encounterDeck())
