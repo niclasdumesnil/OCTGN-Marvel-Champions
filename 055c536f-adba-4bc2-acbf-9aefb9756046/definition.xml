@@ -324,11 +324,11 @@
         <!-- Blanked status, on every card (a support or an upgrade can lose its
              text too, not only a character).
              Origine : Merlin - statut Blanking (2026-12-18). -->
-        <cardaction menu="Add Blanked" shortcut="alt+b" execute="blank" />
+        <cardaction menu="Add Blanked" shortcut="alt+B" execute="blank" />
         <cardaction menu="Remove Stun" shortcut="ctrl+alt+s" execute="removeStun" showIf="isAttackable" />
         <cardaction menu="Remove Confuse" shortcut="ctrl+alt+c" execute="removeConfuse" showIf="isAttackable" />
         <cardaction menu="Remove Tough" shortcut="ctrl+alt+t" execute="removeTough" showIf="isAttackable" />
-        <cardaction menu="Remove Blanked" shortcut="ctrl+alt+b" execute="removeBlank" />
+        <cardaction menu="Remove Blanked" shortcut="ctrl+alt+B" execute="removeBlank" />
         <cardactions menu="Highlight">
             <cardaction menu="Blue Highlight" default="False" shortcut="numpad1" execute="blueHighlight" />
             <cardaction menu="Orange Highlight" default="False" shortcut="numpad2" execute="orangeHighlight" />
