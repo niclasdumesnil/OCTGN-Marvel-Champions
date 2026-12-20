@@ -270,27 +270,25 @@
       }
     },
     {
-      "id": "titannus-albert",
+      "id": "albert",
       "joueurs": "1+",
       "fr": {
-        "titre": "Titannus (silhouette du géant) et Albert",
-        "pourquoi": "Titannus dispose son corps et ses cinq parties autour de lui par un bloc moteur neuf ; Albert est un héros fanmade jamais chargé.",
+        "titre": "Albert (héros fanmade)",
+        "pourquoi": "Albert est un héros fanmade jamais chargé.",
         "etapes": [
-          "« Load FanMade Villain » → Titannus, en standard.",
           "« Load FanMade Hero Deck » → Albert."
         ],
-        "attendu": "Titannus : modulaire Trellion Ruse proposé, stades I-II dans la pile Villain, Titannus's Body en jeu avec ses 5 parties face Intact en silhouette à gauche du vilain (tête en haut ; bras, corps, bras ; les deux jambes en dessous), rien sur la rangée des héros. Albert : deck et némésis chargés.",
-        "signaler_si": "Une partie du corps manque, est empilée ou recouvre les cartes des héros, ou le deck d'Albert est incomplet."
+        "attendu": "Deck et némésis chargés, au complet.",
+        "signaler_si": "Une carte manque dans le deck ou la némésis, ou une erreur s'affiche."
       },
       "en": {
-        "titre": "Titannus (the giant's silhouette) and Albert",
-        "pourquoi": "Titannus lays out its body and five parts around itself through a new engine block; Albert is a fan-made hero never loaded.",
+        "titre": "Albert (fan-made hero)",
+        "pourquoi": "Albert is a fan-made hero never loaded.",
         "etapes": [
-          "\"Load FanMade Villain\" → Titannus, standard mode.",
           "\"Load FanMade Hero Deck\" → Albert."
         ],
-        "attendu": "Titannus: Trellion Ruse modular offered, stages I-II in the Villain pile, Titannus's Body in play with its 5 parts Intact side up as a silhouette left of the villain (head on top; arm, body, arm; both legs below), nothing on the heroes row. Albert: deck and nemesis loaded.",
-        "signaler_si": "A body part is missing, stacked or covers the heroes' cards, or Albert's deck is incomplete."
+        "attendu": "Deck and nemesis loaded, complete.",
+        "signaler_si": "A card is missing from the deck or the nemesis set, or an error appears."
       }
     },
     {
