@@ -242,29 +242,27 @@
   ],
   "tests": [
     {
-      "id": "punishment-kingsfall",
+      "id": "kingsfall",
       "joueurs": "1+",
       "fr": {
-        "titre": "Punishment et Kingsfall : bon vilain et cartes de campagne",
-        "pourquoi": "Punishment pose deux vilains (Punisher et un subordonné) et Kingsfall reprend la mise en place de Kingpin : deux mécanismes neufs, jamais joués.",
+        "titre": "Kingsfall : vilain, modulaires et cartes de campagne",
+        "pourquoi": "Kingsfall reprend la mise en place de Kingpin avec d'autres sets : mécanisme neuf, jamais joué.",
         "etapes": [
-          "« Load FanMade Villain » → Punishment, avec un subordonné (Hobgoblin ou Jigsaw).",
           "« Load FanMade Villain » → Kingsfall, en standard puis en expert.",
           "Non-régression : charger Kingpin depuis la liste officielle."
         ],
-        "attendu": "Punishment : Punisher ET le subordonné sur la table, le subordonné avec sa menace imprimée + 5 par joueur, les 8 cartes de campagne une seule fois dans la pile Campaign. Kingsfall : mise en place identique à Kingpin (vilain selon la difficulté, The King's Gambit), SWAT Team et Tracksuit Mafia dans la pioche Rencontre, aucune question de modulaire, campagne Big Apple + campagne Fear No Evil dans la pile Campaign. Kingpin officiel inchangé.",
-        "signaler_si": "Un seul vilain posé (ou le mauvais), une carte de campagne manquante ou en double, une question de modulaire pour Kingsfall, ou Kingpin officiel modifié."
+        "attendu": "Kingsfall : mise en place identique à Kingpin (vilain selon la difficulté, The King's Gambit), SWAT Team et Tracksuit Mafia dans la pioche Rencontre, aucune question de modulaire, campagne Big Apple + campagne Fear No Evil dans la pile Campaign. Kingpin officiel inchangé.",
+        "signaler_si": "Mauvais vilain posé, carte de campagne manquante ou en double, question de modulaire pour Kingsfall, ou Kingpin officiel modifié."
       },
       "en": {
-        "titre": "Punishment and Kingsfall: right villain and campaign cards",
-        "pourquoi": "Punishment puts two villains in play (Punisher and an underling) and Kingsfall reuses Kingpin's setup: two new mechanisms, never played.",
+        "titre": "Kingsfall: villain, modular sets and campaign cards",
+        "pourquoi": "Kingsfall reuses Kingpin's setup with other sets: a new mechanism, never played.",
         "etapes": [
-          "\"Load FanMade Villain\" → Punishment, with an underling (Hobgoblin or Jigsaw).",
           "\"Load FanMade Villain\" → Kingsfall, in standard then expert mode.",
           "Non-regression: load Kingpin from the official list."
         ],
-        "attendu": "Punishment: Punisher AND the underling on the table, the underling with its printed threat + 5 per player, the 8 campaign cards once in the Campaign pile. Kingsfall: same setup as Kingpin (villain by difficulty, The King's Gambit), SWAT Team and Tracksuit Mafia in the encounter deck, no modular question, Big Apple campaign + Fear No Evil campaign in the Campaign pile. Official Kingpin unchanged.",
-        "signaler_si": "Only one villain placed (or the wrong one), a campaign card missing or duplicated, a modular question for Kingsfall, or official Kingpin changed."
+        "attendu": "Kingsfall: same setup as Kingpin (villain by difficulty, The King's Gambit), SWAT Team and Tracksuit Mafia in the encounter deck, no modular question, Big Apple campaign + Fear No Evil campaign in the Campaign pile. Official Kingpin unchanged.",
+        "signaler_si": "Wrong villain placed, a campaign card missing or duplicated, a modular question for Kingsfall, or official Kingpin changed."
       }
     },
     {
