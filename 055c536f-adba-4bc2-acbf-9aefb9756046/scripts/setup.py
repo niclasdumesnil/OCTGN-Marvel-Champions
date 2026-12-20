@@ -1258,6 +1258,13 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
         if vName == 'The Gardener':
             table.create(grootDeckCardId, villainX(1, 0), tableLocations['villain'][1] + 92, 1, True)
 
+        # Escape the Church (Guardians of The Flarking Galaxy), 1A: "Reveal
+        # Church Homeworld." Put on the environment spot, left of the villain;
+        # its "Setup." keyword alone would drop it under him (getSetupCards()).
+        # Origine : Merlin - scenario Escape the Church (2026-12-20).
+        if vName == 'Escape the Church':
+            revealFanmadeCardOnSetup("Church Homeworld", "502141", "escape_the_church_by_justatuna", tableLocations['environment'][0], tableLocations['environment'][1])
+
     update()
     shuffle(encounterDeck())
     villainSetup(vName)
