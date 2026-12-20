@@ -480,30 +480,6 @@
       }
     },
     {
-      "id": "jetons-hors-piles-chi-cartes",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Jetons jamais dans une pile",
-        "pourquoi": "Un jeton n'est pas une carte : il ne doit jamais finir dans une défausse ou un deck.",
-        "etapes": [
-          "Créer un jeton (BUF, RTL ou CHI) et appuyer sur Suppr ; en créer un autre et le glisser à la souris dans une défausse.",
-          "Shadow Labyrinth : Suppr sur la carte Trap Deck."
-        ],
-        "attendu": "Suppr et le glisser-déposer suppriment le jeton ou la carte Trap Deck, aucune défausse ne les reçoit.",
-        "signaler_si": "Jeton ou Trap Deck retrouvé dans une pile, ou un message d'erreur Python."
-      },
-      "en": {
-        "titre": "Tokens never in a pile",
-        "pourquoi": "A token is not a card: it must never end up in a discard pile or deck.",
-        "etapes": [
-          "Create a token (BUF, RTL or CHI) and press Del; create another and drag it into a discard pile.",
-          "Shadow Labyrinth: Del on the Trap Deck card."
-        ],
-        "attendu": "Del and drag-and-drop delete the token or the Trap Deck card; no discard pile receives them.",
-        "signaler_si": "Token or Trap Deck found in a pile, or a Python error message."
-      }
-    },
-    {
       "id": "jeton-ven-drax",
       "joueurs": "1+",
       "fr": {
