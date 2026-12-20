@@ -101,7 +101,7 @@
     },
     {
       "id": "buf-negatif",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Jeton BUF négatif (-9 à 9)",
         "texte": "Le jeton BUF descend maintenant sous zéro avec la flèche bas, jusqu'à -9 : un signe moins apparaît devant le chiffre. Les autres jetons de valeur s'arrêtent toujours à 0."
@@ -395,32 +395,6 @@
         ],
         "attendu": "Shifting Corridors in play with no error, with 10 (all purpose) counters per player (7 in expert). The Special pile holds the 8 shuffled Trap! cards (7 Deadly Contraptions and Whisper in the Dark), none left in the encounter deck. A Dark Protégé is hidden in Side; the other 5 and the other villains' linked cards are in Removed, its 5 linked cards in the encounter deck. A discarded Trap! card goes to Special Discard, any other to the encounter discard. At 2A: Shifting Corridors goes to Removed, the Dark Protégé takes its place, side A with its HP (side B with a single Tough status in expert, whether it comes from Side or is already in play through Whisper in the Dark). Heart of Shadow: one Creeping Corruption per player, side A.",
         "signaler_si": "An error at setup, wrong counters, a Trap! card left in the encounter deck or discarded to the wrong pile, the Dark Protégé visible from the start or missing at 2A, two Tough statuses at 2A, a duplicated or missing Creeping Corruption."
-      }
-    },
-    {
-      "id": "buf-negatif",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Jeton BUF négatif (-9 à 9)",
-        "pourquoi": "Le BUF peut maintenant suivre une baisse de statistique.",
-        "etapes": [
-          "Create Special Token → « BUF Token ».",
-          "Flèche bas depuis 0 jusqu'au bout, puis flèche haut jusqu'à 9.",
-          "Poser un jeton THW et vérifier qu'il s'arrête toujours à 0."
-        ],
-        "attendu": "Le BUF descend de 0 à -9 (signe moins devant le chiffre, dans la bulle) et s'y arrête, puis remonte jusqu'à 9. Le journal annonce chaque valeur. Le THW s'arrête à 0.",
-        "signaler_si": "Image manquante ou blanche pour une valeur négative, signe moins qui déborde, BUF bloqué à 0, ou un autre jeton qui passe sous zéro."
-      },
-      "en": {
-        "titre": "Negative BUF token (-9 to 9)",
-        "pourquoi": "The BUF can now track a lowered stat.",
-        "etapes": [
-          "Create Special Token → \"BUF Token\".",
-          "Down arrow from 0 as far as it goes, then up arrow up to 9.",
-          "Put a THW token and check it still stops at 0."
-        ],
-        "attendu": "The BUF goes from 0 to -9 (minus sign before the digit, inside the burst) and stops there, then back up to 9. The log announces each value. The THW stops at 0.",
-        "signaler_si": "Missing or blank image for a negative value, a minus sign overflowing, the BUF stuck at 0, or another token going below zero."
       }
     },
     {
