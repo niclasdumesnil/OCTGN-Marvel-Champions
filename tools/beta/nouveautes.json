@@ -367,6 +367,32 @@
         "attendu": "Each double-click puts the top card faceup to the right of Groot Deck (the second one a little lower) and the log names it. The discarded Flora Sapling goes back under the deck, in the Special pile, not to the encounter discard pile. Empty deck: a message says so. Right-click: the card goes to the bottom of the chosen pile (Special or Side) and the log names it.",
         "signaler_si": "Card missing, without its image or misplaced, double-click doing nothing, Flora Sapling in another pile, or a Python error."
       }
+    },
+    {
+      "id": "warbringer-1b",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Warbringer : effet de la 1B à la mise en place",
+        "pourquoi": "L'effet « When Revealed » de la manigance 1B est maintenant résolu par la mise en place.",
+        "etapes": [
+          "« Load FanMade Villain » → Warbringer, en standard, puis charger les héros.",
+          "Recommencer en expert, à deux si possible.",
+          "Retourner la manigance en 1B (double clic)."
+        ],
+        "attendu": "Standard : Blockade en jeu à côté de la manigance avec sa menace, le Milano en jeu et épuisé, sans dégât. Expert : idem, avec 1 dégât sur le Milano et, une fois les héros chargés, une carte rencontre face cachée devant chaque joueur. Retourner la manigance ne refait pas l'effet.",
+        "signaler_si": "Blockade absente ou sans menace, Milano redressé, carte face cachée manquante, en trop ou chez le mauvais joueur, ou une erreur Python."
+      },
+      "en": {
+        "titre": "Warbringer: 1B effect resolved during setup",
+        "pourquoi": "The \"When Revealed\" effect of main scheme 1B is now resolved by the setup.",
+        "etapes": [
+          "\"Load FanMade Villain\" → Warbringer, standard mode, then load the heroes.",
+          "Start again in expert mode, with two players if possible.",
+          "Flip the main scheme to 1B (double-click)."
+        ],
+        "attendu": "Standard: Blockade in play beside the main scheme with its threat, the Milano in play and exhausted, with no damage. Expert: same, with 1 damage on the Milano and, once the heroes are loaded, a facedown encounter card in front of each player. Flipping the scheme does not resolve the effect again.",
+        "signaler_si": "Blockade missing or without threat, Milano ready, a facedown card missing, extra or given to the wrong player, or a Python error."
+      }
     }
   ]
 }

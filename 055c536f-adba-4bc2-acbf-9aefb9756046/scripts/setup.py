@@ -92,6 +92,53 @@ def vaultVillainSlot(card):
     card.moveToTable(vaultBoard['villainX'][slot], vaultBoard['villainY'])
 
 
+def warbringerSetup():
+    """
+    Warbringer (Guardians of The Flarking Galaxy), main scheme 1B, When
+    Revealed: "Reveal the Blockade side scheme and exhaust the Milano. In expert
+    mode, deal each player a facedown encounter card and deal 1 damage to the
+    Milano." Called by loadVillain() after getSetupCards(), which puts the
+    Milano into play. The expert facedown cards are dealt later, when the game
+    starts: see warbringerDeal().
+    Origine : Merlin - scenario Warbringer, effet de la 1B (2026-12-20).
+    """
+    update()
+    msCard = filter(lambda c: c.Type == "main_scheme", table)
+    msX, msY = msCard[0].position if len(msCard) > 0 else tableLocations['mainScheme']
+    revealFanmadeCardOnSetup("Blockade", "502124", "warbringer_by_justatuna", msX + 100, msY)
+    milano = filter(lambda c: c.CardNumber == "502171", table)
+    if len(milano) == 0:
+        notify("Warbringer: the Milano is not in play, exhaust it by hand.")
+    else:
+        milano[0].orientation = Rot90
+        if getGlobalVariable("difficulty") == "1":
+            milano[0].markers[DamageMarker] += 1
+    notify("Warbringer: main scheme 1B is already resolved (Blockade revealed, Milano exhausted).")
+
+
+def warbringerDeal(x = None, who = None):
+    """
+    Warbringer 1B in expert mode: deals one facedown encounter card to a player.
+    Called on each player's client by startGame(), once that player's obligation
+    is in the encounter deck; the deck's controller then makes the move.
+    Origine : Merlin - scenario Warbringer, effet de la 1B (2026-12-20).
+    """
+    mute()
+    if who is None:
+        x, who = playerX(playerID(me)), me
+    deck = encounterDeck()
+    if deck.controller != me:
+        remoteCall(deck.controller, "warbringerDeal", [x, who])
+        return
+    if len(deck) == 0:
+        return
+    card = deck.top()
+    card.moveToTable(x, 0, True)
+    if who != me:
+        card.controller = who
+    notify("Warbringer: {} is dealt a facedown encounter card.".format(who))
+
+
 def vaultNemesisMinion():
     """
     The Vault: puts this player's nemesis minion beneath The Vault (main scheme

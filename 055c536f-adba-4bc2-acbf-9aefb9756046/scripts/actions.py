@@ -547,6 +547,11 @@ def startGame(group = None, x = 0, y = 0):
         # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
         if getGlobalVariable("villainSetup") == "The Vault":
             remoteCall(p, "vaultNemesisMinion", [])
+        # Warbringer, 1B in expert mode: a facedown encounter card each, dealt
+        # after the obligations have joined the encounter deck.
+        # Origine : Merlin - scenario Warbringer, effet de la 1B (2026-12-20).
+        if getGlobalVariable("villainSetup") == "Warbringer" and getGlobalVariable("difficulty") == "1":
+            remoteCall(p, "warbringerDeal", [])
         checkPoolcards(p.piles['Deck'])
     update()
     advanceGame()
