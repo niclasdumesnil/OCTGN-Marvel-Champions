@@ -127,6 +127,26 @@ def capturedDeckSetup():
     notify("{} sets {} card(s) aside as their CAPTURED deck ({} pile).".format(me, len(captured), pile.name))
 
 
+def magusSetup():
+    """
+    The Magus (Guardians of The Flarking Galaxy), main scheme 1A, Setup: "Find
+    Cathedral and reveal it. Discard the top 2[per_hero] cards of the encounter
+    deck." Called by loadVillain() after getSetupCards(), so that the Milano is
+    already in play and cannot be one of the discarded cards.
+    Origine : Merlin - scenario The Magus (2026-12-20).
+    """
+    update()
+    msCard = filter(lambda c: c.Type == "main_scheme", table)
+    msX, msY = msCard[0].position if len(msCard) > 0 else tableLocations['mainScheme']
+    revealFanmadeCardOnSetup("Cathedral", "502167", "the_magus_by_justatuna", msX + 100, msY)
+    discarded = []
+    while len(encounterDeck()) > 0 and len(discarded) < 2 * len(getPlayers()):
+        card = encounterDeck().top()
+        card.moveTo(encounterDiscardDeck())
+        discarded.append(card.Name)
+    notify("The Magus: {} discarded from the encounter deck.".format(", ".join(discarded)))
+
+
 def warbringerSetup():
     """
     Warbringer (Guardians of The Flarking Galaxy), main scheme 1B, When

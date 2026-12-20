@@ -178,6 +178,9 @@ Reset the game in order to generate a new deck."""
     # Origine : Merlin - scenario Warbringer, effet de la 1B (2026-12-20).
     if getGlobalVariable("villainSetup") == "Warbringer":
         warbringerSetup()
+    # Origine : Merlin - scenario The Magus (2026-12-20).
+    if getGlobalVariable("villainSetup") == "The Magus":
+        magusSetup()
     # The side-schemes-in-victory counter appears by itself beside the villain.
     # Origine : Merlin - compteur de manigances annexes (2026-11-08).
     spawnVictoryCounter()
