@@ -80,7 +80,7 @@
     },
     {
       "id": "defausser-jusqu-a-un-sbire",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Défausser jusqu'à un sbire (Ctrl+M)",
         "texte": "Nouvelle action « Discard Until a Minion » (Ctrl+M) sur le deck rencontre : les cartes du dessus partent dans la défausse une à une jusqu'au premier sbire, qui reste dans la défausse. Si le deck s'épuise avant, aucun sbire n'est défaussé : le deck est reconstitué avec la défausse (rappel du jeton d'accélération) et la recherche s'arrête là."
@@ -379,34 +379,6 @@
         ],
         "attendu": "Each double-click puts the top card of the trap deck faceup to the right of Trap Deck (the second one a little lower) and the log names it; the Special pile loses one card each time. The discarded trap goes to the Special Discard pile. At stage 2A, Trap Deck leaves the table with Shifting Corridors. Empty deck: a message says so.",
         "signaler_si": "Trap Deck card missing, without image or misplaced, double-click doing nothing, a trap placed facedown or on top of another trap, or a Python error message."
-      }
-    },
-    {
-      "id": "controle-piles-multijoueur",
-      "joueurs": "2+",
-      "fr": {
-        "titre": "À deux : Ctrl+M, Trap Deck et défausse de la carte d'un autre joueur",
-        "pourquoi": "OCTGN refuse de sortir une carte d'une pile ou de la mélanger quand on ne la contrôle pas. Ctrl+M et le Trap Deck passent maintenant la main au contrôleur de la pile.",
-        "etapes": [
-          "Partie à deux : J1 héberge, J2 rejoint.",
-          "J2 : Ctrl+M sur le deck rencontre.",
-          "Scénario Shadow Labyrinth : J2 double-clique sur la carte Trap Deck.",
-          "J1 met à la défausse (Suppr) une carte joueur de J2 posée sur la table."
-        ],
-        "attendu": "Ctrl+M et le Trap Deck aboutissent quel que soit le joueur, et le journal nomme celui qui a déclenché. La carte de J2 arrive dans la défausse de J2, sans message d'erreur.",
-        "signaler_si": "Rien ne bouge, un message « Can't move … / Can't shuffle … because they don't control it » ou le journal nomme le mauvais joueur."
-      },
-      "en": {
-        "titre": "Two players: Ctrl+M, Trap Deck and discarding another player's card",
-        "pourquoi": "OCTGN refuses to take a card out of a pile or shuffle it when you do not control it. Ctrl+M and the Trap Deck now hand the work to the pile's controller.",
-        "etapes": [
-          "Two-player game: P1 hosts, P2 joins.",
-          "P2: Ctrl+M on the encounter deck.",
-          "Shadow Labyrinth scenario: P2 double-clicks the Trap Deck card.",
-          "P1 discards (Del) a player card of P2 that is on the table."
-        ],
-        "attendu": "Ctrl+M and the Trap Deck work whoever triggers them, and the log names that player. P2's card lands in P2's discard pile, with no error message.",
-        "signaler_si": "Nothing moves, a \"Can't move … / Can't shuffle … because they don't control it\" message, or the log names the wrong player."
       }
     }
   ]
