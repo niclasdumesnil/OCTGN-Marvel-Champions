@@ -2163,6 +2163,16 @@ def bottomEncounterSpecialDeck(card, x = 0, y = 0):
     notify("{} moves {} to the bottom of the encounter special deck.".format(me, card))
     card.moveToBottom(specialDeck())
 
+def bottomEncounterSideDeck(card, x = 0, y = 0):
+    """Same as bottomEncounterSpecialDeck() for the shared Side pile (Red
+    Skull's side-scheme deck, cards set aside...).
+    Origine : Merlin - menu des cartes rencontre (2026-12-20).
+    """
+    mute()
+    card.controller = me
+    notify("{} moves {} to the bottom of the encounter side deck.".format(me, card))
+    card.moveToBottom(sideDeck())
+
 def moveAllToEncounter(group):
     mute()
     if confirm("Shuffle all cards from {} to Encounter Deck?".format(group.name)):
