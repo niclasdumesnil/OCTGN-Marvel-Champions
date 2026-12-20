@@ -65,7 +65,7 @@
     },
     {
       "id": "melanger-dans-deck-annexe",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Remélanger une carte dans son deck annexe (Ctrl+N)",
         "texte": "Nouvelle action « Shuffle into its Side Deck » (Ctrl+N) sur une carte d'un deck annexe de héros, comme le deck Ninja d'Elektra ou le deck SENSE de Daredevil : la carte retourne dans la pile de son héros, qui est mélangée. L'action n'apparaît que sur ces cartes."
@@ -149,7 +149,7 @@
     },
     {
       "id": "jeton-chi",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Menu « Create Hero Token » : jeton CHI d'Iron Fist (0-10)",
         "texte": "Nouveau menu « Create Hero Token » sous « Create Special Token », pour les jetons propres à un héros. Premier jeton : CHI d'Iron Fist, de 0 à 10, posé à 0 à gauche de l'identité au chargement du héros, réglé avec les flèches comme les autres jetons de valeur. Embody The Dragon et Lack Of Chi reçoivent leur propre jeton CHI à 0 en arrivant sur la table ; il disparaît quand la carte quitte la table."
@@ -221,7 +221,7 @@
     },
     {
       "id": "sai-deux-illustrations",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Saï d'Elektra : deux illustrations",
         "texte": "⚠️ À faire avant de jouer Elektra : réinstaller le pack d'images Elektra (EN ou FR) du 2026-12-19 depuis la page des packs d'images, sinon le second Saï s'affiche sans illustration. Les deux exemplaires d'Elektra's Sai ont maintenant chacun leur illustration (12/15 et 13/15), en deck prêt à jouer comme en import par URL marvelcdb ou mc4db."
@@ -233,32 +233,6 @@
     }
   ],
   "tests": [
-    {
-      "id": "menace-manigance-leader-multi",
-      "joueurs": "2+",
-      "fr": {
-        "titre": "Menace de départ des manigances de leader, à plusieurs joueurs",
-        "pourquoi": "En solo, la manigance principale d'un scénario de leader (Civil War, Synthezoid Smackdown, Valkyrie et Quicksilver) démarrait avec 2 menaces que la carte ne demande pas : elle ne gagne Entrave qu'à partir de deux joueurs, et le moteur ne lisait pas cette condition. C'est corrigé, mais la correction touche AUSSI le cas à plusieurs joueurs — c'est celui-là qu'on veut voir confirmé.",
-        "etapes": [
-          "Lancer une partie à 2 joueurs au moins (le test ne veut rien dire en solo).",
-          "Charger un scénario de leader : Valkyrie ou Quicksilver côté fanmade, ou l'un des six officiels (Iron Man, Captain Marvel, Captain America, Spider-Woman, She-Hulk, Vision).",
-          "Une fois la mise en place terminée, regarder le nombre de marqueurs de menace sur la manigance principale, et lire la ligne correspondante dans le journal de partie."
-        ],
-        "attendu": "2 menaces par héros : 4 à 2 joueurs, 6 à 3, 8 à 4. Le journal annonce ce nombre (« threats from Hinder keyword »). En solo, la même manigance doit au contraire démarrer à 0.",
-        "signaler_si": "Le compte diffère de 2 × le nombre de héros, ou la manigance démarre à 0 alors que vous êtes plusieurs. Préciser le scénario, le nombre de joueurs et la ligne du journal."
-      },
-      "en": {
-        "titre": "Starting threat on leader main schemes, with more than one player",
-        "pourquoi": "In solo, the main scheme of a leader scenario (Civil War, Synthezoid Smackdown, Valkyrie and Quicksilver) started with 2 threats the card never asks for: it only gains Hinder beyond one player, and the engine did not read that condition. This is fixed, but the fix also touches the multiplayer case - that is the one we want confirmed.",
-        "etapes": [
-          "Start a game with at least 2 players (the test means nothing in solo).",
-          "Load a leader scenario: Valkyrie or Quicksilver on the fanmade side, or one of the six official ones (Iron Man, Captain Marvel, Captain America, Spider-Woman, She-Hulk, Vision).",
-          "Once setup is done, look at the threat markers on the main scheme, and read the matching line in the game log."
-        ],
-        "attendu": "2 threats per hero: 4 with 2 players, 6 with 3, 8 with 4. The log states that number (\"threats from Hinder keyword\"). In solo, the same scheme must start at 0 instead.",
-        "signaler_si": "The count differs from 2 x the number of heroes, or the scheme starts at 0 while several of you are playing. Please give the scenario, the player count and the log line."
-      }
-    },
     {
       "id": "big-apple-mise-en-place",
       "joueurs": "1+",
@@ -389,120 +363,6 @@
         ],
         "attendu": "The Gardener: Ship Command II (the Milano in play for the first player), 8 Flora Sapling shuffled in the Special pile, 28 cards in Campaign. Warbringer: Heavy Cannon and Hyper Thrusters in Special. The Magus: 4 modulars to choose, the 4 recommended ones offered. Nova Prime: Nova Helmet in play, nemesis loaded.",
         "signaler_si": "A different number of cards, a card in the wrong pile, or a missing image."
-      }
-    },
-    {
-      "id": "iron-fist-regenere",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Iron Fist (pack officiel) : deck, némésis et images",
-        "pourquoi": "Le set a été régénéré avec les identifiants définitifs de Marvel CDB : 30 cartes ont changé d'identifiant, et les images EN et FR sont nouvelles.",
-        "etapes": [
-          "Installer le pack d'images Iron Fist (EN ou FR) depuis le hub.",
-          "« Load Hero » → Iron Fist (liste officielle, pas la liste fanmade).",
-          "Ouvrir le deck et la pile Nemesis."
-        ],
-        "attendu": "Iron Fist apparaît dans « Load Hero ». Son identité et ses cartes de deck s'affichent avec leur image, dans la langue du pack installé, y compris Helpful Bystander, Luke Cage et les deux cartes à illustration alternative. La némésis (Steel Serpent, Davos, Crane Daughter) est chargée.",
-        "signaler_si": "Une carte sans image, une image dans la mauvaise langue, Iron Fist absent de « Load Hero » ou présent dans la liste fanmade."
-      },
-      "en": {
-        "titre": "Iron Fist (official pack): deck, nemesis and images",
-        "pourquoi": "The set was regenerated with Marvel CDB's final ids: 30 cards changed id, and the EN and FR images are new.",
-        "etapes": [
-          "Install the Iron Fist image pack (EN or FR) from the hub.",
-          "\"Load Hero\" → Iron Fist (official list, not the fan-made one).",
-          "Open the deck and the Nemesis pile."
-        ],
-        "attendu": "Iron Fist shows in \"Load Hero\". Its identity and deck cards show their image, in the installed pack's language, Helpful Bystander, Luke Cage and the two alternate-art cards included. The nemesis (Steel Serpent, Davos, Crane Daughter) is loaded.",
-        "signaler_si": "A card without image, an image in the wrong language, Iron Fist missing from \"Load Hero\" or listed among fan-made heroes."
-      }
-    },
-    {
-      "id": "elektra-ninja-nemesis",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Elektra (pack officiel) : deck Ninja, némésis et images",
-        "pourquoi": "Le set a été régénéré : la némésis porte un nouveau nom de set (elle ne se chargeait pas avant), Elektra commence avec un deck Ninja à part, et les images EN et FR sont nouvelles.",
-        "etapes": [
-          "Installer le pack d'images Elektra (EN ou FR) depuis le hub.",
-          "« Load Hero » → Elektra.",
-          "Regarder la pile Special (le deck Ninja), la pile Nemesis et le deck."
-        ],
-        "attendu": "Pile Special : le deck Ninja, 6 cartes mélangées, masquées : face cachée, ni toi ni les autres joueurs ne voient leur contenu. Pile Nemesis : Aka, The Fist Fits In The Hand, Hand Katana, Hand Blademaster, Hand Archer et l'obligation Conditioned by the Hand. Toutes les cartes ont leur image ; en FR seule Dance with the Devil (illustration alternative) n'en a pas.",
-        "signaler_si": "Pile Nemesis vide ou incomplète, deck Ninja absent, mêlé au deck du joueur ou lisible par un joueur, ou une autre carte sans image."
-      },
-      "en": {
-        "titre": "Elektra (official pack): Ninja deck, nemesis and images",
-        "pourquoi": "The set was regenerated: the nemesis has a new set name (it did not load before), Elektra starts with a separate Ninja deck, and the EN and FR images are new.",
-        "etapes": [
-          "Install the Elektra image pack (EN or FR) from the hub.",
-          "\"Load Hero\" → Elektra.",
-          "Look at the Special pile (the Ninja deck), the Nemesis pile and the deck."
-        ],
-        "attendu": "Special pile: the Ninja deck, 6 shuffled cards, hidden: facedown, neither you nor the other players can see its content. Nemesis pile: Aka, The Fist Fits In The Hand, Hand Katana, Hand Blademaster, Hand Archer and the Conditioned by the Hand obligation. Every card has its image; in FR only Dance with the Devil (alternate art) has none.",
-        "signaler_si": "Empty or incomplete Nemesis pile, Ninja deck missing, mixed into the player deck or readable by a player, or another card without image."
-      }
-    },
-    {
-      "id": "melanger-dans-deck-annexe",
-      "joueurs": "1+ (2 pour la dernière étape)",
-      "fr": {
-        "titre": "Ctrl+N : remélanger une carte Ninja dans le deck Ninja",
-        "pourquoi": "Nouvelle action pour les cartes des decks annexes de héros. Non vérifié : si l'action s'affiche sur une carte face cachée, et quand c'est un autre joueur qu'Elektra qui la déclenche.",
-        "etapes": [
-          "« Load Hero » → Elektra.",
-          "Poser sur la table la carte du dessus du deck Ninja (pile Special), face visible, puis faire clic droit dessus : l'entrée « Shuffle into its Side Deck » doit apparaître ; la déclencher (ou Ctrl+N).",
-          "Recommencer avec une carte Ninja posée face cachée (boost donné à Elektra).",
-          "Clic droit sur une autre carte (allié, sbire) : l'entrée ne doit pas apparaître.",
-          "À deux : le second joueur prend une carte Ninja posée sur la table et fait Ctrl+N."
-        ],
-        "attendu": "La carte retourne dans la pile Special du joueur d'Elektra, qui est mélangée, et le journal l'annonce. L'entrée n'apparaît que sur les cartes Ninja.",
-        "signaler_si": "La carte part ailleurs (pile du mauvais joueur, défausse), la pile n'est pas mélangée, l'entrée manque sur une carte face cachée, ou un message d'erreur Python s'affiche."
-      },
-      "en": {
-        "titre": "Ctrl+N: shuffle a Ninja card back into the Ninja deck",
-        "pourquoi": "New action for the cards of hero side decks. Not checked yet: whether the action shows on a facedown card, and when a player other than Elektra's triggers it.",
-        "etapes": [
-          "\"Load Hero\" → Elektra.",
-          "Put the top card of the Ninja deck (Special pile) on the table, faceup, then right-click it: the \"Shuffle into its Side Deck\" entry must show; trigger it (or Ctrl+N).",
-          "Do it again with a facedown Ninja card (boost given to Elektra).",
-          "Right-click another card (ally, minion): the entry must not show.",
-          "With two players: the second player takes a Ninja card on the table and presses Ctrl+N."
-        ],
-        "attendu": "The card goes back into the Special pile of Elektra's player, which is shuffled, and the log says so. The entry only shows on Ninja cards.",
-        "signaler_si": "The card goes elsewhere (wrong player's pile, a discard pile), the pile is not shuffled, the entry is missing on a facedown card, or a Python error shows."
-      }
-    },
-    {
-      "id": "shadowland-shadows-in-the-night",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Shadowland : scénario Shadows in the Night (Dark Protégé)",
-        "pourquoi": "Lot 2 sur 3 de Shadowland. Mise en place nouvelle : un Dark Protégé tiré au hasard avec ses seules cartes liées, deux environnements de position ; le vilain passe du côté A au côté B sur la même carte.",
-        "etapes": [
-          "« Load Villain » → Shadows in the Night, en standard, avec Ninja Swarm.",
-          "Regarder la table, le deck rencontre (« View Pile ») et la pile Removed.",
-          "Vaincre le vilain une fois (« Next Villain », ou Suppr sur le vilain).",
-          "Avancer la manigance (« Next Scheme »).",
-          "Vaincre le vilain une seconde fois.",
-          "Recommencer en expert, en notant les PV du vilain."
-        ],
-        "attendu": "Un des six Dark Protégés, côté A, avec 15 PV par joueur (18 par joueur en expert). Deux environnements « The Streets Below » en jeu (Villain Position et Hero Position). Le deck rencontre contient 5 cartes Dark Protégé liées au vilain tiré ; les 5 autres vilains et les autres cartes liées sont dans Removed. Première défaite : le vilain passe côté B avec 18 PV par joueur (21 en expert) et un jeton Tough (Ténacité), l'environnement Villain Position se retourne en « Atop the Tenshu », et le journal rappelle de distribuer une carte rencontre face cachée à chacun. En passant à Fortress Lockdown (2A), la position du vilain change encore. Seconde défaite : le journal annonce la victoire.",
-        "signaler_si": "Pas de vilain, vilain tiré toujours le même, mauvaises cartes liées dans le deck, PV faux, pas de jeton Tough côté B, environnement qui ne se retourne pas, ou « Next Villain » sans effet."
-      },
-      "en": {
-        "titre": "Shadowland: Shadows in the Night scenario (Dark Protégé)",
-        "pourquoi": "Shadowland batch 2 of 3. New setup: a random Dark Protégé with only its linked cards, two position environments; the villain flips from side A to side B on the same card.",
-        "etapes": [
-          "\"Load Villain\" → Shadows in the Night, standard, with Ninja Swarm.",
-          "Look at the table, the encounter deck (\"View Pile\") and the Removed pile.",
-          "Defeat the villain once (\"Next Villain\", or Del on the villain).",
-          "Advance the main scheme (\"Next Scheme\").",
-          "Defeat the villain a second time.",
-          "Do it again in expert, noting the villain's hit points."
-        ],
-        "attendu": "One of the six Dark Protégés, side A, with 15 HP per player (18 per player in expert). Two \"The Streets Below\" environments in play (Villain Position and Hero Position). The encounter deck holds the 5 Dark Protégé cards linked to the drawn villain; the other 5 villains and linked cards are in Removed. First defeat: the villain flips to side B with 18 HP per player (21 in expert) and a Tough status (Toughness), the Villain Position environment flips to \"Atop the Tenshu\", and the log reminds to deal each player a facedown encounter card. Moving to Fortress Lockdown (2A) changes the villain's position again. Second defeat: the log announces the win.",
-        "signaler_si": "No villain, always the same villain, wrong linked cards in the deck, wrong HP, no Tough status on side B, an environment that does not flip, or \"Next Villain\" doing nothing."
       }
     },
     {
@@ -676,61 +536,27 @@
       }
     },
     {
-      "id": "jeton-chi",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Jeton CHI d'Iron Fist",
-        "pourquoi": "Premier jeton du nouveau menu des jetons de héros.",
-        "etapes": [
-          "Charger Iron Fist : un jeton CHI à 0 doit apparaître à gauche de son identité.",
-          "Clic droit sur la table : le menu « Create Hero Token » est sous « Create Special Token ».",
-          "Create Hero Token → « Iron Fist: CHI Token (0-10) ».",
-          "Flèche haut jusqu'au bout, puis flèche bas jusqu'à 0.",
-          "Double-cliquer sur le jeton à une valeur non nulle."
-        ],
-        "attendu": "Le jeton CHI (étoile noire, caractère 氣 en or, bandeau CHI) apparaît à 0, monte jusqu'à 10 et s'y arrête, redescend à 0 sans passer en négatif ; le double clic le remet à 0. Le journal annonce chaque valeur.",
-        "signaler_si": "Pas de jeton CHI au chargement d'Iron Fist, deux jetons CHI, menu absent ou mal placé, image manquante ou blanche pour une valeur, jeton bloqué, valeur au-delà de 10 ou sous 0, ou un message d'erreur Python."
-      },
-      "en": {
-        "titre": "Iron Fist's CHI token",
-        "pourquoi": "First token of the new hero token menu.",
-        "etapes": [
-          "Load Iron Fist: a CHI token at 0 must appear left of his identity.",
-          "Right-click the table: the \"Create Hero Token\" menu is under \"Create Special Token\".",
-          "Create Hero Token → \"Iron Fist: CHI Token (0-10)\".",
-          "Up arrow as far as it goes, then down arrow to 0.",
-          "Double-click the token at a non-zero value."
-        ],
-        "attendu": "The CHI token (black burst, gold 氣 character, CHI band) shows at 0, goes up to 10 and stops there, back down to 0 without going negative; double-click resets it to 0. The log announces each value.",
-        "signaler_si": "No CHI token when Iron Fist is loaded, two CHI tokens, menu missing or misplaced, missing or blank image for a value, token stuck, value above 10 or below 0, or a Python error message."
-      }
-    },
-    {
       "id": "jetons-hors-piles-chi-cartes",
       "joueurs": "1+",
       "fr": {
-        "titre": "Jetons jamais dans une pile, CHI des cartes d'Iron Fist",
-        "pourquoi": "Un jeton n'est pas une carte : il ne doit jamais finir dans une défausse ou un deck. Les cartes d'Iron Fist qui portent des chi ont leur jeton.",
+        "titre": "Jetons jamais dans une pile",
+        "pourquoi": "Un jeton n'est pas une carte : il ne doit jamais finir dans une défausse ou un deck.",
         "etapes": [
           "Créer un jeton (BUF, RTL ou CHI) et appuyer sur Suppr ; en créer un autre et le glisser à la souris dans une défausse.",
-          "Shadow Labyrinth : Suppr sur la carte Trap Deck.",
-          "Avec Iron Fist : jouer Embody The Dragon, monter son jeton CHI à 3, puis défausser la carte (Suppr).",
-          "Si possible, recevoir l'obligation Lack Of Chi et la défausser."
+          "Shadow Labyrinth : Suppr sur la carte Trap Deck."
         ],
-        "attendu": "Suppr et le glisser-déposer suppriment le jeton ou la carte Trap Deck, aucune défausse ne les reçoit. Embody The Dragon et Lack Of Chi arrivent avec un jeton CHI à 0 à leur gauche, qui disparaît avec la carte quelle que soit sa valeur. Le CHI de l'identité n'est pas touché.",
-        "signaler_si": "Jeton ou Trap Deck retrouvé dans une pile, jeton CHI absent, en double, ou qui reste sur la table après la défausse, CHI de l'identité supprimé, ou un message d'erreur Python."
+        "attendu": "Suppr et le glisser-déposer suppriment le jeton ou la carte Trap Deck, aucune défausse ne les reçoit.",
+        "signaler_si": "Jeton ou Trap Deck retrouvé dans une pile, ou un message d'erreur Python."
       },
       "en": {
-        "titre": "Tokens never in a pile, CHI on Iron Fist's cards",
-        "pourquoi": "A token is not a card: it must never end up in a discard pile or deck. Iron Fist's cards that hold chi get their token.",
+        "titre": "Tokens never in a pile",
+        "pourquoi": "A token is not a card: it must never end up in a discard pile or deck.",
         "etapes": [
           "Create a token (BUF, RTL or CHI) and press Del; create another and drag it into a discard pile.",
-          "Shadow Labyrinth: Del on the Trap Deck card.",
-          "With Iron Fist: play Embody The Dragon, raise its CHI token to 3, then discard the card (Del).",
-          "If possible, get the Lack Of Chi obligation and discard it."
+          "Shadow Labyrinth: Del on the Trap Deck card."
         ],
-        "attendu": "Del and drag-and-drop delete the token or the Trap Deck card, no discard pile receives them. Embody The Dragon and Lack Of Chi come with a CHI token at 0 on their left, removed with the card whatever its value. The identity's CHI is untouched.",
-        "signaler_si": "Token or Trap Deck found in a pile, CHI token missing, duplicated, or left on the table after the discard, identity CHI deleted, or a Python error message."
+        "attendu": "Del and drag-and-drop delete the token or the Trap Deck card; no discard pile receives them.",
+        "signaler_si": "Token or Trap Deck found in a pile, or a Python error message."
       }
     },
     {
@@ -865,32 +691,6 @@
         ],
         "attendu": "The faces follow the value (10, 11...). After switching to Version 2, the token is at 2 (8 - 6). The token stops at 99. Del deletes it.",
         "signaler_si": "Token missing at load, a face not matching the value, no 6 removed (or removed twice) on the version change, value above 99, or a Python error message."
-      }
-    },
-    {
-      "id": "sai-deux-illustrations",
-      "joueurs": "1",
-      "fr": {
-        "titre": "Saï d'Elektra, deux illustrations",
-        "pourquoi": "Les deux exemplaires du Saï doivent montrer deux illustrations différentes, sans casser le chargement des decks.",
-        "etapes": [
-          "Réinstaller le pack d'images Elektra (EN ou FR) du 2026-12-19 depuis la page des packs d'images du hub.",
-          "Charger Elektra avec son deck prêt à jouer, chercher les deux Saï dans le deck.",
-          "Recommencer avec un deck Elektra importé par URL (marvelcdb ou mc4db)."
-        ],
-        "attendu": "Deux Saï, l'un avec le saï à gauche du visage (12/15), l'autre à droite (13/15), dans les deux cas. Le deck compte toujours le bon nombre de cartes.",
-        "signaler_si": "Deux fois la même illustration, un Saï sans image, un troisième Saï, ou un message d'erreur Python au chargement."
-      },
-      "en": {
-        "titre": "Elektra's Sai, two artworks",
-        "pourquoi": "The two Sai copies must show two different artworks, without breaking deck loading.",
-        "etapes": [
-          "Reinstall the Elektra image pack (EN or FR) of 2026-12-19 from the hub's image packs page.",
-          "Load Elektra with her out-of-the-box deck, find both Sai in the deck.",
-          "Do it again with an Elektra deck imported by URL (marvelcdb or mc4db)."
-        ],
-        "attendu": "Two Sai, one with the sai left of the face (12/15), the other on the right (13/15), in both cases. The deck still has the right card count.",
-        "signaler_si": "The same artwork twice, a Sai without image, a third Sai, or a Python error message on load."
       }
     }
   ]
