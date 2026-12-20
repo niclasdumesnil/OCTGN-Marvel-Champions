@@ -271,34 +271,6 @@
       }
     },
     {
-      "id": "big-apple-mise-en-place",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "The Big Apple : grille des lieux, Capos et option Uptown",
-        "pourquoi": "La mise en place du plateau (grille 3×3, un Capo par rangée, extension Uptown) est entièrement automatique et n'a jamais été jouée.",
-        "etapes": [
-          "« Load FanMade Villain » → The Big Apple, mode standard, sans Uptown : choisir 3 Capos.",
-          "Recommencer, annuler la fenêtre de choix des Capos.",
-          "Recommencer en expert, avec l'extension Uptown.",
-          "À deux joueurs : charger le scénario, puis le second joueur déplace son jeton P2 de Midtown vers un autre lieu."
-        ],
-        "attendu": "Sans Uptown : les 9 lieux en grille 3×3 dans l'ordre (1 Hell's Kitchen … 9 Chinatown), 3 Capos face A au bout des rangées avec leurs PV, manigance + The City + Never Sleeps en haut, 9 Leads dans la pile Side, un jeton de position par joueur sur Midtown. Fenêtre annulée : 3 Capos au hasard. Uptown expert : rangée Upper West Side / Harlem / The Bronx ajoutée en haut, 4 Capos face B, manigance et environnements en colonne à gauche, 12 Leads ; rien ne chevauche les cartes des héros.",
-        "signaler_si": "Un lieu, un Capo ou un Lead manque ou est en double, des cartes se chevauchent, ou une erreur s'affiche. Préciser le mode et le nombre de joueurs."
-      },
-      "en": {
-        "titre": "The Big Apple: location grid, Capos and Uptown option",
-        "pourquoi": "The board setup (3×3 grid, one Capo per row, Uptown expansion) is fully automatic and has never been played.",
-        "etapes": [
-          "\"Load FanMade Villain\" → The Big Apple, standard mode, without Uptown: pick 3 Capos.",
-          "Start again and cancel the Capo choice dialog.",
-          "Start again in expert mode, with the Uptown expansion.",
-          "With two players: load the scenario, then the second player moves their P2 token from Midtown to another location."
-        ],
-        "attendu": "Without Uptown: the 9 locations in a 3×3 grid in order (1 Hell's Kitchen … 9 Chinatown), 3 Capos side A at the end of the rows with their hit points, main scheme + The City + Never Sleeps on top, 9 Leads in the Side pile, one position token per player on Midtown. Dialog cancelled: 3 random Capos. Uptown expert: Upper West Side / Harlem / The Bronx row added on top, 4 Capos side B, main scheme and environments in a column on the left, 12 Leads; nothing overlaps the heroes' cards.",
-        "signaler_si": "A location, Capo or Lead is missing or duplicated, cards overlap, or an error appears. Say which mode and how many players."
-      }
-    },
-    {
       "id": "punishment-kingsfall",
       "joueurs": "1+",
       "fr": {
