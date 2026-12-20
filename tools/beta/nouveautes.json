@@ -263,6 +263,18 @@
         "titre": "The Gardener: Groot Deck card",
         "texte": "A \"Groot Deck\" card is set under the villain during setup; double-clicking it puts the top card of the Groot deck into play. A defeated Flora Sapling (Del) goes back to the bottom of that deck."
       }
+    },
+    {
+      "id": "bas-du-deck-special",
+      "statut": "en_test",
+      "fr": {
+        "titre": "Clic droit : sous le deck Special",
+        "texte": "Nouvelle action « Move to Bottom of Encounter Special Deck » au clic droit sur une carte : elle part sous la pile Special partagée (deck Groot, Trap deck, cartes sous The Vault...)."
+      },
+      "en": {
+        "titre": "Right-click: bottom of the Special deck",
+        "texte": "New \"Move to Bottom of Encounter Special Deck\" action when right-clicking a card: it goes to the bottom of the shared Special pile (Groot deck, trap deck, cards beneath The Vault...)."
+      }
     }
   ],
   "tests": [
@@ -335,9 +347,10 @@
           "Vérifier la carte « Groot Deck » sous le vilain.",
           "Double-cliquer dessus deux fois.",
           "Défausser (Suppr) une Flora Sapling révélée.",
+          "Clic droit sur un autre sbire Flora en jeu → « Move to Bottom of Encounter Special Deck ». À deux si possible, sur une carte que l'autre joueur contrôle.",
           "Continuer à double-cliquer jusqu'à vider le deck."
         ],
-        "attendu": "Chaque double clic pose la carte du dessus face visible à droite de Groot Deck (la seconde un peu plus bas) et le journal la nomme. La Flora Sapling défaussée retourne sous le deck, dans la pile Special, et non dans la défausse rencontre. Deck vide : un message le dit.",
+        "attendu": "Chaque double clic pose la carte du dessus face visible à droite de Groot Deck (la seconde un peu plus bas) et le journal la nomme. La Flora Sapling défaussée retourne sous le deck, dans la pile Special, et non dans la défausse rencontre. Deck vide : un message le dit. Clic droit : la carte part sous la pile Special et le journal la nomme.",
         "signaler_si": "Carte absente, sans image ou mal placée, double clic sans effet, Flora Sapling dans une autre pile, ou une erreur Python."
       },
       "en": {
@@ -348,9 +361,10 @@
           "Check the \"Groot Deck\" card under the villain.",
           "Double-click it twice.",
           "Discard (Del) a revealed Flora Sapling.",
+          "Right-click another Flora minion in play → \"Move to Bottom of Encounter Special Deck\". With two players if possible, on a card the other player controls.",
           "Keep double-clicking until the deck is empty."
         ],
-        "attendu": "Each double-click puts the top card faceup to the right of Groot Deck (the second one a little lower) and the log names it. The discarded Flora Sapling goes back under the deck, in the Special pile, not to the encounter discard pile. Empty deck: a message says so.",
+        "attendu": "Each double-click puts the top card faceup to the right of Groot Deck (the second one a little lower) and the log names it. The discarded Flora Sapling goes back under the deck, in the Special pile, not to the encounter discard pile. Empty deck: a message says so. Right-click: the card goes to the bottom of the Special pile and the log names it.",
         "signaler_si": "Card missing, without its image or misplaced, double-click doing nothing, Flora Sapling in another pile, or a Python error."
       }
     }
