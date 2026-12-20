@@ -538,6 +538,11 @@ def startGame(group = None, x = 0, y = 0):
     setFirstPlayer()
     for p in getPlayers():
         p_hand_size = countHandSize(p.piles['Hand'])
+        # Escape the Church: the CAPTURED cards leave the deck before the
+        # opening hand is drawn.
+        # Origine : Merlin - scenario Escape the Church (2026-12-20).
+        if getGlobalVariable("villainSetup") == "Escape the Church":
+            remoteCall(p, "capturedDeckSetup", [])
         remoteCall(p, "shuffle", [p.piles['Deck']])
         remoteCall(p, "drawMany", [p.piles['Deck'], maxHandSize(p) - p_hand_size, True])
         remoteCall(p, "addObligationsToEncounter", [p.piles["Nemesis"]])

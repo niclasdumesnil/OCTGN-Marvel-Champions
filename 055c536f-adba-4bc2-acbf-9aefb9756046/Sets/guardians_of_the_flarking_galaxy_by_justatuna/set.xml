@@ -1673,7 +1673,7 @@ Chitauri Speeder engages the first player.
       <property name="Attack" value="2"/>
       <property name="Scheme" value="2"/>
       <property name="Unique" value="True"/>
-      <property name="HP_Per_Hero" value="True"/>
+      <property name="HP_Per_Hero" value="False"/>
       <property name="Attribute" value="Mystic."/>
       <property name="Text">Retaliate 1.
 &lt;b&gt;Forced Interrupt&lt;/b&gt;: When Raker would be defeated, reset his hit points to 8. Then, remove 6 threat from the main scheme (ignoring any ([crisis]) icons).</property>

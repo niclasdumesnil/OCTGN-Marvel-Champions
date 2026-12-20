@@ -92,6 +92,41 @@ def vaultVillainSlot(card):
     card.moveToTable(vaultBoard['villainX'][slot], vaultBoard['villainY'])
 
 
+capturedTraits = ("armor", "item", "location", "persona", "tech", "vehicle", "weapon")
+
+def capturedDeckSetup():
+    """
+    Escape the Church (Guardians of The Flarking Galaxy), main scheme 1A,
+    Setup: "Each player sets aside each ally, ARMOR, ITEM, LOCATION, PERSONA,
+    TECH, VEHICLE and WEAPON in their deck into a CAPTURED deck." Called on each
+    player's client by startGame(), before the opening hand is drawn.
+    The CAPTURED deck is the player's own Side Deck pile, hidden and shuffled
+    since cards are taken from its top. If a mc4db side deck already sits there,
+    the Special pile is used when it is free.
+    Traits are compared whole ("Weapon X" is not "Weapon"); some sets write
+    them between brackets.
+    Origine : Merlin - scenario Escape the Church (2026-12-20).
+    """
+    mute()
+    captured = []
+    for c in me.piles["Deck"]:
+        traits = [t.strip().lower() for t in re.sub(r"[\[\]]", "", c.properties["Attribute"] or "").split(".")]
+        if c.Type == "ally" or len([t for t in traits if t in capturedTraits]) > 0:
+            captured.append(c)
+    pile = me.piles["Side Deck"]
+    if len(pile) > 0 and len(me.piles["Special"]) == 0:
+        pile = me.piles["Special"]
+    if len(pile) > 0:
+        notify("Escape the Church: {}'s {} pile already holds cards, they are mixed with the CAPTURED deck.".format(me, pile.name))
+    pile.visibility = "none"
+    for c in captured:
+        c.moveTo(pile)
+    showGroup(pile)
+    if len(pile) > 0:
+        shuffle(pile, silence = True)
+    notify("{} sets {} card(s) aside as their CAPTURED deck ({} pile).".format(me, len(captured), pile.name))
+
+
 def warbringerSetup():
     """
     Warbringer (Guardians of The Flarking Galaxy), main scheme 1B, When
