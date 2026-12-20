@@ -1021,7 +1021,10 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
                 if idx < len(seats):
                     token.alternate = seats[idx]
                 if p != me:
-                    token.setController(p)
+                    # card.controller, not card.setController(): that method is gone from
+                    # OCTGN's script API 3.1.0.2 and raised an AttributeError with 2+ players.
+                    # Origine : Merlin - carte donnee a un autre joueur (2026-12-20).
+                    token.controller = p
         notify("The Big Apple: players start in Midtown. Each player reveals a card from the Leads deck (Side pile).")
 
     # Titannus (by Kajislav): a villain made of several pieces, in the spirit of
@@ -1763,7 +1766,10 @@ def creepingCorruptionSetup(ccCards):
         card.moveToTable(x, y)
         card.alternate = ""
         if p != me:
-            card.setController(p)
+            # card.controller, not card.setController(): that method is gone from
+            # OCTGN's script API 3.1.0.2 and raised an AttributeError with 2+ players.
+            # Origine : Merlin - carte donnee a un autre joueur (2026-12-20).
+            card.controller = p
     notify("Black Flower: each player puts a Creeping Corruption into play, the rest stays set aside (Side pile).")
 
 

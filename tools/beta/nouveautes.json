@@ -279,7 +279,8 @@
         "etapes": [
           "« Load FanMade Villain » → The Big Apple, mode standard, sans Uptown : choisir 3 Capos.",
           "Recommencer, annuler la fenêtre de choix des Capos.",
-          "Recommencer en expert, avec l'extension Uptown."
+          "Recommencer en expert, avec l'extension Uptown.",
+          "À deux joueurs : charger le scénario, puis le second joueur déplace son jeton P2 de Midtown vers un autre lieu."
         ],
         "attendu": "Sans Uptown : les 9 lieux en grille 3×3 dans l'ordre (1 Hell's Kitchen … 9 Chinatown), 3 Capos face A au bout des rangées avec leurs PV, manigance + The City + Never Sleeps en haut, 9 Leads dans la pile Side, un jeton de position par joueur sur Midtown. Fenêtre annulée : 3 Capos au hasard. Uptown expert : rangée Upper West Side / Harlem / The Bronx ajoutée en haut, 4 Capos face B, manigance et environnements en colonne à gauche, 12 Leads ; rien ne chevauche les cartes des héros.",
         "signaler_si": "Un lieu, un Capo ou un Lead manque ou est en double, des cartes se chevauchent, ou une erreur s'affiche. Préciser le mode et le nombre de joueurs."
@@ -290,7 +291,8 @@
         "etapes": [
           "\"Load FanMade Villain\" → The Big Apple, standard mode, without Uptown: pick 3 Capos.",
           "Start again and cancel the Capo choice dialog.",
-          "Start again in expert mode, with the Uptown expansion."
+          "Start again in expert mode, with the Uptown expansion.",
+          "With two players: load the scenario, then the second player moves their P2 token from Midtown to another location."
         ],
         "attendu": "Without Uptown: the 9 locations in a 3×3 grid in order (1 Hell's Kitchen … 9 Chinatown), 3 Capos side A at the end of the rows with their hit points, main scheme + The City + Never Sleeps on top, 9 Leads in the Side pile, one position token per player on Midtown. Dialog cancelled: 3 random Capos. Uptown expert: Upper West Side / Harlem / The Bronx row added on top, 4 Capos side B, main scheme and environments in a column on the left, 12 Leads; nothing overlaps the heroes' cards.",
         "signaler_si": "A location, Capo or Lead is missing or duplicated, cards overlap, or an error appears. Say which mode and how many players."
@@ -468,25 +470,27 @@
       "id": "controle-piles-multijoueur",
       "joueurs": "2+",
       "fr": {
-        "titre": "À deux : Ctrl+M et Trap Deck par le joueur qui ne contrôle pas la pile",
-        "pourquoi": "OCTGN refuse de sortir une carte d'une pile ou de la mélanger quand on ne la contrôle pas. Ces deux actions passent maintenant la main au contrôleur de la pile.",
+        "titre": "À deux : Ctrl+M, Trap Deck et défausse de la carte d'un autre joueur",
+        "pourquoi": "OCTGN refuse de sortir une carte d'une pile ou de la mélanger quand on ne la contrôle pas. Ctrl+M et le Trap Deck passent maintenant la main au contrôleur de la pile.",
         "etapes": [
           "Partie à deux : J1 héberge, J2 rejoint.",
           "J2 : Ctrl+M sur le deck rencontre.",
-          "Scénario Shadow Labyrinth : J2 double-clique sur la carte Trap Deck."
+          "Scénario Shadow Labyrinth : J2 double-clique sur la carte Trap Deck.",
+          "J1 met à la défausse (Suppr) une carte joueur de J2 posée sur la table."
         ],
-        "attendu": "Les deux actions aboutissent quel que soit le joueur, et le journal nomme celui qui a déclenché.",
+        "attendu": "Ctrl+M et le Trap Deck aboutissent quel que soit le joueur, et le journal nomme celui qui a déclenché. La carte de J2 arrive dans la défausse de J2, sans message d'erreur.",
         "signaler_si": "Rien ne bouge, un message « Can't move … / Can't shuffle … because they don't control it » ou le journal nomme le mauvais joueur."
       },
       "en": {
-        "titre": "Two players: Ctrl+M and Trap Deck by the player who does not control the pile",
-        "pourquoi": "OCTGN refuses to take a card out of a pile or shuffle it when you do not control it. These two actions now hand the work to the pile's controller.",
+        "titre": "Two players: Ctrl+M, Trap Deck and discarding another player's card",
+        "pourquoi": "OCTGN refuses to take a card out of a pile or shuffle it when you do not control it. Ctrl+M and the Trap Deck now hand the work to the pile's controller.",
         "etapes": [
           "Two-player game: P1 hosts, P2 joins.",
           "P2: Ctrl+M on the encounter deck.",
-          "Shadow Labyrinth scenario: P2 double-clicks the Trap Deck card."
+          "Shadow Labyrinth scenario: P2 double-clicks the Trap Deck card.",
+          "P1 discards (Del) a player card of P2 that is on the table."
         ],
-        "attendu": "Both actions work whoever triggers them, and the log names that player.",
+        "attendu": "Ctrl+M and the Trap Deck work whoever triggers them, and the log names that player. P2's card lands in P2's discard pile, with no error message.",
         "signaler_si": "Nothing moves, a \"Can't move … / Can't shuffle … because they don't control it\" message, or the log names the wrong player."
       }
     }
