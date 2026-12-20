@@ -203,7 +203,7 @@
     },
     {
       "id": "jeton-pwr",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Jeton PWR de Phoenix Force (0-10)",
         "texte": "Nouveau jeton de héros dans Create Hero Token : PWR, les compteurs de pouvoir de Phoenix Force, de 0 à 10, emblème de phénix doré dans l'étoile noire bordée de vert. À la mise en place de Phoenix, il remplace les 4 marqueurs : il est posé à 4 sur la carte Phoenix Force."
@@ -514,32 +514,6 @@
         ],
         "attendu": "The token stops at 10 and goes back down to 0. The menu token is created and Del deletes it.",
         "signaler_si": "Token missing at load or duplicated, value above 10, unreadable silhouette, or a Python error message."
-      }
-    },
-    {
-      "id": "jeton-pwr-phoenix",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Jeton PWR de Phoenix Force",
-        "pourquoi": "Les compteurs de pouvoir de Phoenix Force passent sur un jeton dédié, au lieu des 4 marqueurs de la mise en place.",
-        "etapes": [
-          "Charger Phoenix : Phoenix Force arrive en jeu avec un jeton PWR à 4 posé dessus, et aucun marqueur.",
-          "Monter le jeton jusqu'à 10, puis le descendre à 0.",
-          "Créer un second PWR par Create Hero Token > Phoenix: PWR Token (0-10), puis Suppr dessus."
-        ],
-        "attendu": "Jeton PWR à 4 sur Phoenix Force, sans marqueur sur la carte. Il va de 0 à 10. Le retournement de Phoenix Force reste manuel. Le jeton du menu se crée et Suppr le supprime.",
-        "signaler_si": "Marqueurs encore posés sur Phoenix Force, jeton absent ou à une autre valeur que 4, jeton mal placé, ou un message d'erreur Python."
-      },
-      "en": {
-        "titre": "Phoenix Force's PWR token",
-        "pourquoi": "Phoenix Force's power counters move to a dedicated token, instead of the 4 setup markers.",
-        "etapes": [
-          "Load Phoenix: Phoenix Force comes into play with a PWR token at 4 on it, and no markers.",
-          "Raise the token to 10, then lower it to 0.",
-          "Create a second PWR via Create Hero Token > Phoenix: PWR Token (0-10), then press Del on it."
-        ],
-        "attendu": "PWR token at 4 on Phoenix Force, no markers on the card. It goes from 0 to 10. Flipping Phoenix Force stays manual. The menu token is created and Del deletes it.",
-        "signaler_si": "Markers still placed on Phoenix Force, token missing or at a value other than 4, misplaced token, or a Python error message."
       }
     }
   ]
