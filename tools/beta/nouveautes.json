@@ -421,6 +421,32 @@
         "attendu": "Church Homeworld left of Raker, only once. Standard: Raker on side A, 8 hit points whatever the number of players. Expert: side B, 12 hit points. When the game starts, each player's Side Deck pile, hidden and shuffled, holds every ally and every Armor, Item, Location, Persona, Tech, Vehicle and Weapon card of their deck; their opening hand is full and holds none of them.",
         "signaler_si": "A card of these kinds left in the deck or the hand, an unrelated card in Side Deck, an incomplete hand, wrong hit points, or a Python error."
       }
+    },
+    {
+      "id": "gardener-ii",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "The Gardener (II) : une fois révélé",
+        "pourquoi": "L'effet « Une fois révélé » du palier II n'était pas appliqué.",
+        "etapes": [
+          "« Load FanMade Villain » → The Gardener, en expert.",
+          "Recommencer en standard, puis passer du palier I au palier II (Reclaim the Green pas encore en jeu).",
+          "Recommencer en standard avec Reclaim the Green déjà en jeu avant de passer au palier II. À deux si possible."
+        ],
+        "attendu": "Expert : Reclaim the Green en jeu à droite de la manigance principale dès la mise en place, avec 2 menaces par joueur. Standard : même chose au passage au palier II. Si elle est déjà en jeu : pas de second exemplaire, et une carte du deck Groot est révélée par joueur.",
+        "signaler_si": "Reclaim the Green absente, en double ou sans menace, un nombre de cartes Groot différent du nombre de joueurs, ou une erreur Python."
+      },
+      "en": {
+        "titre": "The Gardener (II): When Revealed",
+        "pourquoi": "The When Revealed effect of stage II was not applied.",
+        "etapes": [
+          "\"Load FanMade Villain\" → The Gardener, expert mode.",
+          "Start again in standard mode, then advance from stage I to stage II (Reclaim the Green not in play yet).",
+          "Start again in standard mode with Reclaim the Green already in play before advancing to stage II. With two players if possible."
+        ],
+        "attendu": "Expert: Reclaim the Green in play right of the main scheme from setup, with 2 threat per player. Standard: the same when stage II arrives. If it is already in play: no second copy, and one Groot deck card is revealed per player.",
+        "signaler_si": "Reclaim the Green missing, duplicated or without threat, a number of Groot cards other than the number of players, or a Python error."
+      }
     }
   ]
 }

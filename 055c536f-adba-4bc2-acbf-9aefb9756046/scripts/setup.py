@@ -127,6 +127,33 @@ def capturedDeckSetup():
     notify("{} sets {} card(s) aside as their CAPTURED deck ({} pile).".format(me, len(captured), pile.name))
 
 
+def gardenerReclaim(x, y):
+    """
+    The Gardener (II), When Revealed: "Search the encounter deck and discard
+    pile for the Reclaim the Green side scheme and reveal it. If it is already in
+    play, resolve its When Defeated effect", which reads "Each player reveals
+    the top card of the GROOT deck." Called by villainSetup().
+    Origine : Merlin - scenario The Gardener (2026-12-20).
+    """
+    update()
+    if len(filter(lambda c: c.isFaceUp and c.CardNumber == "502112", table)) > 0:
+        notify("The Gardener (II): Reclaim the Green is already in play, each player reveals the top card of the Groot deck.")
+        markers = filter(lambda c: c.Type == "groot_deck", table)
+        if len(markers) == 0:
+            notify("The Groot Deck card is not on the table: reveal these cards from the Special pile by hand.")
+            return
+        for p in getPlayers():
+            revealGroot(markers[0], 0, 0, p)
+            update()
+        return
+    # Side schemes already in play may hold the spot right of the main scheme.
+    while len(filter(lambda c: c.position == (x, y), table)) > 0:
+        x += 100
+    if revealFanmadeCardOnSetup("Reclaim the Green", "502112", "the_gardener_by_justatuna", x, y) is not None:
+        notify("The Gardener (II): Reclaim the Green is revealed.")
+        shuffle(encounterDeck(), silence = True)
+
+
 def magusSetup():
     """
     The Magus (Guardians of The Flarking Galaxy), main scheme 1A, Setup: "Find
@@ -2567,6 +2594,14 @@ def villainSetup(vName = ''):
     """
     Specific instructions for the villain (fanmade).
     """
+    # The Gardener (Guardians of The Flarking Galaxy), stage II, When Revealed.
+    # Runs at setup in expert mode, at the stage advance in standard mode.
+    # Origine : Merlin - scenario The Gardener (2026-12-20).
+    if vName == 'The Gardener':
+        if vCardOnTable[0].CardNumber == "502102": # The Gardener II
+            gardenerReclaim(ssX, ssY)
+
+
     if vName == 'Kraven (by Nugget)':
         if vCardOnTable[0].CardNumber == "500185": # Kraven II
             revealCardOnSetup("Tooth Necklace", "500194", vilX-15, vilY+5, isAttachment=True)
