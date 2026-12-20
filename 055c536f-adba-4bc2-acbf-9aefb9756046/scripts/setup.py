@@ -1304,6 +1304,14 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
             if getGlobalVariable("difficulty") == "1":
                 villainCards[0].alternate = 'b'
 
+        # High Evolutionary (Guardians of The Flarking Galaxy), 1A, Setup:
+        # "Place 1 progress counter here." All-purpose marker, kept when the
+        # scheme is flipped to 1B, which counts them.
+        # Origine : Merlin - scenario High Evolutionary (2026-12-20).
+        if vName == 'High Evolutionary':
+            update()
+            mainSchemeCards[0].markers[AllPurposeMarker] = 1
+
     update()
     shuffle(encounterDeck())
     villainSetup(vName)
