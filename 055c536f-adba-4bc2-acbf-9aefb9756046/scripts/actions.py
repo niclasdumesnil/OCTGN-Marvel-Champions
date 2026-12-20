@@ -416,6 +416,11 @@ def defaultCardAction(args):
         if args.card.Type == "side_deck":
             revealSideScheme(args.card)
             return
+        # The Vault: double-click reveals a random card beneath it.
+        # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
+        if args.card.CardNumber == "209018" and getGlobalVariable("villainSetup") == "The Vault":
+            vaultRevealBeneath(args.card)
+            return
         if not args.card.isFaceUp or isScheme([args.card]):
              remoteCall(args.card.controller, "revealHide", args.card)
         else:
@@ -1626,6 +1631,11 @@ def revealHide(card, x = 0, y = 0):
             specific_hero_flip(card)
             if isScheme([card]):
                 placeThreatOnScheme(card)
+                # The Vault, 1B: "When Revealed: Reveal the top card of the
+                # villain deck."
+                # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
+                if card.CardNumber == "209017b" and getGlobalVariable("villainSetup") == "The Vault":
+                    vaultFirstVillain()
 
             if isVillain([card]):
                 setHPOnCharacter(card)
@@ -1726,6 +1736,12 @@ def discard(card, x = 0, y = 0):
     elif getGlobalVariable("villainSetup") == 'Shadow Labyrinth' and "Trap!" in card.properties["Attribute"]:
         notify("{} discards {} to the trap discard pile (Special Discard).".format(me, card))
         card.moveTo(specialDeckDiscard())
+    # The Vault: "After a unique minion is defeated, place it beneath The Vault
+    # facedown" - the shared Special pile, see vaultRevealBeneath() in setup.py.
+    # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
+    elif getGlobalVariable("villainSetup") == "The Vault" and card.Type == "minion" and card.Unique == "True":
+        notify("{} places {} beneath The Vault (Special pile).".format(me, card))
+        card.moveTo(specialDeck())
     elif isEncounter([card]):
         if isScheme([card]) and getGlobalVariable("villainSetup") == "Red Skull":
             notify("{} sent back to side schemes deck!".format(card))

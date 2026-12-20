@@ -66,8 +66,8 @@ def revealFanmadeCardOnSetup(cName, cNumber, cOwner, posX, posY, isAttachment=Fa
 # The Vault (by Kajislav): table layout taken from the scenario's own board,
 # squeezed into the upper half of the 800x500 table so the heroes row stays
 # clear. Top-left corners. Top row: one slot per villain, slot N = Activation
-# Order N (Batroc 1 ... Venom 8). Middle row: The Vault. Bottom row: villains
-# beneath The Vault, nemesis minions, main scheme (landscape).
+# Order N (Batroc 1 ... Venom 8). Middle row: The Vault. Bottom row: main
+# scheme (landscape). The cards beneath The Vault are in the shared Special pile.
 # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
 vaultBoard = {
     'villainX': [-373, -275, -177, -80, 18, 115, 213, 310],
@@ -94,23 +94,85 @@ def vaultVillainSlot(card):
 
 def vaultNemesisMinion():
     """
-    The Vault: puts this player's nemesis minion beneath The Vault, facedown
-    (main scheme 1A, Setup: "place the top 4 villain cards and each player's
-    nemesis minion beneath it facedown"). Runs on each player's own client, the
-    only one allowed to move cards out of its Nemesis pile; called through
-    remoteCall() from startGame(), once every hero is loaded.
-    Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
+    The Vault: puts this player's nemesis minion beneath The Vault (main scheme
+    1A, Setup: "place the top 4 villain cards and each player's nemesis
+    ([unique]) minion beneath it facedown"), that is in the shared Special
+    pile. Only the unique minion goes there: some nemesis sets hold others
+    (Elektra's Hand ninjas). Runs on each player's own client, the only one
+    allowed to move cards out of its Nemesis pile; called through remoteCall()
+    from startGame(), once every hero is loaded.
+    Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11, 2026-12-20.
     """
     mute()
-    vault = filter(lambda c: c.CardNumber == "209018" or c.Name == "The Vault", table)
     minions = filter(lambda c: c.Type == "minion", me.piles["Nemesis"])
-    if len(vault) == 0 or len(minions) == 0:
+    uniques = filter(lambda c: c.Unique == "True", minions)
+    if len(uniques) > 0:
+        minions = uniques
+    if len(minions) == 0:
         return
-    vX, vY = vault[0].position
     for c in minions:
-        c.moveToTable(vX - 4, vY + 4, True)
-        c.sendToBack()
-    notify("{} places their nemesis minion beneath The Vault.".format(me))
+        c.moveTo(specialDeck())
+    notify("{} places their nemesis minion beneath The Vault (Special pile).".format(me))
+
+
+def vaultFirstVillain():
+    """
+    The Vault, main scheme 1B, When Revealed: "Reveal the top card of the
+    villain deck." Called by revealHide() when the scheme is flipped to 1B.
+    Skipped once a villain is in play, so that flipping the scheme back and
+    forth does not reveal another one. autoCharges() then sets its hit points
+    and puts it on its activation slot.
+    Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
+    """
+    mute()
+    deck = villainDeck()
+    if deck.controller != me:
+        remoteCall(deck.controller, "vaultFirstVillain", [])
+        return
+    if len(deck) == 0 or len(filter(lambda c: c.Type == "villain", table)) > 0:
+        return
+    villain = deck.top()
+    villain.moveToTable(vaultBoard['villainX'][0], vaultBoard['villainY'])
+    notify("The Vault Breakout: {} is revealed from the villain deck.".format(villain))
+
+
+def vaultRevealBeneath(card, kind = None, who = None):
+    """
+    Double-click on The Vault: reveals 1 random villain or 1 random minion
+    beneath it (main scheme 1B: "Reveal 1 random villain beneath The Vault";
+    Corrupted Guardsman: "reveal 1 random minion beneath The Vault"). Both
+    kinds share the Special pile, hence the question.
+    Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
+    """
+    mute()
+    if kind is None:
+        choice = askChoice("Reveal 1 random card beneath The Vault:", ["Villain", "Minion"])
+        if choice == 0:
+            return
+        kind = "villain" if choice == 1 else "minion"
+    if who is None:
+        who = me
+    # The pile's controller makes the move, whoever asked for it.
+    if specialDeck().controller != me:
+        remoteCall(specialDeck().controller, "vaultRevealBeneath", [card, kind, who])
+        return
+    found = filter(lambda c: c.Type == kind, specialDeck())
+    if len(found) == 0:
+        notify("No {} is beneath The Vault.".format(kind))
+        return
+    revealed = found[rnd(0, len(found) - 1)]
+    if kind == "villain":
+        # autoCharges() moves it to its activation slot.
+        revealed.moveToTable(vaultBoard['villainX'][0], vaultBoard['villainY'])
+    else:
+        x, y = card.position
+        x += 75
+        while len([c for c in table if abs(c.position[0] - x) < 60 and abs(c.position[1] - y) < 60]) > 0:
+            x += 70
+        revealed.moveToTable(x, y)
+    notify("{} reveals {} from beneath The Vault.".format(who, revealed))
+    if kind == "villain":
+        notify("{} villain(s) left beneath The Vault.".format(len(found) - 1))
 
 
 def scenarioSetup(group=table, x = 0, y = 0):
@@ -1108,8 +1170,9 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
     # below would put villainCards[0] (Batroc) on the table instead.
     # "Beneath it" is beneath The Vault card itself: The Vault's own text places a
     # defeated unique minion there, and the players lose when no villain is left
-    # beneath it. The four villains go under the card, slightly fanned so the
-    # pile shows. Nemesis minions sit in each player's own Nemesis pile, which the
+    # beneath it. These cards are kept in the shared Special pile, which nobody
+    # sees: double-click The Vault to reveal a random villain or minion from it
+    # (vaultRevealBeneath()). Nemesis minions sit in each player's own Nemesis pile, which the
     # host does not control: each player's client moves its own when the game
     # starts (vaultNemesisMinion(), called from startGame() in actions.py).
     # Cards are laid out after the scenario's own board (The Vault Board, by the
@@ -1127,15 +1190,14 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
         villainDeck().visibility = "none"
         shuffle(villainDeck())
         update()
-        vault = revealFanmadeCardOnSetup("The Vault", "209018", "the_vault_by_kajislav", vaultBoard['vault'][0], vaultBoard['vault'][1])
-        if vault is not None:
-            for i, card in enumerate(list(villainDeck())[:4]):
-                card.moveToTable(vaultBoard['vault'][0] + 4 * (i + 1), vaultBoard['vault'][1] + 4 * (i + 1), True)
-                card.sendToBack()
+        revealFanmadeCardOnSetup("The Vault", "209018", "the_vault_by_kajislav", vaultBoard['vault'][0], vaultBoard['vault'][1])
+        for card in list(villainDeck())[:4]:
+            card.moveTo(specialDeck())
+        showGroup(specialDeck())
         inspection = filter(lambda c: c.CardNumber == "209019" or c.Name == "Inspection of the Vault", encounterDeck())
         if len(inspection) > 0:
             inspection[0].moveTo(sideDeck())
-        notify("The Vault: four villains placed beneath The Vault. Nemesis minions join them when the game starts.")
+        notify("The Vault: four villains placed beneath The Vault (Special pile). Nemesis minions join them when the game starts.")
 
     else:
         # If we loaded the encounter deck - add the first villain and main scheme cards to the table

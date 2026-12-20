@@ -258,28 +258,30 @@
       "id": "the-vault-mise-en-place",
       "joueurs": "1+",
       "fr": {
-        "titre": "The Vault : aucun vilain en jeu au départ",
-        "pourquoi": "The Vault est le seul scénario qui démarre sans vilain sur la table : la mise en place et la révélation des vilains suivent un chemin neuf du moteur.",
+        "titre": "The Vault : cartes sous The Vault et premier vilain",
+        "pourquoi": "Les cartes placées sous The Vault sont maintenant dans la pile Special, et la manigance 1B révèle seule le premier vilain.",
         "etapes": [
-          "« Load FanMade Villain » → The Vault, en standard.",
-          "Recommencer en expert.",
-          "Retourner la manigance en 1B et révéler la carte du dessus de la pile Villain.",
-          "Non-régression : charger un autre scénario fanmade classique."
+          "« Load FanMade Villain » → The Vault, en standard, puis charger les héros.",
+          "Retourner la manigance en 1B (double clic).",
+          "Double-cliquer sur The Vault, choisir « Villain », puis recommencer avec « Minion ».",
+          "Défausser (Suppr) un sbire unique en jeu.",
+          "Recommencer la mise en place en expert."
         ],
-        "attendu": "Standard : aucune carte vilain sur la table, The Vault en jeu avec 4 cartes face cachée dessous, 4 stades I restants dans la pile Villain, Inspection of the Vault dans la pile Side, chaque sbire de némésis passe sous The Vault au début de partie. Expert : idem avec les stades II. Le vilain révélé se range à sa place d'activation, sans erreur. L'autre scénario pose toujours son vilain.",
-        "signaler_si": "Un vilain posé sur la table au départ, un nombre de cartes différent sous The Vault, une erreur à la révélation, ou un autre scénario sans vilain."
+        "attendu": "Au départ : aucun vilain sur la table, 4 vilains dans la pile Special et 4 dans la pile Villain, Inspection of the Vault dans la pile Side ; le sbire de némésis unique de chaque joueur rejoint la pile Special au début de partie. En 1B : le premier vilain entre en jeu à sa place d'activation, avec ses points de vie ; retourner encore la manigance n'en révèle pas d'autre. Double clic sur The Vault : une carte au hasard du type choisi entre en jeu et le journal dit combien de vilains restent dessous. Le sbire unique défaussé part dans la pile Special.",
+        "signaler_si": "Un vilain posé au départ, un nombre de cartes différent dans les piles, rien ne se passe en 1B, un vilain mal placé ou sans points de vie, ou une erreur Python."
       },
       "en": {
-        "titre": "The Vault: no villain in play at the start",
-        "pourquoi": "The Vault is the only scenario that starts with no villain on the table: its setup and villain reveal go through a new engine path.",
+        "titre": "The Vault: cards beneath The Vault and first villain",
+        "pourquoi": "The cards placed beneath The Vault are now in the Special pile, and main scheme 1B reveals the first villain by itself.",
         "etapes": [
-          "\"Load FanMade Villain\" → The Vault, standard mode.",
-          "Start again in expert mode.",
-          "Flip the main scheme to 1B and reveal the top card of the Villain pile.",
-          "Non-regression: load another, classic fan-made scenario."
+          "\"Load FanMade Villain\" → The Vault, standard mode, then load the heroes.",
+          "Flip the main scheme to 1B (double-click).",
+          "Double-click The Vault, choose \"Villain\", then again with \"Minion\".",
+          "Discard (Del) a unique minion in play.",
+          "Set the scenario up again in expert mode."
         ],
-        "attendu": "Standard: no villain card on the table, The Vault in play with 4 facedown cards beneath it, 4 stage I villains left in the Villain pile, Inspection of the Vault in the Side pile, each nemesis minion goes beneath The Vault when the game starts. Expert: same with stage II. The revealed villain moves to its activation slot, with no error. The other scenario still puts its villain in play.",
-        "signaler_si": "A villain on the table at the start, a different number of cards beneath The Vault, an error on reveal, or another scenario with no villain."
+        "attendu": "At the start: no villain on the table, 4 villains in the Special pile and 4 in the Villain pile, Inspection of the Vault in the Side pile; each player's unique nemesis minion joins the Special pile when the game starts. On 1B: the first villain enters play on its activation slot with its hit points; flipping the scheme again reveals no other. Double-clicking The Vault: a random card of the chosen kind enters play and the log says how many villains are left beneath. The discarded unique minion goes to the Special pile.",
+        "signaler_si": "A villain in play at the start, a different number of cards in the piles, nothing happening on 1B, a villain misplaced or without hit points, or a Python error."
       }
     },
     {
