@@ -54,7 +54,8 @@
     },
     {
       "id": "kang-acceleration-1b-2a",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 51,
       "fr": {
         "titre": "Kang : les jetons Accélération suivent la manigance",
         "texte": "Correctif d'un bug ancien : les jetons Accélération suivent désormais la manigance principale du scénario Kang, de la 1B (Kang's Arrival) vers la 2A (The Master of Time) quand Kang I est vaincu, puis de la 2B vers la 4A (Kang's Wrath)."
