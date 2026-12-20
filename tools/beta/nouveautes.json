@@ -53,7 +53,7 @@
     },
     {
       "id": "kang-acceleration-1b-2a",
-      "statut": "a_proposer",
+      "statut": "en_test",
       "fr": {
         "titre": "Kang : les jetons Accélération suivent la manigance",
         "texte": "Correctif d'un bug ancien : les jetons Accélération suivent désormais la manigance principale du scénario Kang, de la 1B (Kang's Arrival) vers la 2A (The Master of Time) quand Kang I est vaincu, puis de la 2B vers la 4A (Kang's Wrath)."
@@ -233,6 +233,36 @@
     }
   ],
   "tests": [
+    {
+      "id": "kang-acceleration-1b-2a",
+      "joueurs": "1+",
+      "fr": {
+        "titre": "Kang : les jetons Accélération suivent la manigance",
+        "pourquoi": "Au changement de manigance principale, les jetons Accélération de Kang étaient perdus. C'est corrigé, mais pas encore vérifié en jeu.",
+        "etapes": [
+          "« Load Villain » → Kang (The Once and Future Kang).",
+          "Poser 2 jetons Accélération sur la manigance principale Kang's Arrival (1B), puis vaincre Kang I (« Next Villain »).",
+          "Retourner The Master of Time en 2B et y ajouter 1 jeton Accélération (total 3).",
+          "« Next Villain », puis répondre « Yes » pour avancer au stade 4A.",
+          "Si possible, recommencer à deux joueurs."
+        ],
+        "attendu": "Après Kang I, The Master of Time (2A) porte 2 jetons Accélération. Au stade 4, Kang's Wrath en porte 3.",
+        "signaler_si": "Des jetons Accélération perdus ou en trop à l'un des deux passages (préciser lequel et le nombre de joueurs), ou un message d'erreur Python."
+      },
+      "en": {
+        "titre": "Kang: acceleration tokens follow the main scheme",
+        "pourquoi": "When the main scheme changed, Kang's acceleration tokens were lost. This is fixed, but not yet checked in game.",
+        "etapes": [
+          "\"Load Villain\" → Kang (The Once and Future Kang).",
+          "Put 2 acceleration tokens on the main scheme Kang's Arrival (1B), then defeat Kang I (\"Next Villain\").",
+          "Flip The Master of Time to 2B and add 1 acceleration token to it (3 in total).",
+          "\"Next Villain\", then answer \"Yes\" to advance to stage 4A.",
+          "If possible, do it again with two players."
+        ],
+        "attendu": "After Kang I, The Master of Time (2A) has 2 acceleration tokens. At stage 4, Kang's Wrath has 3.",
+        "signaler_si": "Acceleration tokens lost or added at either transition (say which one and the number of players), or a Python error message."
+      }
+    },
     {
       "id": "big-apple-mise-en-place",
       "joueurs": "1+",
