@@ -319,38 +319,6 @@
         "attendu": "The Gardener: Ship Command II (the Milano in play for the first player), 8 Flora Sapling shuffled in the Special pile, 28 cards in Campaign. Warbringer: Heavy Cannon and Hyper Thrusters in Special. The Magus: 4 modulars to choose, the 4 recommended ones offered. Nova Prime: Nova Helmet in play, nemesis loaded.",
         "signaler_si": "A different number of cards, a card in the wrong pile, or a missing image."
       }
-    },
-    {
-      "id": "shadowland-shadow-labyrinth",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Shadowland : scénario Shadow Labyrinth (deck des pièges)",
-        "pourquoi": "Lot 3 sur 3 de Shadowland. Vilain à points de vie infinis avec compteurs de passage, deck des pièges séparé, Dark Protégé caché qui n'arrive qu'en 2A.",
-        "etapes": [
-          "« Load Villain » → Shadow Labyrinth, en standard, avec Ninja Swarm.",
-          "Regarder la table, les piles Special, Side, Removed et le deck rencontre.",
-          "Défausser une carte Trap! depuis la table, puis une carte qui n'en est pas une.",
-          "Avancer la manigance jusqu'à Chamber of Vile Secrets (2A).",
-          "Recommencer en expert.",
-          "Charger aussi Heart of Shadow : vérifier qu'une Creeping Corruption par joueur est en jeu, les autres dans Side."
-        ],
-        "attendu": "Shifting Corridors en jeu sans plantage, avec 10 compteurs (all purpose) par joueur (7 en expert). La pile Special contient les 8 cartes Trap! mélangées (7 Deadly Contraptions et Whisper in the Dark), absentes du deck rencontre. Un Dark Protégé est caché dans Side ; les 5 autres et les cartes liées des autres vilains sont dans Removed, ses 5 cartes liées dans le deck rencontre. Une carte Trap! défaussée va dans Special Discard, une autre dans la défausse rencontre. En 2A : Shifting Corridors part dans Removed, le Dark Protégé arrive à sa place, côté A avec ses PV (côté B avec un seul jeton Tough en expert, qu'il arrive de Side ou qu'il soit déjà en jeu via Whisper in the Dark). Heart of Shadow : une Creeping Corruption par joueur, côté A.",
-        "signaler_si": "Plantage à la mise en place, compteurs faux, carte Trap! restée dans le deck rencontre ou défaussée au mauvais endroit, Dark Protégé visible dès le départ ou absent en 2A, deux jetons Tough en 2A, Creeping Corruption en double ou manquante."
-      },
-      "en": {
-        "titre": "Shadowland: Shadow Labyrinth scenario (trap deck)",
-        "pourquoi": "Shadowland batch 3 of 3. Infinite-HP villain with passage counters, a separate trap deck, a hidden Dark Protégé that only comes in at 2A.",
-        "etapes": [
-          "\"Load Villain\" → Shadow Labyrinth, standard, with Ninja Swarm.",
-          "Look at the table, the Special, Side and Removed piles, and the encounter deck.",
-          "Discard a Trap! card from the table, then a non-Trap! card.",
-          "Advance the main scheme to Chamber of Vile Secrets (2A).",
-          "Do it again in expert.",
-          "Also load Heart of Shadow: check one Creeping Corruption per player is in play, the others in Side."
-        ],
-        "attendu": "Shifting Corridors in play with no error, with 10 (all purpose) counters per player (7 in expert). The Special pile holds the 8 shuffled Trap! cards (7 Deadly Contraptions and Whisper in the Dark), none left in the encounter deck. A Dark Protégé is hidden in Side; the other 5 and the other villains' linked cards are in Removed, its 5 linked cards in the encounter deck. A discarded Trap! card goes to Special Discard, any other to the encounter discard. At 2A: Shifting Corridors goes to Removed, the Dark Protégé takes its place, side A with its HP (side B with a single Tough status in expert, whether it comes from Side or is already in play through Whisper in the Dark). Heart of Shadow: one Creeping Corruption per player, side A.",
-        "signaler_si": "An error at setup, wrong counters, a Trap! card left in the encounter deck or discarded to the wrong pile, the Dark Protégé visible from the start or missing at 2A, two Tough statuses at 2A, a duplicated or missing Creeping Corruption."
-      }
     }
   ]
 }
