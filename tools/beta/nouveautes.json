@@ -113,7 +113,7 @@
     },
     {
       "id": "ninja-vers-rencontre",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Ctrl+Shift+N : une carte Ninja dans le deck rencontre",
         "texte": "Nouvelle action « Shuffle a Ninja Card into the Encounter Deck » (Ctrl+Shift+N) sur le deck Ninja d'Elektra (pile Special) : la carte du dessus part dans le deck rencontre, qui est mélangé ; son nom reste secret."
@@ -421,34 +421,6 @@
         ],
         "attendu": "The BUF goes from 0 to -9 (minus sign before the digit, inside the burst) and stops there, then back up to 9. The log announces each value. The THW stops at 0.",
         "signaler_si": "Missing or blank image for a negative value, a minus sign overflowing, the BUF stuck at 0, or another token going below zero."
-      }
-    },
-    {
-      "id": "ninja-vers-rencontre",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Ctrl+Shift+N : une carte Ninja dans le deck rencontre",
-        "pourquoi": "Plusieurs cartes d'Elektra font mélanger une carte Ninja dans le deck rencontre.",
-        "etapes": [
-          "Charger un scénario, puis « Load Hero » → Elektra.",
-          "Noter le nombre de cartes de la pile Special (deck Ninja) et du deck rencontre.",
-          "Clic droit sur la pile Special → « Shuffle a Ninja Card into the Encounter Deck » (ou Ctrl+Shift+N sur la pile).",
-          "Avec un autre héros à deck annexe (Doctor Strange), essayer Ctrl+Shift+N sur sa pile Special."
-        ],
-        "attendu": "Le deck Ninja perd une carte, le deck rencontre en gagne une et il est mélangé ; le journal dit qu'une carte Ninja a été mélangée sans la nommer. Avec Doctor Strange, rien ne bouge et un message privé l'explique.",
-        "signaler_si": "La carte part ailleurs, son nom apparaît dans le journal, le deck rencontre n'est pas mélangé, une carte non Ninja part dans le deck rencontre, ou un message d'erreur Python s'affiche."
-      },
-      "en": {
-        "titre": "Ctrl+Shift+N: a Ninja card into the encounter deck",
-        "pourquoi": "Several Elektra cards have a Ninja card shuffled into the encounter deck.",
-        "etapes": [
-          "Load a scenario, then \"Load Hero\" → Elektra.",
-          "Note how many cards the Special pile (Ninja deck) and the encounter deck hold.",
-          "Right-click the Special pile → \"Shuffle a Ninja Card into the Encounter Deck\" (or Ctrl+Shift+N on the pile).",
-          "With another side-deck hero (Doctor Strange), try Ctrl+Shift+N on their Special pile."
-        ],
-        "attendu": "The Ninja deck loses one card, the encounter deck gains one and is shuffled; the log says a Ninja card was shuffled without naming it. With Doctor Strange nothing moves and a private message says why.",
-        "signaler_si": "The card goes elsewhere, its name shows in the log, the encounter deck is not shuffled, a non-Ninja card goes into the encounter deck, or a Python error message shows."
       }
     },
     {
