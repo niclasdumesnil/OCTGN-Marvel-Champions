@@ -80,7 +80,8 @@
     },
     {
       "id": "defausser-jusqu-a-un-sbire",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 53,
       "fr": {
         "titre": "Défausser jusqu'à un sbire (Ctrl+M)",
         "texte": "Nouvelle action « Discard Until a Minion » (Ctrl+M) sur le deck rencontre : les cartes du dessus partent dans la défausse une à une jusqu'au premier sbire, qui reste dans la défausse. Si le deck s'épuise avant, aucun sbire n'est défaussé : le deck est reconstitué avec la défausse (rappel du jeton d'accélération) et la recherche s'arrête là."
