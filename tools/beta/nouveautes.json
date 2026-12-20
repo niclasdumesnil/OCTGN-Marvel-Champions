@@ -254,7 +254,7 @@
     },
     {
       "id": "gardener-groot-deck",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "The Gardener : carte Groot Deck",
         "texte": "Une carte « Groot Deck » est posée sous le vilain à la mise en place ; un double clic dessus met en jeu la carte du dessus du deck Groot. Une Flora Sapling vaincue (Suppr) retourne sous ce deck."
@@ -266,7 +266,7 @@
     },
     {
       "id": "bas-du-deck-special",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Clic droit : sous le deck Special ou Side",
         "texte": "Nouvelles actions « Move to Bottom of Encounter Special Deck » et « Move to Bottom of Encounter Side Deck » au clic droit sur une carte : elle part sous la pile partagée Special (deck Groot, Trap Deck, cartes sous The Vault...) ou Side (manigances annexes de Red Skull...)."
@@ -348,38 +348,6 @@
         ],
         "attendu": "The Gardener: Ship Command II (the Milano in play for the first player), 8 Flora Sapling shuffled in the Special pile, 28 cards in Campaign. Warbringer: Heavy Cannon and Hyper Thrusters in Special. High Evolutionary: 1 counter on the main scheme from 1A, still there on 1B; with the Order in Entropy modular, its side scheme right of the main scheme, 5 threat, only once. The Magus: 4 modulars to choose, the 4 recommended ones offered; Cathedral in play beside the main scheme with its threat, the Milano in play, 2 cards per player in the encounter discard pile. Nova Prime: Nova Helmet in play, nemesis loaded.",
         "signaler_si": "A different number of cards, a card in the wrong pile, or a missing image."
-      }
-    },
-    {
-      "id": "gardener-groot-deck",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "The Gardener : carte Groot Deck",
-        "pourquoi": "Révéler une carte du deck Groot demandait d'aller la chercher dans la pile Special, et Suppr envoyait les Flora Sapling dans la défausse rencontre.",
-        "etapes": [
-          "« Load FanMade Villain » → The Gardener.",
-          "Vérifier la carte « Groot Deck » sous le vilain.",
-          "Double-cliquer dessus deux fois.",
-          "Défausser (Suppr) une Flora Sapling révélée.",
-          "Clic droit sur un autre sbire Flora en jeu → « Move to Bottom of Encounter Special Deck », puis sur une autre carte « Move to Bottom of Encounter Side Deck ». À deux si possible, sur une carte que l'autre joueur contrôle.",
-          "Continuer à double-cliquer jusqu'à vider le deck."
-        ],
-        "attendu": "Chaque double clic pose la carte du dessus face visible à droite de Groot Deck (la seconde un peu plus bas) et le journal la nomme. La Flora Sapling défaussée retourne sous le deck, dans la pile Special, et non dans la défausse rencontre. Deck vide : un message le dit. Clic droit : la carte part sous la pile choisie (Special ou Side) et le journal la nomme.",
-        "signaler_si": "Carte absente, sans image ou mal placée, double clic sans effet, Flora Sapling dans une autre pile, ou une erreur Python."
-      },
-      "en": {
-        "titre": "The Gardener: Groot Deck card",
-        "pourquoi": "Revealing a card of the Groot deck meant fetching it from the Special pile, and Del sent Flora Saplings to the encounter discard pile.",
-        "etapes": [
-          "\"Load FanMade Villain\" → The Gardener.",
-          "Check the \"Groot Deck\" card under the villain.",
-          "Double-click it twice.",
-          "Discard (Del) a revealed Flora Sapling.",
-          "Right-click another Flora minion in play → \"Move to Bottom of Encounter Special Deck\", then on another card \"Move to Bottom of Encounter Side Deck\". With two players if possible, on a card the other player controls.",
-          "Keep double-clicking until the deck is empty."
-        ],
-        "attendu": "Each double-click puts the top card faceup to the right of Groot Deck (the second one a little lower) and the log names it. The discarded Flora Sapling goes back under the deck, in the Special pile, not to the encounter discard pile. Empty deck: a message says so. Right-click: the card goes to the bottom of the chosen pile (Special or Side) and the log names it.",
-        "signaler_si": "Card missing, without its image or misplaced, double-click doing nothing, Flora Sapling in another pile, or a Python error."
       }
     },
     {
