@@ -242,30 +242,6 @@
   ],
   "tests": [
     {
-      "id": "kingsfall",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Kingsfall : vilain, modulaires et cartes de campagne",
-        "pourquoi": "Kingsfall reprend la mise en place de Kingpin avec d'autres sets : mécanisme neuf, jamais joué.",
-        "etapes": [
-          "« Load FanMade Villain » → Kingsfall, en standard puis en expert.",
-          "Non-régression : charger Kingpin depuis la liste officielle."
-        ],
-        "attendu": "Kingsfall : mise en place identique à Kingpin (vilain selon la difficulté, The King's Gambit), SWAT Team et Tracksuit Mafia dans la pioche Rencontre, aucune question de modulaire, campagne Big Apple + campagne Fear No Evil dans la pile Campaign. Kingpin officiel inchangé.",
-        "signaler_si": "Mauvais vilain posé, carte de campagne manquante ou en double, question de modulaire pour Kingsfall, ou Kingpin officiel modifié."
-      },
-      "en": {
-        "titre": "Kingsfall: villain, modular sets and campaign cards",
-        "pourquoi": "Kingsfall reuses Kingpin's setup with other sets: a new mechanism, never played.",
-        "etapes": [
-          "\"Load FanMade Villain\" → Kingsfall, in standard then expert mode.",
-          "Non-regression: load Kingpin from the official list."
-        ],
-        "attendu": "Kingsfall: same setup as Kingpin (villain by difficulty, The King's Gambit), SWAT Team and Tracksuit Mafia in the encounter deck, no modular question, Big Apple campaign + Fear No Evil campaign in the Campaign pile. Official Kingpin unchanged.",
-        "signaler_si": "Wrong villain placed, a campaign card missing or duplicated, a modular question for Kingsfall, or official Kingpin changed."
-      }
-    },
-    {
       "id": "the-vault-mise-en-place",
       "joueurs": "1+",
       "fr": {
