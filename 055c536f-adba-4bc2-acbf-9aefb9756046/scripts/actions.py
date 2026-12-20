@@ -411,6 +411,11 @@ def defaultCardAction(args):
         if args.card.Type == "trap_deck":
             revealTrap(args.card)
             return
+        # Red Skull's Side Deck card: double-click reveals a side scheme.
+        # Origine : Merlin - deck des manigances annexes de Red Skull (2026-12-20).
+        if args.card.Type == "side_deck":
+            revealSideScheme(args.card)
+            return
         if not args.card.isFaceUp or isScheme([args.card]):
              remoteCall(args.card.controller, "revealHide", args.card)
         else:
@@ -1373,6 +1378,48 @@ def revealTrap(card, x = 0, y = 0, who = None):
     trap.moveToTable(tx, ty)
     notify("{} reveals a trap: {}.".format(who, trap))
 
+# Red Skull's Side Deck card (Stat_Tokens set, size TrapDeckCard).
+# Origine : Merlin - deck des manigances annexes de Red Skull (2026-12-20).
+sideDeckCardId = "a3f0d6c4-71be-4e25-8c9d-2b64e5f17a90"
+
+def revealSideScheme(card, x = 0, y = 0, who = None):
+    """Puts the top card of Red Skull's side-scheme deck (shared Side pile)
+    into play next to the Side Deck card, as his main schemes ask: "After
+    resolving step one of the villain phase, reveal the top card of the
+    side-scheme deck and put it into play". The cards are laid out three per
+    row, on the first free spot, so that their threat stays readable.
+    Rulebook, scenario 5: "If the side-scheme deck is ever empty, shuffle the
+    side-scheme discard pile into the side-scheme deck. There is no penalty
+    for doing this."
+    Origine : Merlin - deck des manigances annexes de Red Skull (2026-12-20).
+    """
+    mute()
+    if who is None:
+        who = me
+    deck = sideDeck()
+    # The pile's controller makes the move, see revealTrap().
+    if deck.controller != me:
+        remoteCall(deck.controller, "revealSideScheme", [card, 0, 0, who])
+        return
+    if len(deck) == 0:
+        shuffleDiscardIntoDeck(sideDeckDiscard())
+        update()
+    if len(deck) == 0:
+        notify("The side-scheme deck and its discard pile are empty: no side scheme to reveal.")
+        return
+    scheme = deck.top()
+    cx, cy = card.position
+    spots = [(cx + 100 * (col + 1), cy + 68 * row) for row in range(3) for col in range(3)]
+    tx, ty = spots[-1][0], spots[-1][1] + 20
+    for sx, sy in spots:
+        if len([c for c in table if abs(c.position[0] - sx) < 88 and abs(c.position[1] - sy) < 60]) == 0:
+            tx, ty = sx, sy
+            break
+    scheme.moveToTable(tx, ty)
+    notify("{} reveals a side scheme: {}.".format(who, scheme))
+    if len(deck) == 0:
+        shuffleDiscardIntoDeck(sideDeckDiscard())
+
 def createTokenTHW(group=None, x=0, y=0): createSpecialToken("THW", x, y)
 def createTokenATK(group=None, x=0, y=0): createSpecialToken("ATK", x, y)
 def createTokenDEF(group=None, x=0, y=0): createSpecialToken("DEF", x, y)
@@ -1616,11 +1663,12 @@ def discard(card, x = 0, y = 0):
         notify("{} removes the {} token.".format(me, card.Name.split(" (")[0]))
         card.delete()
         return
-    # Shadow Labyrinth's Trap Deck card is a table marker too: Del removes it
-    # instead of dropping it in a player's discard pile.
-    # Origine : Merlin - jetons hors des piles (2026-12-18).
-    if card.Type == "trap_deck":
-        notify("{} removes the Trap Deck card.".format(me))
+    # Shadow Labyrinth's Trap Deck card and Red Skull's Side Deck card are table
+    # markers too: Del removes them instead of dropping them in a player's
+    # discard pile.
+    # Origine : Merlin - jetons hors des piles (2026-12-18, 2026-12-20).
+    if card.Type in ("trap_deck", "side_deck"):
+        notify("{} removes the {} card.".format(me, card.Name))
         card.delete()
         return
     card.controller = me
@@ -2358,7 +2406,7 @@ def tokensNeverInPiles(args):
             continue
         if dest == removedFromGameDeck():
             continue
-        if isSpecialToken([card]) or card.Type in ("trap_deck", "position_token"):
+        if isSpecialToken([card]) or card.Type in ("trap_deck", "side_deck", "position_token"):
             notify("{} removes {} (a token never goes into a pile).".format(me, card.Name.split(" (")[0]))
             card.delete()
 

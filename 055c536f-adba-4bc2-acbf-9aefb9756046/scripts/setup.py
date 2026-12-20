@@ -179,6 +179,10 @@ def scenarioSetup(group=table, x = 0, y = 0):
         # If we loaded the encounter deck - add the first villain and main scheme cards to the table
         mainSchemeCards[0].moveToTable(tableLocations['mainScheme'][0], tableLocations['mainScheme'][1])
         villainCards[0].moveToTable(villainX(1, 0), tableLocations['villain'][1])
+        # Side Deck card under the main scheme: double-click it to put the top
+        # card of the side-scheme deck into play (see revealSideScheme, actions.py).
+        # Origine : Merlin - deck des manigances annexes de Red Skull (2026-12-20).
+        table.create(sideDeckCardId, tableLocations['mainScheme'][0], tableLocations['mainScheme'][1] + 68, 1, True)
 
     elif vName == 'Tower Defense':
         vCardsProxima = villainCards[0:2]
