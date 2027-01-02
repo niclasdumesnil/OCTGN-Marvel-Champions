@@ -439,6 +439,24 @@
             <!-- Discards from the top until a minion is discarded (many encounter cards ask for it).
                  Origine : Merlin - menu de la pile Encounter, 2026-12-18. -->
             <groupaction menu="Discard Until a Minion" shortcut="CTRL+M" execute="discardUntilMinion" />
+            <!-- Same, until a side scheme is discarded.
+                 Origine : Merlin - menu de la pile Encounter (2027-01-02). -->
+            <groupaction menu="Discard Until a Side Scheme" shortcut="CTRL+SHIFT+M" execute="discardUntilSideScheme" />
+            <!-- Discards a given number of cards from the top of the deck: Ctrl+1 to Ctrl+9
+                 with the mouse over the pile, or Ctrl+Del to type the number.
+                 Origine : Merlin - menu de la pile Encounter (2027-01-02). -->
+            <groupactions menu="Discard From the Top">
+                <groupaction menu="Discard X Cards..." shortcut="ctrl+del" execute="discardFromTop" />
+                <groupaction menu="Discard 1 Card" shortcut="ctrl+1" execute="discardTop1" />
+                <groupaction menu="Discard 2 Cards" shortcut="ctrl+2" execute="discardTop2" />
+                <groupaction menu="Discard 3 Cards" shortcut="ctrl+3" execute="discardTop3" />
+                <groupaction menu="Discard 4 Cards" shortcut="ctrl+4" execute="discardTop4" />
+                <groupaction menu="Discard 5 Cards" shortcut="ctrl+5" execute="discardTop5" />
+                <groupaction menu="Discard 6 Cards" shortcut="ctrl+6" execute="discardTop6" />
+                <groupaction menu="Discard 7 Cards" shortcut="ctrl+7" execute="discardTop7" />
+                <groupaction menu="Discard 8 Cards" shortcut="ctrl+8" execute="discardTop8" />
+                <groupaction menu="Discard 9 Cards" shortcut="ctrl+9" execute="discardTop9" />
+            </groupactions>
         </group>
         <group name="Encounter Discard" visibility="all" icon="symbols/dead.png" collapsed="False">
             <groupaction menu="View Pile" default="True" execute="viewGroup" />
