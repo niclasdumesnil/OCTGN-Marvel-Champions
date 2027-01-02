@@ -284,23 +284,21 @@
       "id": "guardians-flarking-galaxy",
       "joueurs": "1+",
       "fr": {
-        "titre": "Guardians of The Flarking Galaxy : The Magus et Nova Prime",
-        "pourquoi": "Dernier scénario et héros du pack à vérifier en jeu : The Gardener, Warbringer, High Evolutionary et Escape the Church sont validés.",
+        "titre": "Guardians of The Flarking Galaxy : Nova Prime",
+        "pourquoi": "Dernier élément du pack à vérifier en jeu : les cinq scénarios sont validés.",
         "etapes": [
-          "« Load FanMade Villain » → The Magus.",
           "« Load FanMade Hero Deck » → Nova Prime."
         ],
-        "attendu": "The Magus : 4 modulaires à choisir, les 4 recommandés proposés ; Cathedral en jeu à côté de la manigance avec sa menace, le Milano en jeu, 2 cartes par joueur dans la défausse rencontre. Nova Prime : Nova Helmet en jeu, némésis chargée.",
+        "attendu": "Nova Prime : Nova Helmet en jeu, némésis chargée.",
         "signaler_si": "Un nombre de cartes différent, une carte dans la mauvaise pile, ou une image manquante."
       },
       "en": {
-        "titre": "Guardians of The Flarking Galaxy: The Magus and Nova Prime",
-        "pourquoi": "Last scenario and hero of the pack left to check in game: The Gardener, Warbringer, High Evolutionary and Escape the Church are validated.",
+        "titre": "Guardians of The Flarking Galaxy: Nova Prime",
+        "pourquoi": "Last part of the pack left to check in game: the five scenarios are validated.",
         "etapes": [
-          "\"Load FanMade Villain\" → The Magus.",
           "\"Load FanMade Hero Deck\" → Nova Prime."
         ],
-        "attendu": "The Magus: 4 modulars to choose, the 4 recommended ones offered; Cathedral in play beside the main scheme with its threat, the Milano in play, 2 cards per player in the encounter discard pile. Nova Prime: Nova Helmet in play, nemesis loaded.",
+        "attendu": "Nova Prime: Nova Helmet in play, nemesis loaded.",
         "signaler_si": "A different number of cards, a card in the wrong pile, or a missing image."
       }
     },
