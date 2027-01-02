@@ -319,27 +319,6 @@ def dealFacedownEncounter(x = None, who = None, source = "Warbringer"):
     notify("{}: {} is dealt a facedown encounter card.".format(source, who))
 
 
-def vaultNemesisMinion():
-    """
-    The Vault: puts this player's nemesis minion beneath The Vault (main scheme
-    1A, Setup: "place the top 4 villain cards and each player's nemesis
-    ([unique]) minion beneath it facedown"), that is in the shared Special
-    pile. Only the unique minion goes there: some nemesis sets hold others
-    (Elektra's Hand ninjas). Runs on each player's own client, the only one
-    allowed to move cards out of its Nemesis pile; called through remoteCall()
-    from startGame(), once every hero is loaded.
-    Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11, 2026-12-20.
-    """
-    mute()
-    minions = filter(lambda c: c.Type == "minion" and c.Unique == "True", me.piles["Nemesis"])
-    if len(minions) == 0:
-        notify("The Vault: {} has no unique nemesis minion to place beneath The Vault.".format(me))
-        return
-    for c in minions:
-        c.moveTo(specialDeck())
-    notify("{} places their nemesis minion beneath The Vault (Special pile).".format(me))
-
-
 def vaultFirstVillain():
     """
     The Vault, main scheme 1B, When Revealed: "Reveal the top card of the
@@ -1417,9 +1396,9 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
     # defeated unique minion there, and the players lose when no villain is left
     # beneath it. These cards are kept in the shared Special pile, which nobody
     # sees: double-click The Vault to reveal a random villain or minion from it
-    # (vaultRevealBeneath()). Nemesis minions sit in each player's own Nemesis pile, which the
-    # host does not control: each player's client moves its own when the game
-    # starts (vaultNemesisMinion(), called from startGame() in actions.py).
+    # (vaultRevealBeneath()). Nemesis minions are left to the players, who move
+    # their own from their Nemesis pile to the Special pile: the message below
+    # reminds them (Merlin, 2027-01-02, no longer automatic).
     # Everything is on the top row, see vaultBoard: one labelled slot per
     # villain, by activation order, is filled as villains are revealed - see
     # vaultVillainSlot().
@@ -1443,7 +1422,7 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
         if len(inspection) > 0:
             inspection[0].moveTo(sideDeck())
         refreshVaultCounters()
-        notify("The Vault: four villains placed beneath The Vault (Special pile). Nemesis minions join them when the game starts.")
+        notify("The Vault: four villains placed beneath The Vault (Special pile). Each player now moves their unique nemesis minion there, from their Nemesis pile.")
     # Titannus (by Kajislav): a villain made of several pieces, in the spirit of
     # Fin Fang Foom above. Main scheme 1A, Setup: "Put the Titannus's Body
     # environment into play and attach each Body Part attachment to it, Intact
