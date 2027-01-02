@@ -18,6 +18,6 @@ def marker(letter, colour):
 
 if __name__ == '__main__':
     out = os.path.join(HERE, 'vault_labels')
-    marker('V', (74, 140, 52)).save(os.path.join(out, 'marker_V.png'))
+    marker('V', (122, 52, 168)).save(os.path.join(out, 'marker_V.png'))
     marker('M', (226, 110, 20)).save(os.path.join(out, 'marker_M.png'))
     print('ok')
