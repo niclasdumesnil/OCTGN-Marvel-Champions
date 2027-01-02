@@ -331,11 +331,9 @@ def vaultNemesisMinion():
     Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11, 2026-12-20.
     """
     mute()
-    minions = filter(lambda c: c.Type == "minion", me.piles["Nemesis"])
-    uniques = filter(lambda c: c.Unique == "True", minions)
-    if len(uniques) > 0:
-        minions = uniques
+    minions = filter(lambda c: c.Type == "minion" and c.Unique == "True", me.piles["Nemesis"])
     if len(minions) == 0:
+        notify("The Vault: {} has no unique nemesis minion to place beneath The Vault.".format(me))
         return
     for c in minions:
         c.moveTo(specialDeck())
@@ -411,20 +409,6 @@ def vaultVillainDefeated(card):
         return
     notify("{} is defeated and goes to the Villain Discard pile.".format(card))
     card.moveTo(shared.piles['Villain Discard'])
-
-
-def vaultGoesBeneath(card):
-    """
-    The Vault: is this defeated minion placed beneath The Vault ("After a unique
-    minion is defeated, place it beneath The Vault facedown")? Some nemesis sets
-    do not say which minion is unique: theirs count, as in vaultNemesisMinion().
-    Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
-    """
-    if card.Type != "minion":
-        return False
-    if card.Unique == "True":
-        return True
-    return card.Owner.endswith("_nemesis") and len(queryCard({"Type":"minion", "Owner":card.Owner, "Unique":"True"}, True)) == 0
 
 
 def vaultRevealBeneath(card, kind = None, who = None):

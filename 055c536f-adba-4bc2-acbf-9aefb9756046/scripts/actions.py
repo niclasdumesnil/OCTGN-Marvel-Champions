@@ -1815,7 +1815,7 @@ def discard(card, x = 0, y = 0):
     # The Vault: "After a unique minion is defeated, place it beneath The Vault
     # facedown" - the shared Special pile, see vaultRevealBeneath() in setup.py.
     # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
-    elif getGlobalVariable("villainSetup") == "The Vault" and vaultGoesBeneath(card):
+    elif getGlobalVariable("villainSetup") == "The Vault" and card.Type == "minion" and card.Unique == "True":
         notify("{} places {} beneath The Vault (Special pile).".format(me, card))
         card.moveTo(specialDeck())
     elif isEncounter([card]):
