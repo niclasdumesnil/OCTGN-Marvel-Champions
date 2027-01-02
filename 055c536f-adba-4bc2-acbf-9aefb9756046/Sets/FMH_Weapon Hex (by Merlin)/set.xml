@@ -196,6 +196,7 @@ Weapon Hex gets +2 ATK and her basic attacks gain piercing.</property>
       <property name="Position" value="19" />
       <property name="Owner" value="fm_weapon_hex_Merlin_nemesis" />
       <property name="Type" value="minion" />
+      <property name="Unique" value="True" />
       <property name="HP" value="5" />
       <property name="Attribute" value="[[Demon. Elite.]]" />
       <property name="Text">Quickstrike.

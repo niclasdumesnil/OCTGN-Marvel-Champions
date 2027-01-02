@@ -212,6 +212,7 @@ Discard K'un Lun. If K'un Lun was not discarded this way, this card gains surge.
       <property name="Position" value="19" />
       <property name="Owner" value="fm_iron_fist_Merlin_nemesis" />
       <property name="Type" value="minion" />
+      <property name="Unique" value="True" />
       <property name="HP" value="3" />
       <property name="Attribute" value="[[K’Un Lun]]" />
       <property name="Text">You cannot attack other enemies while engaged with Steel Serpent.

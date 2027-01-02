@@ -183,6 +183,7 @@ Discard 1 [[skill ]]upgrade you control. If no upgrade was discarded this way, t
       <property name="Position" value="19" />
       <property name="Owner" value="fm_destiny_Merlin_nemesis" />
       <property name="Type" value="minion" />
+      <property name="Unique" value="True" />
       <property name="HP" value="5" />
       <property name="Attribute" value="[[Elite. Genius.]]" />
       <property name="Text">Incite 2. Villainous.<b>

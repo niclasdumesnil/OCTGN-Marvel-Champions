@@ -220,6 +220,7 @@ Exhaust each [[space knight ]]character you control. Discard this obligation.</p
       <property name="Position" value="22" />
       <property name="Owner" value="fm_rom_Alias_&amp;_Merlin_nemesis" />
       <property name="Type" value="minion" />
+      <property name="Unique" value="True" />
       <property name="HP" value="5" />
       <property name="Attribute" value="[[Elite. Mystic. Polymorph.]]" />
       <property name="Text"><b>When Revealed</b>: Find Starshine and put her out of play.

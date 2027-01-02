@@ -1400,6 +1400,7 @@
       <property name="Quantity" value="1"/>
       <property name="Faction" value="encounter"/>
       <property name="Type" value="minion"/>
+      <property name="Unique" value="True" />
       <property name="Owner" value="vulture_by_nugget"/>
       <property name="Attack" value="3"/>
       <property name="Scheme" value="1"/>
@@ -1413,6 +1414,7 @@
       <property name="Quantity" value="1"/>
       <property name="Faction" value="encounter"/>
       <property name="Type" value="minion"/>
+      <property name="Unique" value="True" />
       <property name="Owner" value="vulture_by_nugget"/>
       <property name="Attack" value="1"/>
       <property name="Scheme" value="1"/>
@@ -1426,6 +1428,7 @@
       <property name="Quantity" value="1"/>
       <property name="Faction" value="encounter"/>
       <property name="Type" value="minion"/>
+      <property name="Unique" value="True" />
       <property name="Owner" value="vulture_by_nugget"/>
       <property name="Attack" value="2"/>
       <property name="Scheme" value="1"/>

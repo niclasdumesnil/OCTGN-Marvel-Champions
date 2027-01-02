@@ -197,6 +197,7 @@ Hero Response</b>: After you resolve your hero's <i>Acceleration</i> ability, ex
       <property name="Position" value="19" />
       <property name="Owner" value="fm_spider-man_Rainy_nemesis" />
       <property name="Type" value="minion" />
+      <property name="Unique" value="True" />
       <property name="HP" value="4" />
       <property name="Attribute" value="[[Android.]]" />
       <property name="Text">Quickstrike. Retaliate 1.<b>

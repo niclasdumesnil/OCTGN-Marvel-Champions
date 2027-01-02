@@ -259,6 +259,7 @@ Discard Destiny. If no card was discarded this way, this card gains surge. Disca
       <property name="Position" value="22" />
       <property name="Owner" value="fm_mystique_Merlin_nemesis" />
       <property name="Type" value="minion" />
+      <property name="Unique" value="True" />
       <property name="HP" value="5" />
       <property name="Attribute" value="[[Elite. Genius.]]" />
       <property name="Text">Incite 2. Villainous.<b>

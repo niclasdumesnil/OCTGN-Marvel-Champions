@@ -179,6 +179,7 @@ Enemies cannot be confused.
       <property name="Position" value="19" />
       <property name="Owner" value="fm_mantis_BLUEHG_nemesis" />
       <property name="Type" value="minion" />
+      <property name="Unique" value="True" />
       <property name="HP" value="4" />
       <property name="Attribute" value="[[Cotati. Elite.]]" />
       <property name="Text">Quickstrike. Stalwart. 
@@ -191,6 +192,7 @@ Enemies cannot be confused.
       <property name="Position" value="20" />
       <property name="Owner" value="fm_mantis_BLUEHG_nemesis" />
       <property name="Type" value="minion" />
+      <property name="Unique" value="True" />
       <property name="HP" value="4" />
       <property name="Attribute" value="[[Criminal. Elite.]]" />
       <property name="Text">Stalwart. Toughness.

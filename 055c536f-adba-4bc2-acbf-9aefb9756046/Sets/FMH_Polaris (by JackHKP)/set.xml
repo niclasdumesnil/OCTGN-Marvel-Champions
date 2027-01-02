@@ -198,6 +198,7 @@ Forced Interrupt</b>: When the attached enemy would activate, discard this card 
       <property name="Position" value="19" />
       <property name="Owner" value="fm_polaris_JackHKP_nemesis" />
       <property name="Type" value="minion" />
+      <property name="Unique" value="True" />
       <property name="HP" value="5" />
       <property name="Attribute" value="[[Elite. Mutant.]]" />
       <property name="Text"><b>Forced Response</b>: After a [[magnetic]] event or treachery has been resolved, attach it facedown under here.

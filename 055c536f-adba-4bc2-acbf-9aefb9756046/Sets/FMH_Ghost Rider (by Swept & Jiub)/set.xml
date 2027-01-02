@@ -200,6 +200,7 @@ Characters other than Ghost Rider cannot remove threat from War In Heaven.
       <property name="Position" value="19" />
       <property name="Owner" value="fm_ghost_rider_Swept_&amp;_Jiub_nemesis" />
       <property name="Type" value="minion" />
+      <property name="Unique" value="True" />
       <property name="HP" value="6" />
       <property name="Attribute" value="[[Infernal. King.]]" />
       <property name="Text">Incite 1. Villainous.</property>
