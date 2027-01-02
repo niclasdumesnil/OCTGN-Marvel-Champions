@@ -49,9 +49,54 @@
 			<alternate name="REC Token (8)" size="StatToken" type="i"><property name="Type" value="stat_token" /></alternate>
 			<alternate name="REC Token (9)" size="StatToken" type="j"><property name="Type" value="stat_token" /></alternate>
 		</card>
-		<!-- RTL (Retaliate / Riposte) token, 0-10: Nightcrawler silhouette, value on it.
-		     Own type retaliate_token so the arrows go up to 10 (stat tokens stop at 9).
-		     Origine : Merlin - jeton Riposte (2026-12-18). -->
+		<card id="d3fbea46-7db1-4fc5-98da-acbe91fe7a36" name="SCH Token (0)" size="StatToken">
+			<property name="Type" value="stat_token" />
+			<alternate name="SCH Token (1)" size="StatToken" type="b"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="SCH Token (2)" size="StatToken" type="c"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="SCH Token (3)" size="StatToken" type="d"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="SCH Token (4)" size="StatToken" type="e"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="SCH Token (5)" size="StatToken" type="f"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="SCH Token (6)" size="StatToken" type="g"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="SCH Token (7)" size="StatToken" type="h"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="SCH Token (8)" size="StatToken" type="i"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="SCH Token (9)" size="StatToken" type="j"><property name="Type" value="stat_token" /></alternate>
+		</card>
+		<card id="04f4df73-bf5a-49e3-9dc8-5c07c6e4784d" name="BUF Token (0)" size="StatToken">
+			<property name="Type" value="stat_token" />
+			<alternate name="BUF Token (1)" size="StatToken" type="b"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (2)" size="StatToken" type="c"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (3)" size="StatToken" type="d"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (4)" size="StatToken" type="e"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (5)" size="StatToken" type="f"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (6)" size="StatToken" type="g"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (7)" size="StatToken" type="h"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (8)" size="StatToken" type="i"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (9)" size="StatToken" type="j"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (-1)" size="StatToken" type="m1"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (-2)" size="StatToken" type="m2"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (-3)" size="StatToken" type="m3"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (-4)" size="StatToken" type="m4"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (-5)" size="StatToken" type="m5"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (-6)" size="StatToken" type="m6"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (-7)" size="StatToken" type="m7"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (-8)" size="StatToken" type="m8"><property name="Type" value="stat_token" /></alternate>
+			<alternate name="BUF Token (-9)" size="StatToken" type="m9"><property name="Type" value="stat_token" /></alternate>
+		</card>
+		<card id="a9333145-1e83-4cc3-a94a-0bfc3c9915e9" name="Side Schemes in Victory (0)" size="StatToken">
+			<property name="Type" value="victory_counter" />
+			<alternate name="Side Schemes in Victory (1)" size="StatToken" type="b"><property name="Type" value="victory_counter" /></alternate>
+			<alternate name="Side Schemes in Victory (2)" size="StatToken" type="c"><property name="Type" value="victory_counter" /></alternate>
+			<alternate name="Side Schemes in Victory (3)" size="StatToken" type="d"><property name="Type" value="victory_counter" /></alternate>
+			<alternate name="Side Schemes in Victory (4)" size="StatToken" type="e"><property name="Type" value="victory_counter" /></alternate>
+			<alternate name="Side Schemes in Victory (5)" size="StatToken" type="f"><property name="Type" value="victory_counter" /></alternate>
+			<alternate name="Side Schemes in Victory (6)" size="StatToken" type="g"><property name="Type" value="victory_counter" /></alternate>
+			<alternate name="Side Schemes in Victory (7)" size="StatToken" type="h"><property name="Type" value="victory_counter" /></alternate>
+			<alternate name="Side Schemes in Victory (8)" size="StatToken" type="i"><property name="Type" value="victory_counter" /></alternate>
+			<alternate name="Side Schemes in Victory (9)" size="StatToken" type="j"><property name="Type" value="victory_counter" /></alternate>
+			<alternate name="Side Schemes in Victory (9+)" size="StatToken" type="k"><property name="Type" value="victory_counter" /></alternate>
+		</card>
+		<!-- CHI hero token (Iron Fist), 0-10, own type chi_token so the arrows go up to 10
+		     (stat tokens stop at 9). Origine : Merlin - jetons de heros, Iron Fist (2026-12-18). -->
 		<card id="7f3a9c21-5e8b-4d2a-b6c4-1e9d0a2f6c33" name="CHI Token (0)" size="StatToken">
 			<property name="Type" value="chi_token" />
 			<alternate name="CHI Token (1)" size="StatToken" type="b"><property name="Type" value="chi_token" /></alternate>
@@ -64,6 +109,20 @@
 			<alternate name="CHI Token (8)" size="StatToken" type="i"><property name="Type" value="chi_token" /></alternate>
 			<alternate name="CHI Token (9)" size="StatToken" type="j"><property name="Type" value="chi_token" /></alternate>
 			<alternate name="CHI Token (10)" size="StatToken" type="k"><property name="Type" value="chi_token" /></alternate>
+		</card>
+		<!-- RTL (Retaliate) token, 0-10, own type retaliate_token so the arrows go up to 10. Origine : Merlin - jeton Riposte (2026-12-18). -->
+		<card id="044171b2-fb85-447f-ba15-40627d745780" name="RTL Token (0)" size="StatToken">
+			<property name="Type" value="retaliate_token" />
+			<alternate name="RTL Token (1)" size="StatToken" type="b"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (2)" size="StatToken" type="c"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (3)" size="StatToken" type="d"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (4)" size="StatToken" type="e"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (5)" size="StatToken" type="f"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (6)" size="StatToken" type="g"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (7)" size="StatToken" type="h"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (8)" size="StatToken" type="i"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (9)" size="StatToken" type="j"><property name="Type" value="retaliate_token" /></alternate>
+			<alternate name="RTL Token (10)" size="StatToken" type="k"><property name="Type" value="retaliate_token" /></alternate>
 		</card>
 		<!-- VEN hero token (Drax), 0-3. Origine : Merlin - jetons de heros, Drax (2026-12-19). -->
 		<card id="3b8e1d47-2c6a-4f9e-8d15-6a0c7e2b9f41" name="VEN Token (0)" size="StatToken">
@@ -217,65 +276,6 @@
 			<alternate name="PROG Token (98)" size="StatToken" type="98"><property name="Type" value="progress_token" /></alternate>
 			<alternate name="PROG Token (99)" size="StatToken" type="99"><property name="Type" value="progress_token" /></alternate>
 		</card>
-		<card id="044171b2-fb85-447f-ba15-40627d745780" name="RTL Token (0)" size="StatToken">
-			<property name="Type" value="retaliate_token" />
-			<alternate name="RTL Token (1)" size="StatToken" type="b"><property name="Type" value="retaliate_token" /></alternate>
-			<alternate name="RTL Token (2)" size="StatToken" type="c"><property name="Type" value="retaliate_token" /></alternate>
-			<alternate name="RTL Token (3)" size="StatToken" type="d"><property name="Type" value="retaliate_token" /></alternate>
-			<alternate name="RTL Token (4)" size="StatToken" type="e"><property name="Type" value="retaliate_token" /></alternate>
-			<alternate name="RTL Token (5)" size="StatToken" type="f"><property name="Type" value="retaliate_token" /></alternate>
-			<alternate name="RTL Token (6)" size="StatToken" type="g"><property name="Type" value="retaliate_token" /></alternate>
-			<alternate name="RTL Token (7)" size="StatToken" type="h"><property name="Type" value="retaliate_token" /></alternate>
-			<alternate name="RTL Token (8)" size="StatToken" type="i"><property name="Type" value="retaliate_token" /></alternate>
-			<alternate name="RTL Token (9)" size="StatToken" type="j"><property name="Type" value="retaliate_token" /></alternate>
-			<alternate name="RTL Token (10)" size="StatToken" type="k"><property name="Type" value="retaliate_token" /></alternate>
-		</card>
-		<card id="d3fbea46-7db1-4fc5-98da-acbe91fe7a36" name="SCH Token (0)" size="StatToken">
-			<property name="Type" value="stat_token" />
-			<alternate name="SCH Token (1)" size="StatToken" type="b"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="SCH Token (2)" size="StatToken" type="c"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="SCH Token (3)" size="StatToken" type="d"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="SCH Token (4)" size="StatToken" type="e"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="SCH Token (5)" size="StatToken" type="f"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="SCH Token (6)" size="StatToken" type="g"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="SCH Token (7)" size="StatToken" type="h"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="SCH Token (8)" size="StatToken" type="i"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="SCH Token (9)" size="StatToken" type="j"><property name="Type" value="stat_token" /></alternate>
-		</card>
-		<card id="04f4df73-bf5a-49e3-9dc8-5c07c6e4784d" name="BUF Token (0)" size="StatToken">
-			<property name="Type" value="stat_token" />
-			<alternate name="BUF Token (1)" size="StatToken" type="b"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (2)" size="StatToken" type="c"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (3)" size="StatToken" type="d"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (4)" size="StatToken" type="e"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (5)" size="StatToken" type="f"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (6)" size="StatToken" type="g"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (7)" size="StatToken" type="h"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (8)" size="StatToken" type="i"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (9)" size="StatToken" type="j"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (-1)" size="StatToken" type="m1"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (-2)" size="StatToken" type="m2"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (-3)" size="StatToken" type="m3"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (-4)" size="StatToken" type="m4"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (-5)" size="StatToken" type="m5"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (-6)" size="StatToken" type="m6"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (-7)" size="StatToken" type="m7"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (-8)" size="StatToken" type="m8"><property name="Type" value="stat_token" /></alternate>
-			<alternate name="BUF Token (-9)" size="StatToken" type="m9"><property name="Type" value="stat_token" /></alternate>
-		</card>
-		<card id="a9333145-1e83-4cc3-a94a-0bfc3c9915e9" name="Side Schemes in Victory (0)" size="StatToken">
-			<property name="Type" value="victory_counter" />
-			<alternate name="Side Schemes in Victory (1)" size="StatToken" type="b"><property name="Type" value="victory_counter" /></alternate>
-			<alternate name="Side Schemes in Victory (2)" size="StatToken" type="c"><property name="Type" value="victory_counter" /></alternate>
-			<alternate name="Side Schemes in Victory (3)" size="StatToken" type="d"><property name="Type" value="victory_counter" /></alternate>
-			<alternate name="Side Schemes in Victory (4)" size="StatToken" type="e"><property name="Type" value="victory_counter" /></alternate>
-			<alternate name="Side Schemes in Victory (5)" size="StatToken" type="f"><property name="Type" value="victory_counter" /></alternate>
-			<alternate name="Side Schemes in Victory (6)" size="StatToken" type="g"><property name="Type" value="victory_counter" /></alternate>
-			<alternate name="Side Schemes in Victory (7)" size="StatToken" type="h"><property name="Type" value="victory_counter" /></alternate>
-			<alternate name="Side Schemes in Victory (8)" size="StatToken" type="i"><property name="Type" value="victory_counter" /></alternate>
-			<alternate name="Side Schemes in Victory (9)" size="StatToken" type="j"><property name="Type" value="victory_counter" /></alternate>
-			<alternate name="Side Schemes in Victory (9+)" size="StatToken" type="k"><property name="Type" value="victory_counter" /></alternate>
-		</card>
 		<card id="4f2a322f-0d3a-4315-ad65-e046b9805e47" name="Action Clock (0)" size="StatToken">
 			<property name="Type" value="clock_token" />
 			<alternate name="Action Clock (1)" size="StatToken" type="1"><property name="Type" value="clock_token" /></alternate>
@@ -359,18 +359,21 @@
 			<alternate name="Wild Resource (4)" size="StatToken" type="e"><property name="Type" value="resource_token" /></alternate>
 			<alternate name="Wild Resource (5)" size="StatToken" type="f"><property name="Type" value="resource_token" /></alternate>
 		</card>
+		<!-- Trap Deck card (Shadow Labyrinth). Origine : Merlin - deck Piege (2026-12-18). -->
+		<card id="5c1e7a2b-3d4f-4b8e-9a61-7d2f0c3e8b45" name="Trap Deck" size="TrapDeckCard">
+			<property name="Type" value="trap_deck" />
+		</card>
+		<!-- Side Deck card (Red Skull). Origine : Merlin - deck des manigances annexes (2026-12-20). -->
+		<card id="a3f0d6c4-71be-4e25-8c9d-2b64e5f17a90" name="Side Deck" size="TrapDeckCard">
+			<property name="Type" value="side_deck" />
+		</card>
 		<card id="6050d7ae-ca3c-4123-94d0-18842b3ea146" name="Position Token (P1)" size="StatToken">
 			<property name="Type" value="position_token" />
 			<alternate name="Position Token (P2)" size="StatToken" type="b"><property name="Type" value="position_token" /></alternate>
 			<alternate name="Position Token (P3)" size="StatToken" type="c"><property name="Type" value="position_token" /></alternate>
 			<alternate name="Position Token (P4)" size="StatToken" type="d"><property name="Type" value="position_token" /></alternate>
 		</card>
-		<card id="5c1e7a2b-3d4f-4b8e-9a61-7d2f0c3e8b45" name="Trap Deck" size="TrapDeckCard">
-			<property name="Type" value="trap_deck" />
-		</card>
-		<card id="a3f0d6c4-71be-4e25-8c9d-2b64e5f17a90" name="Side Deck" size="TrapDeckCard">
-			<property name="Type" value="side_deck" />
-		</card>
+		<!-- Groot Deck card (The Gardener). Origine : Merlin - deck GROOT (2026-12-20). -->
 		<card id="c82b5e19-6d07-4f3a-a1c4-95e7d3f0b268" name="Groot Deck" size="TrapDeckCard">
 			<property name="Type" value="groot_deck" />
 		</card>

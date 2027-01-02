@@ -66,7 +66,7 @@ def revealFanmadeCardOnSetup(cName, cNumber, cOwner, posX, posY, isAttachment=Fa
 # The Vault (by Kajislav): table layout, top-left corners, above the heroes row.
 # Top row, left to right: the environment of the Standard set (Pursued by the
 # Past, see loadDifficulty() in loadVillain.py), The Vault, the side schemes
-# counter (spawnVictoryCounter()), one slot per villain, the main scheme. Slot N
+# counter if any (table menu), one slot per villain, the main scheme. Slot N
 # = Activation Order N (Batroc 1 ... Venom 8), with a label under it: villains
 # come and go, the label tells the players to keep the slot free. Row below: the
 # minions revealed from beneath The Vault. The cards beneath it are in the
@@ -1362,38 +1362,8 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
                 if idx < len(seats):
                     token.alternate = seats[idx]
                 if p != me:
-                    # card.controller, not card.setController(): that method is gone from
-                    # OCTGN's script API 3.1.0.2 and raised an AttributeError with 2+ players.
-                    # Origine : Merlin - carte donnee a un autre joueur (2026-12-20).
                     token.controller = p
         notify("The Big Apple: players start in Midtown. Each player reveals a card from the Leads deck (Side pile).")
-
-    # Titannus (by Kajislav): a villain made of several pieces, in the spirit of
-    # Fin Fang Foom above. Main scheme 1A, Setup: "Put the Titannus's Body
-    # environment into play and attach each Body Part attachment to it, Intact
-    # side faceup." The five Body Parts (Head, two Arms, two Legs) each take
-    # damage and regeneration counters of their own (insert: Titannus's Body), so
-    # none of them is stacked: they draw the giant's silhouette around the Body,
-    # as on the scenario's board - Head on top; Arm, Body, Arm; the two Legs
-    # below, half a card in. Laid out left of the villain, above the heroes row.
-    # Intact is their default face.
-    # Origine : Merlin - scenario Titannus (Kajislav), 2026-10-11.
-    elif vName == 'Titannus':
-        mainSchemeCards = sorted(filter(lambda card: card.Type == "main_scheme", mainSchemeDeck()), key=lambda c: c.Stage)
-        mainSchemeCards[0].moveToTable(tableLocations['mainScheme'][0], tableLocations['mainScheme'][1])
-        villainCards[0].moveToTable(villainX(1, 0), tableLocations['villain'][1])
-        colW = 67
-        rowH = 92
-        bodyX = -260
-        topY = -248
-        revealFanmadeCardOnSetup("Titannus's Body", "209106", "titannus_by_kajislav", bodyX, topY + rowH)
-        # CardNumber order: Head 209107a, Arms 209108a/209109a, Legs 209110a/209111a.
-        slots = [(bodyX, topY),
-                 (bodyX - colW, topY + rowH), (bodyX + colW, topY + rowH),
-                 (bodyX - colW / 2, topY + 2 * rowH), (bodyX + colW / 2, topY + 2 * rowH)]
-        bodyParts = sorted(filter(lambda c: c.Type == "attachment" and c.Owner == "titannus_by_kajislav" and "Body Part" in c.Attribute, encounterDeck()), key=lambda c: c.CardNumber)
-        for idx, c in enumerate(bodyParts[:5]):
-            c.moveToTable(slots[idx][0], slots[idx][1])
 
     # Punishment (MC/DC 2026, The City Never Sleeps): two villains on the table,
     # Punisher and the chosen Underling. Main scheme 1A, Setup: "Find Target Lock
@@ -1474,6 +1444,32 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
             inspection[0].moveTo(sideDeck())
         refreshVaultCounters()
         notify("The Vault: four villains placed beneath The Vault (Special pile). Nemesis minions join them when the game starts.")
+    # Titannus (by Kajislav): a villain made of several pieces, in the spirit of
+    # Fin Fang Foom above. Main scheme 1A, Setup: "Put the Titannus's Body
+    # environment into play and attach each Body Part attachment to it, Intact
+    # side faceup." The five Body Parts (Head, two Arms, two Legs) each take
+    # damage and regeneration counters of their own (insert: Titannus's Body), so
+    # none of them is stacked: they draw the giant's silhouette around the Body,
+    # as on the scenario's board - Head on top; Arm, Body, Arm; the two Legs
+    # below, half a card in. Laid out left of the villain, above the heroes row.
+    # Intact is their default face.
+    # Origine : Merlin - scenario Titannus (Kajislav), 2026-10-11.
+    elif vName == 'Titannus':
+        mainSchemeCards = sorted(filter(lambda card: card.Type == "main_scheme", mainSchemeDeck()), key=lambda c: c.Stage)
+        mainSchemeCards[0].moveToTable(tableLocations['mainScheme'][0], tableLocations['mainScheme'][1])
+        villainCards[0].moveToTable(villainX(1, 0), tableLocations['villain'][1])
+        colW = 67
+        rowH = 92
+        bodyX = -260
+        topY = -248
+        revealFanmadeCardOnSetup("Titannus's Body", "209106", "titannus_by_kajislav", bodyX, topY + rowH)
+        # CardNumber order: Head 209107a, Arms 209108a/209109a, Legs 209110a/209111a.
+        slots = [(bodyX, topY),
+                 (bodyX - colW, topY + rowH), (bodyX + colW, topY + rowH),
+                 (bodyX - colW / 2, topY + 2 * rowH), (bodyX + colW / 2, topY + 2 * rowH)]
+        bodyParts = sorted(filter(lambda c: c.Type == "attachment" and c.Owner == "titannus_by_kajislav" and "Body Part" in c.Attribute, encounterDeck()), key=lambda c: c.CardNumber)
+        for idx, c in enumerate(bodyParts[:5]):
+            c.moveToTable(slots[idx][0], slots[idx][1])
 
     else:
         # If we loaded the encounter deck - add the first villain and main scheme cards to the table
@@ -2064,6 +2060,25 @@ def nextVillainStageSetup(vName = None):
         else:
             notify("{} is defeated on side B: the players win the game!".format(villain.Name))
 
+    # Shadow Labyrinth: no villain stage here. Whisper in the Dark brings the
+    # chosen villain as a minion: "When Defeated: Set this minion aside." Once
+    # Shifting Corridors is gone (stage 2A), defeating the villain wins the game.
+    elif vName == 'Shadow Labyrinth':
+        protege = filter(lambda card: card.Type == "villain" and card.Owner == 'dark_protege', table)
+        corridors = filter(lambda card: card.CardNumber == "65037", table)
+        if len(protege) > 0 and len(corridors) > 0:
+            for m in [HealthMarker, DamageMarker, ToughMarker, StunnedMarker, ConfusedMarker, AllPurposeMarker]:
+                protege[0].markers[m] = 0
+            protege[0].alternate = ""
+            notify("{} is defeated as a minion and set aside (Side pile).".format(protege[0].Name))
+            protege[0].moveTo(sideDeck())
+            for c in filter(lambda card: card.CardNumber == "65040", table):
+                c.moveTo(specialDeckDiscard())
+        elif len(protege) > 0:
+            notify("{} is defeated: the players win the game!".format(protege[0].Name))
+        else:
+            whisper("Shifting Corridors cannot be defeated. Use \"Next Scheme\" when the last threat is removed from stage 1B.")
+
     else:
         for c in table:
             if isVillain([c]):
@@ -2174,9 +2189,10 @@ def darkProtegeSetup(villainCards):
     then shuffle each card linked to that villain into the encounter deck."
     The six villains come in the Villain pile, their 10 linked cards in the
     encounter deck (each names three villains, 5 per villain). Keeps the
-    chosen villain's linked cards there and removes the other villains and
+    chosen villain's linked cards there and removes the other
     linked cards from the game. Returns the chosen villain card, still in
-    the Villain pile: the caller decides where it goes.
+    the Villain pile: the caller decides where it goes. The five others stay
+    in that pile: loadVillain() reads it to know that a scenario is loaded.
     Origine : Merlin - Dark Protege (Shadowland), 2026-12-18.
     """
     protegeCards = filter(lambda c: c.Owner == 'dark_protege', villainCards)
@@ -2184,9 +2200,6 @@ def darkProtegeSetup(villainCards):
         notify("Dark Protege villains not found in the Villain pile!")
         return None
     chosen = protegeCards[rnd(0, len(protegeCards) - 1)]
-    for c in protegeCards:
-        if c != chosen:
-            c.moveTo(removedFromGameDeck())
     for c in filter(lambda c: c.Owner == 'dark_protege', encounterDeck()):
         titles = linkedTitles(c)
         if len(titles) > 0 and chosen.Name not in titles:
@@ -2752,7 +2765,6 @@ def villainSetup(vName = ''):
     if vName == 'The Gardener':
         if vCardOnTable[0].CardNumber == "502102": # The Gardener II
             gardenerReclaim(ssX, ssY)
-
 
     if vName == 'Kraven (by Nugget)':
         if vCardOnTable[0].CardNumber == "500185": # Kraven II

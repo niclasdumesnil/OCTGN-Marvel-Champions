@@ -406,6 +406,11 @@ def defaultCardAction(args):
         if isSpecialToken([args.card]):
             resetSpecialToken(args.card)
             return
+        # The Gardener's Groot Deck card: double-click reveals its top card.
+        # Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
+        if args.card.Type == "groot_deck":
+            revealGroot(args.card)
+            return
         # Shadow Labyrinth's Trap Deck card: double-click reveals a trap.
         # Origine : Merlin - deck Piege de Shadow Labyrinth (2026-12-18).
         if args.card.Type == "trap_deck":
@@ -415,11 +420,6 @@ def defaultCardAction(args):
         # Origine : Merlin - deck des manigances annexes de Red Skull (2026-12-20).
         if args.card.Type == "side_deck":
             revealSideScheme(args.card)
-            return
-        # The Gardener's Groot Deck card: double-click reveals its top card.
-        # Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
-        if args.card.Type == "groot_deck":
-            revealGroot(args.card)
             return
         # The Vault: double-click reveals a random card beneath it.
         # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
@@ -469,6 +469,8 @@ def moveCards(args):
     # Origine : Merlin - jetons hors des piles, CHI des cartes d'Iron Fist (2026-12-18).
     # CHI first: tokensNeverInPiles() may delete a card of the move.
     chiTokensFollowCards(args)
+    # Tokens that are not cards never stay in a pile.
+    # Origine : Merlin - jetons hors des piles (2026-12-18).
     tokensNeverInPiles(args)
     # Keep the side-schemes-won counter in step with the Victory Display.
     # Origine : Merlin - compteur de manigances annexes (2026-11-07).
@@ -1100,6 +1102,11 @@ statTokenIds = {
     # alternate-as-value grammar, so no other code needs to know about it.
     # Origine : Merlin - jeton SCH demande a l'instar de THW/ATK/DEF (2026-11-07).
     "SCH": "d3fbea46-7db1-4fc5-98da-acbe91fe7a36",
+    # BUF (boost) token: two-tone blue/red, ONE shared value, -9 to 9. Tracks a
+    # stat boost on an ally (THW/ATK) or a minion (SCH/ATK); the blue half is THW or
+    # SCH depending on the target, so a single token serves both.
+    # Origine : Merlin - jeton de boost bicolore (2026-11-07).
+    "BUF": "04f4df73-bf5a-49e3-9dc8-5c07c6e4784d",
     # RTL (Retaliate / Riposte) token, 0-10, Nightcrawler silhouette. Its own
     # type, retaliate_token, lets the arrows reach 10 (see valueTokenMax).
     # Origine : Merlin - jeton Riposte (2026-12-18).
@@ -1130,11 +1137,6 @@ statTokenIds = {
     # of the other tokens stop at "z". Riri and her armour in silhouette.
     # Origine : Merlin - jetons de heros, Ironheart (2026-12-19).
     "PROG": "b71e4a93-0d5c-4f28-9a6e-3c8d2f5b1e47",
-    # BUF (boost) token: two-tone blue/red, ONE shared value 0-9. Tracks a stat
-    # boost on an ally (THW/ATK) or a minion (SCH/ATK); the blue half is THW or
-    # SCH depending on the target, so a single token serves both.
-    # Origine : Merlin - jeton de boost bicolore (2026-11-07).
-    "BUF": "04f4df73-bf5a-49e3-9dc8-5c07c6e4784d",
 }
 
 # Two more free-standing token families, same alternate-as-state pattern:
@@ -1234,7 +1236,7 @@ def isSpecialToken(cards, x = 0, y = 0):
         # toon_token: Spider-Ham's TOON hero token. Origine : Merlin - jetons de heros, Spider-Ham (2026-12-19).
         # power_token: Phoenix Force's PWR hero token. Origine : Merlin - jetons de heros, Phoenix (2026-12-19).
         # progress_token: Ironheart's PROG hero token. Origine : Merlin - jetons de heros, Ironheart (2026-12-19).
-        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'victory_counter', 'retaliate_token', 'chi_token', 'vengeance_token', 'growth_token', 'toon_token', 'power_token', 'progress_token'):
+        if c.Type not in ('stat_token', 'clock_token', 'checklist_token', 'resource_token', 'chi_token', 'victory_counter', 'retaliate_token', 'vengeance_token', 'growth_token', 'toon_token', 'power_token', 'progress_token'):
             return False
     return True
 
@@ -1298,33 +1300,6 @@ def refreshVictoryCounters():
         if c.Type == 'victory_counter' and c.controller == me and c.alternate != face:
             c.alternate = face
 
-def spawnVictoryCounter():
-    """Puts a side-schemes-in-victory counter on the table, left of the villain.
-
-    Called once at the end of a scenario load. Skipped if a counter is already
-    on the table, so reloading or replaying a setup never stacks a second one.
-    The position follows the first villain actually on the table - scenarios
-    place theirs in many different spots - and falls back to the usual villain
-    slot when none is found.
-    Origine : Merlin - compteur de manigances annexes, apparition automatique
-    a cote du mechant (2026-11-08).
-    """
-    mute()
-    for c in table:
-        if c.Type == 'victory_counter':
-            return
-    villains = [c for c in table if c.Type in ('villain', 'leader')]
-    if len(villains) > 0:
-        v = sorted(villains, key = lambda c: c.position[0])[0]
-        vx, vy = v.position
-    else:
-        vx, vy = villainX(1, 0), tableLocations['villain'][1]
-    # The Vault: between The Vault and the first villain slot, whoever is in play.
-    # Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
-    if getGlobalVariable("villainSetup") == "The Vault":
-        vx, vy = vaultBoard['villainX'][0], vaultBoard['villainY']
-    createSpecialToken("Side Schemes in Victory", vx - 38, vy + 28)
-
 def resetSpecialToken(card, x = 0, y = 0):
     """Back to the base face: value 0, or every box off."""
     mute()
@@ -1376,6 +1351,37 @@ def createSpecialToken(tokenName, x, y):
     if tokenName == "Side Schemes in Victory":
         refreshVictoryCounters()
     notify("{} creates a {} token.".format(me, tokenName))
+
+# The Gardener's Groot Deck card (Stat_Tokens set, size TrapDeckCard).
+# Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
+grootDeckCardId = "c82b5e19-6d07-4f3a-a1c4-95e7d3f0b268"
+
+def revealGroot(card, x = 0, y = 0, who = None):
+    """Puts the top card of The Gardener's GROOT deck (shared Special pile)
+    into play next to the Groot Deck card: many cards of the scenario read
+    "reveal the top card of the GROOT deck". Each new card lands a little lower. An
+    empty deck is not rebuilt: defeated Flora Saplings go back under it by
+    themselves (see discard()), and cards say what to do when it is empty.
+    Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
+    """
+    mute()
+    if who is None:
+        who = me
+    deck = specialDeck()
+    # Only the pile's controller can take cards out of it, see discardUntilMinion().
+    if deck.controller != me:
+        remoteCall(deck.controller, "revealGroot", [card, 0, 0, who])
+        return
+    if len(deck) == 0:
+        notify("The Groot deck is empty: no card to reveal.")
+        return
+    groot = deck.top()
+    cx, cy = card.position
+    tx, ty = cx + 70, cy
+    while len([c for c in table if c.position == (tx, ty)]) > 0:
+        ty += 20
+    groot.moveToTable(tx, ty)
+    notify("{} reveals the top card of the Groot deck: {}.".format(who, groot))
 
 # Shadow Labyrinth's Trap Deck card (Stat_Tokens set, size TrapDeckCard).
 # Origine : Merlin - deck Piege de Shadow Labyrinth (2026-12-18).
@@ -1455,37 +1461,6 @@ def revealSideScheme(card, x = 0, y = 0, who = None):
     if len(deck) == 0:
         shuffleDiscardIntoDeck(sideDeckDiscard())
 
-# The Gardener's Groot Deck card (Stat_Tokens set, size TrapDeckCard).
-# Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
-grootDeckCardId = "c82b5e19-6d07-4f3a-a1c4-95e7d3f0b268"
-
-def revealGroot(card, x = 0, y = 0, who = None):
-    """Puts the top card of The Gardener's GROOT deck (shared Special pile)
-    into play next to the Groot Deck card: many cards of the scenario read
-    "reveal the top card of the GROOT deck". Laid out like revealTrap(). An
-    empty deck is not rebuilt: defeated Flora Saplings go back under it by
-    themselves (see discard()), and cards say what to do when it is empty.
-    Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
-    """
-    mute()
-    if who is None:
-        who = me
-    deck = specialDeck()
-    # The pile's controller makes the move, see revealTrap().
-    if deck.controller != me:
-        remoteCall(deck.controller, "revealGroot", [card, 0, 0, who])
-        return
-    if len(deck) == 0:
-        notify("The Groot deck is empty: no card to reveal.")
-        return
-    groot = deck.top()
-    cx, cy = card.position
-    tx, ty = cx + 70, cy
-    while len([c for c in table if c.position == (tx, ty)]) > 0:
-        ty += 20
-    groot.moveToTable(tx, ty)
-    notify("{} reveals the top card of the Groot deck: {}.".format(who, groot))
-
 def createTokenTHW(group=None, x=0, y=0): createSpecialToken("THW", x, y)
 def createTokenATK(group=None, x=0, y=0): createSpecialToken("ATK", x, y)
 def createTokenDEF(group=None, x=0, y=0): createSpecialToken("DEF", x, y)
@@ -1494,6 +1469,8 @@ def createTokenREC(group=None, x=0, y=0): createSpecialToken("REC", x, y)
 def createTokenSCH(group=None, x=0, y=0): createSpecialToken("SCH", x, y)
 # Origine : Merlin - jeton BUF de boost bicolore (2026-11-07), voir statTokenIds.
 def createTokenBUF(group=None, x=0, y=0): createSpecialToken("BUF", x, y)
+# Origine : Merlin - compteur de manigances annexes (2026-11-07), voir victoryCounterId.
+def createTokenVictory(group=None, x=0, y=0): createSpecialToken("Side Schemes in Victory", x, y)
 # Origine : Merlin - jeton Riposte (2026-12-18), voir statTokenIds.
 def createTokenRTL(group=None, x=0, y=0): createSpecialToken("RTL", x, y)
 # Origine : Merlin - jetons de heros, Iron Fist (2026-12-18), voir statTokenIds.
@@ -1559,8 +1536,6 @@ def placeHeroToken(heroCard):
     token = table.create(statTokenIds[name], x - 38, y, 1, True)
     notify("{} places a {} token at 0 next to {}.".format(me, name, heroCard))
     return token
-# Origine : Merlin - compteur de manigances annexes (2026-11-07), voir victoryCounterId.
-def createTokenVictory(group=None, x=0, y=0): createSpecialToken("Side Schemes in Victory", x, y)
 def createTokenClock(group=None, x=0, y=0): createSpecialToken("Action Clock", x, y)
 def createTokenAspects(group=None, x=0, y=0): createSpecialToken("Aspect Counter", x, y)
 def createTokenAspectsExtra(group=None, x=0, y=0): createSpecialToken("Extra Aspect Counter", x, y)
@@ -1739,11 +1714,19 @@ def discard(card, x = 0, y = 0):
         notify("{} removes the {} token.".format(me, card.Name.split(" (")[0]))
         card.delete()
         return
-    # The Trap Deck (Shadow Labyrinth), Side Deck (Red Skull) and Groot Deck
-    # (The Gardener) cards, and the slot labels of The Vault, are table markers
-    # too: Del removes them instead of dropping them in a player's discard pile.
-    # Origine : Merlin - jetons hors des piles (2026-12-18, 2026-12-20, 2027-01-02).
-    if card.Type in ("trap_deck", "side_deck", "groot_deck", "order_label"):
+    # The Groot Deck card (The Gardener) is a table marker: Del removes it
+    # instead of dropping it in a player's discard pile.
+    # Origine : Merlin - jetons hors des piles (2026-12-20).
+    if card.Type == "groot_deck":
+        notify("{} removes the {} card.".format(me, card.Name))
+        card.delete()
+        return
+    # The Trap Deck (Shadow Labyrinth) and Side Deck (Red Skull) cards are
+    # table markers: Del removes them instead of
+    # dropping them in a player's discard pile.
+    # The Vault's slot labels too (order_label), 2027-01-02.
+    # Origine : Merlin - jetons hors des piles (2026-12-18, 2026-12-20).
+    if card.Type in ("trap_deck", "side_deck", "order_label"):
         notify("{} removes the {} card.".format(me, card.Name))
         card.delete()
         return
@@ -1796,6 +1779,12 @@ def discard(card, x = 0, y = 0):
     elif card.Owner == 'infinity_gauntlet':
         notify("{} discards {} from {}.".format(me, card, card.group.name))
         card.moveTo(specialDeckDiscard())
+    # Flora Sapling (The Gardener): "When Defeated: Place Flora Sapling at the
+    # bottom of the GROOT deck" - the shared Special pile.
+    # Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
+    elif getGlobalVariable("villainSetup") == "The Gardener" and card.Type == "minion" and card.Owner == "groot_by_justatuna":
+        notify("{} places {} at the bottom of the Groot deck.".format(me, card))
+        card.moveToBottom(specialDeck())
     # Shadow Labyrinth (Shadowland): "Whenever a card with the Trap! trait
     # would be discarded, place that card into a special discard pile known
     # as the trap discard pile" (rulebook p. 12). The trap deck is the shared
@@ -1806,12 +1795,6 @@ def discard(card, x = 0, y = 0):
     elif getGlobalVariable("villainSetup") == 'Shadow Labyrinth' and "Trap!" in card.properties["Attribute"]:
         notify("{} discards {} to the trap discard pile (Special Discard).".format(me, card))
         card.moveTo(specialDeckDiscard())
-    # Flora Sapling (The Gardener): "When Defeated: Place Flora Sapling at the
-    # bottom of the GROOT deck" - the shared Special pile.
-    # Origine : Merlin - deck GROOT de The Gardener (2026-12-20).
-    elif getGlobalVariable("villainSetup") == "The Gardener" and card.Type == "minion" and card.Owner == "groot_by_justatuna":
-        notify("{} places {} at the bottom of the Groot deck.".format(me, card))
-        card.moveToBottom(specialDeck())
     # The Vault: "After a unique minion is defeated, place it beneath The Vault
     # facedown" - the shared Special pile, see vaultRevealBeneath() in setup.py.
     # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
@@ -2246,7 +2229,7 @@ def bottomEncounterDeck(card, x = 0, y = 0):
 
 def bottomEncounterSpecialDeck(card, x = 0, y = 0):
     """Puts a card at the bottom of the shared Special pile, the scenario's own
-    deck: several Flora boosts read "place it at the bottom of the GROOT deck".
+    deck: some encounter cards read "place it at the bottom of" that deck.
     The player who asks takes control of the card first, as discard() does, so
     that it works on a card another player controls.
     Origine : Merlin - menu des cartes rencontre (2026-12-20).
@@ -2602,17 +2585,16 @@ def chiLinks():
     return eval(me.getGlobalVariable("chiLinks") or "{}")
 
 def addChiToken(card):
-    """Creates a CHI token at 0 just left of a chi-holding card entering play
-    and remembers the link, so that the token leaves with the card.
+    """Creates a CHI token at 0 on a chi-holding card entering play and
+    remembers the link, so that the token leaves with the card.
     Origine : Merlin - CHI des cartes d'Iron Fist (2026-12-18).
     """
     links = chiLinks()
     if card._id in links.values():
         return
     x, y = card.position
-    # On the lower half of the card, like the PWR token on Phoenix Force: left
-    # of it, the token sat on the neighbouring card (Feel The Flow) and read
-    # as belonging to it.
+    # On the lower half of the card: left of it, the token sat on the
+    # neighbouring card (Feel The Flow) and read as belonging to it.
     # Origine : Merlin - CHI des cartes d'Iron Fist, position (2026-12-19).
     token = table.create(statTokenIds["CHI"], x + 16, y + 48, 1, True)
     links[token._id] = card._id
@@ -2868,7 +2850,6 @@ def setHPOnCharacter(card):
                     modifyStatToken(t, -6)
                     if old < 6:
                         whisper("Ironheart had only {} progress counters: check the Level Up cost.".format(old))
-
     # A character with infinite hit points prints no value: Shifting Corridors
     # (Shadow Labyrinth, Shadowland rulebook p. 13) "cannot be defeated by
     # taking damage". int("") below raised in the player's face when it
@@ -2887,5 +2868,8 @@ def setHPOnCharacter(card):
             sideSchemeInVictory = filter(lambda card: card.Type == "side_scheme", victoryDisplay())
             gameDifficulty = getGlobalVariable("difficulty")
             add_others = (3 if gameDifficulty == "1" else 2) * len(sideSchemeInVictory) * nb_players
+        # Whisper in the Dark: the villain is a minion with 6 printed hit points while Shifting Corridors is in play
+        if card.Owner == "dark_protege" and card.Type == "villain" and len([c for c in table if c.CardNumber == "65037"]) > 0:
+            total_base_hp = 6
         total_hp = total_base_hp + add_others
         addMarker(card, x=0, y=0, qty=int(total_hp))
