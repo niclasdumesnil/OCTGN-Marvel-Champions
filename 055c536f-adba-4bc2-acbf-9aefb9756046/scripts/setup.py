@@ -419,7 +419,6 @@ def vaultRevealBeneath(card, kind = None, who = None):
     if len(found) == 0:
         notify("No {} is beneath The Vault.".format(kind))
         return
-    # A random pick, never a shuffle: the order of the others stays as it is.
     revealed = found[rnd(0, len(found) - 1)]
     if kind == "villain":
         # autoCharges() moves it to its activation slot.
@@ -433,40 +432,6 @@ def vaultRevealBeneath(card, kind = None, who = None):
     notify("{} reveals {} from beneath The Vault.".format(who, revealed))
     if kind == "villain":
         notify("{} villain(s) left beneath The Vault.".format(len(found) - 1))
-
-
-def vaultRevealMinion(group = None, x = 0, y = 0):
-    """
-    Double-click on the Vault Minions pile, or its menu: same as a double-click on The Vault, "Minion".
-    Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
-    """
-    mute()
-    for vault in filter(lambda c: c.CardNumber == "209018", table):
-        vaultRevealBeneath(vault, "minion")
-        return
-    whisper("The Vault is not in play.")
-
-
-def vaultMinionToEncounter(group = None, x = 0, y = 0, who = None):
-    """
-    Vault Minions pile menu, for Corrupted Guardsman's boost: "Shuffle 1 minion
-    beneath The Vault into the encounter deck." Picked at random, never named.
-    Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
-    """
-    mute()
-    if who is None:
-        who = me
-    pile = vaultMinionsDeck()
-    if pile.controller != me:
-        remoteCall(pile.controller, "vaultMinionToEncounter", [None, 0, 0, who])
-        return
-    if len(pile) == 0:
-        notify("No minion is beneath The Vault.")
-        return
-    pile[rnd(0, len(pile) - 1)].moveTo(encounterDeck())
-    notify("{} shuffles 1 random minion from beneath The Vault into the encounter deck.".format(who))
-    # Only the pile's controller can shuffle it, see discardUntilType().
-    remoteCall(encounterDeck().controller, "shuffle", [encounterDeck()])
 
 
 def scenarioSetup(group=table, x = 0, y = 0):
