@@ -54,7 +54,8 @@
     },
     {
       "id": "jeton-rtl",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 55,
       "fr": {
         "titre": "Jeton RTL (Riposte, 0 à 10)",
         "texte": "Nouveau jeton « RTL Token (Retaliate, 0-10) » dans Create Special Token : silhouette de Nightcrawler avec la valeur de riposte, réglable avec les flèches de 0 à 10, comme les jetons THW/ATK/DEF."
@@ -79,7 +80,8 @@
     },
     {
       "id": "trap-deck",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 57,
       "fr": {
         "titre": "Shadow Labyrinth : carte Trap Deck",
         "texte": "Une carte « Trap Deck » est posée sous Shifting Corridors à la mise en place ; un double clic dessus révèle la carte du dessus du deck Piège juste à côté."
@@ -91,7 +93,8 @@
     },
     {
       "id": "jeton-ven",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 55,
       "fr": {
         "titre": "Jeton VEN de Drax (0-3)",
         "texte": "Nouveau jeton de héros dans Create Hero Token : VEN, la vengeance de Drax, de 0 à 3 (son plafond), silhouette de Drax sur une étoile vert foncé. Il est posé à 0 à gauche de Drax quand on charge le héros, et revient à 0 quand Drax passe en alter ego."
@@ -103,7 +106,8 @@
     },
     {
       "id": "jeton-grow",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 55,
       "fr": {
         "titre": "Jeton GROW de Groot (0-10)",
         "texte": "Nouveau jeton de héros dans Create Hero Token : GROW, la croissance de Groot, de 0 à 10 (son plafond), silhouette de Groot sur une étoile brun bois. Il est posé à 0 à gauche de Groot quand on charge le héros."
@@ -115,7 +119,8 @@
     },
     {
       "id": "jeton-toon",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 55,
       "fr": {
         "titre": "Jeton TOON de Spider-Ham (0-10)",
         "texte": "Nouveau jeton de héros dans Create Hero Token : TOON, les compteurs toon de Spider-Ham, de 0 à 10, silhouette de Spider-Ham sur une étoile rouge en haut et bleue en bas. Il est posé à 0 à gauche de Spider-Ham quand on charge le héros."
@@ -127,7 +132,8 @@
     },
     {
       "id": "jeton-pwr",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 55,
       "fr": {
         "titre": "Jeton PWR de Phoenix Force (0-10)",
         "texte": "Nouveau jeton de héros dans Create Hero Token : PWR, les compteurs de pouvoir de Phoenix Force, de 0 à 10, emblème de phénix doré dans l'étoile noire bordée de vert. À la mise en place de Phoenix, il remplace les 4 marqueurs : il est posé à 4 sur la carte Phoenix Force."
@@ -139,7 +145,8 @@
     },
     {
       "id": "jeton-prog",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 55,
       "fr": {
         "titre": "Jeton PROG d'Ironheart (0-99)",
         "texte": "Nouveau jeton de héros dans Create Hero Token : PROG, la progression d'Ironheart, de 0 à 99, Riri face à son armure en silhouette sur une étoile rouge bordée d'or. Il est posé à 0 à gauche de Riri quand on charge l'héroïne, et le passage à la version suivante d'Ironheart lui retire 6 progressions."
@@ -151,7 +158,8 @@
     },
     {
       "id": "red-skull-side-deck",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 57,
       "fr": {
         "titre": "Red Skull : carte Side Deck",
         "texte": "Une carte « Side Deck » est posée sous la manigance principale à la mise en place ; un double clic dessus met en jeu la carte du dessus du deck des manigances annexes. Quand ce deck est vide, sa défausse y est remélangée automatiquement."
@@ -175,7 +183,8 @@
     },
     {
       "id": "bas-du-deck-special",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 56,
       "fr": {
         "titre": "Clic droit : sous le deck Special ou Side",
         "texte": "Nouvelles actions « Move to Bottom of Encounter Special Deck » et « Move to Bottom of Encounter Side Deck » au clic droit sur une carte : elle part sous la pile partagée Special (deck Groot, Trap Deck, cartes sous The Vault...) ou Side (manigances annexes de Red Skull...)."
