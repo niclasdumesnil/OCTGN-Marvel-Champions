@@ -211,9 +211,7 @@ def gardenerNextScheme():
         return
     target = stage + 1
     if stage == 502105:
-        # Second choice named after the stage it leads to, not "confront the
-        # Gardener" as printed on 2B. Origine : Merlin - vote de la 2B (2027-01-02).
-        choice = askChoice("Branching Path: what did the players vote for? (The first player's vote breaks ties.)", ["Defend Knowhere", "Confront the Root"])
+        choice = askChoice("Branching Path: what did the players vote for? (The first player's vote breaks ties.)", ["Defend Knowhere", "Confront the Gardener"])
         if choice == 0:
             return
         target = 502107 if choice == 1 else 502106
