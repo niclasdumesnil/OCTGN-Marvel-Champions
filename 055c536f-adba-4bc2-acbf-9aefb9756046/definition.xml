@@ -515,9 +515,9 @@
         <!-- The minions beneath The Vault; the villains beneath it are in Special.
              Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02. -->
         <group name="Vault Minions" visibility="none" icon="symbols/special.png" collapsed="True">
-            <groupaction menu="View Pile" default="True" execute="viewGroup" />
-            <groupaction menu="Reveal the Top Minion" execute="vaultRevealMinion" />
-            <groupaction menu="Shuffle the Top Minion Into the Encounter Deck" execute="vaultMinionToEncounter" />
+            <groupaction menu="Reveal a Random Minion" default="True" execute="vaultRevealMinion" />
+            <groupaction menu="View Pile" execute="viewGroup" />
+            <groupaction menu="Shuffle a Random Minion Into the Encounter Deck" execute="vaultMinionToEncounter" />
             <groupaction menu="Shuffle" shortcut="CTRL+S" execute="shuffle" />
         </group>
         <group name="Scheme" visibility="all" icon="symbols/warning.png" collapsed="False">

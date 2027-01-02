@@ -431,11 +431,6 @@ def defaultCardAction(args):
         if args.card.CardNumber == "209018" and getGlobalVariable("villainSetup") == "The Vault":
             vaultRevealBeneath(args.card)
             return
-        # Corrupted Guardsman: double-click reveals a random minion beneath it.
-        # Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
-        if args.card.CardNumber == "209021" and args.card.isFaceUp and getGlobalVariable("villainSetup") == "The Vault":
-            vaultGuardsman(args.card)
-            return
         if not args.card.isFaceUp or isScheme([args.card]):
              remoteCall(args.card.controller, "revealHide", args.card)
         else:
