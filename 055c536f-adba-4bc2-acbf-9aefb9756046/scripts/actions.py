@@ -2068,18 +2068,32 @@ def drawUnrevealed(group=None, x=0, y=0):
     notify("{} draws an unrevealed card from the {}.".format(me, group.name))
     return card
 
-def discardUntilMinion(group=None, x=0, y=0, who=None):
-    """Discards cards from the top of the encounter deck until a minion is
-    discarded, and returns that minion (left in the encounter discard pile:
+def discardUntilMinion(group=None, x=0, y=0):
+    """Menu action, see discardUntilType().
+    Origine : Merlin - menu de la pile Encounter, 2026-12-18.
+    """
+    return discardUntilType("minion", "minion")
+
+def discardUntilSideScheme(group=None, x=0, y=0):
+    """Menu action, see discardUntilType(): same as discardUntilMinion(), for
+    the cards that look for a side scheme.
+    Origine : Merlin - menu de la pile Encounter (2027-01-02).
+    """
+    return discardUntilType("side_scheme", "side scheme")
+
+def discardUntilType(cardType, label, who=None):
+    """Discards cards from the top of the encounter deck until a card of the
+    given Type (label: its name in the log) is discarded, and returns that
+    card (left in the encounter discard pile:
     what happens next depends on the card asking for it).
 
     Many encounter cards read "Discard cards from the top of the encounter
     deck until a minion is discarded", done card by card by hand so far.
-    If the deck runs out first, no minion was discarded: the deck is reset
+    If the deck runs out first, no such card was discarded: the deck is reset
     as usual (discard pile shuffled back in, as villainBoost does, with a
     reminder of the acceleration token it costs) and the search stops there,
     without going through the new deck.
-    Origine : Merlin - menu de la pile Encounter, 2026-12-18.
+    Origine : Merlin - menu de la pile Encounter, 2026-12-18, 2027-01-02.
     """
     mute()
     if who is None:
@@ -2091,21 +2105,21 @@ def discardUntilMinion(group=None, x=0, y=0, who=None):
     # and the log names the player who asked.
     # Origine : Merlin - controle des piles en multijoueur (2026-12-18).
     if deck.controller != me:
-        remoteCall(deck.controller, "discardUntilMinion", [None, 0, 0, who])
+        remoteCall(deck.controller, "discardUntilType", [cardType, label, who])
         return None
     discarded = []
     while len(deck) > 0:
         card = deck[0]
         card.moveTo(encounterDiscardDeck())
         discarded.append(card)
-        if card.Type == "minion":
+        if card.Type == cardType:
             others = [c.name for c in discarded[:-1]]
             if len(others) > 0:
-                notify("{} discards {} from the encounter deck until a minion is discarded: {}.".format(who, ", ".join(others), card))
+                notify("{} discards {} from the encounter deck until a {} is discarded: {}.".format(who, ", ".join(others), label, card))
             else:
-                notify("{} discards {} from the encounter deck: a minion at once.".format(who, card))
+                notify("{} discards {} from the encounter deck: a {} at once.".format(who, card, label))
             return card
-    notify("{} discards {} card(s): the encounter deck is empty, no minion was discarded.".format(who, len(discarded)))
+    notify("{} discards {} card(s): the encounter deck is empty, no {} was discarded.".format(who, len(discarded), label))
     if len(encounterDiscardDeck()) > 0:
         notifyBar("#FF0000", "Encounter pile is empty.")
         shuffleDiscardIntoDeck(encounterDiscardDeck())
@@ -2116,7 +2130,7 @@ def discardFromTop(group=None, x=0, y=0, count=None, who=None):
     """Discards count cards from the top of the encounter deck ("Discard the
     top X cards of the encounter deck"); asks for the number when none is
     given. If the deck runs out on the way, it is reset as in
-    discardUntilMinion() and the rest is not discarded from the new deck.
+    discardUntilType() and the rest is not discarded from the new deck.
     Origine : Merlin - menu de la pile Encounter (2027-01-02).
     """
     mute()
@@ -2127,7 +2141,7 @@ def discardFromTop(group=None, x=0, y=0, count=None, who=None):
     if count is None or count <= 0:
         return
     deck = encounterDeck()
-    # Only the pile's controller can take cards out of it, see discardUntilMinion().
+    # Only the pile's controller can take cards out of it, see discardUntilType().
     if deck.controller != me:
         remoteCall(deck.controller, "discardFromTop", [None, 0, 0, count, who])
         return

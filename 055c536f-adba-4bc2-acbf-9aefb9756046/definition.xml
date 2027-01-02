@@ -439,6 +439,9 @@
             <!-- Discards from the top until a minion is discarded (many encounter cards ask for it).
                  Origine : Merlin - menu de la pile Encounter, 2026-12-18. -->
             <groupaction menu="Discard Until a Minion" shortcut="CTRL+M" execute="discardUntilMinion" />
+            <!-- Same, until a side scheme is discarded.
+                 Origine : Merlin - menu de la pile Encounter (2027-01-02). -->
+            <groupaction menu="Discard Until a Side Scheme" shortcut="CTRL+SHIFT+M" execute="discardUntilSideScheme" />
             <!-- Discards a given number of cards from the top of the deck: Ctrl+1 to Ctrl+9
                  with the mouse over the pile, or Ctrl+Del to type the number.
                  Origine : Merlin - menu de la pile Encounter (2027-01-02). -->
