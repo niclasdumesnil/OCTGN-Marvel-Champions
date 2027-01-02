@@ -473,6 +473,9 @@ def moveCards(args):
     # Keep the side-schemes-won counter in step with the Victory Display.
     # Origine : Merlin - compteur de manigances annexes (2026-11-07).
     refreshVictoryCounters()
+    # Same for the two counters of The Vault.
+    # Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+    refreshVaultCounters()
 
 def magneticGrid(args):
     for card in args.cards:
@@ -1316,6 +1319,10 @@ def spawnVictoryCounter():
         vx, vy = v.position
     else:
         vx, vy = villainX(1, 0), tableLocations['villain'][1]
+    # The Vault: between The Vault and the first villain slot, whoever is in play.
+    # Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+    if getGlobalVariable("villainSetup") == "The Vault":
+        vx, vy = vaultBoard['villainX'][0], vaultBoard['villainY']
     createSpecialToken("Side Schemes in Victory", vx - 38, vy + 28)
 
 def resetSpecialToken(card, x = 0, y = 0):
@@ -1733,10 +1740,10 @@ def discard(card, x = 0, y = 0):
         card.delete()
         return
     # The Trap Deck (Shadow Labyrinth), Side Deck (Red Skull) and Groot Deck
-    # (The Gardener) cards are table markers too: Del removes them instead of
-    # dropping them in a player's discard pile.
-    # Origine : Merlin - jetons hors des piles (2026-12-18, 2026-12-20).
-    if card.Type in ("trap_deck", "side_deck", "groot_deck"):
+    # (The Gardener) cards, and the slot labels of The Vault, are table markers
+    # too: Del removes them instead of dropping them in a player's discard pile.
+    # Origine : Merlin - jetons hors des piles (2026-12-18, 2026-12-20, 2027-01-02).
+    if card.Type in ("trap_deck", "side_deck", "groot_deck", "order_label"):
         notify("{} removes the {} card.".format(me, card.Name))
         card.delete()
         return
@@ -1778,6 +1785,10 @@ def discard(card, x = 0, y = 0):
         return
     if card.Type == "hero" or card.Type == "alter_ego":
         return
+    # The Vault: several villains in play, each one is defeated on its own.
+    # Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+    elif isVillain([card]) and getGlobalVariable("villainSetup") == "The Vault":
+        vaultVillainDefeated(card)
     elif isVillain([card]):
         nextVillainStage()
     elif card.Type == "main_scheme":
@@ -1804,7 +1815,7 @@ def discard(card, x = 0, y = 0):
     # The Vault: "After a unique minion is defeated, place it beneath The Vault
     # facedown" - the shared Special pile, see vaultRevealBeneath() in setup.py.
     # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
-    elif getGlobalVariable("villainSetup") == "The Vault" and card.Type == "minion" and card.Unique == "True":
+    elif getGlobalVariable("villainSetup") == "The Vault" and vaultGoesBeneath(card):
         notify("{} places {} beneath The Vault (Special pile).".format(me, card))
         card.moveTo(specialDeck())
     elif isEncounter([card]):
@@ -2476,6 +2487,12 @@ def nextVillainStage(group=None, x=0, y=0):
         remoteCall(group.controller, "nextVillainStage", [group, x, y])
         return
 
+    # The Vault: the next villain joins the others, it does not replace one.
+    # Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+    if vName == "The Vault":
+        vaultNextVillain()
+        return
+
     if vName not in ('The Wrecking Crew', 'Loki', 'God of Lies'):
         choice = askChoice("Do you want to reveal the next sequential stage of the villain deck ?", [], [], ["Yes", "No"])
         if choice != -1: return
@@ -2568,7 +2585,7 @@ def tokensNeverInPiles(args):
             continue
         if dest == removedFromGameDeck():
             continue
-        if isSpecialToken([card]) or card.Type in ("trap_deck", "side_deck", "groot_deck", "position_token"):
+        if isSpecialToken([card]) or card.Type in ("trap_deck", "side_deck", "groot_deck", "order_label", "position_token"):
             notify("{} removes {} (a token never goes into a pile).".format(me, card.Name.split(" (")[0]))
             card.delete()
 

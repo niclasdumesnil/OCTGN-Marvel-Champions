@@ -216,6 +216,10 @@ def loadDifficulty(mission = None):
         if vName == 'Defense Tower' or vName == 'Sinister Six' or vName == 'Four Horsemen':
             x = 0
             y = 0
+        # The Vault: the whole top row is taken, see vaultBoard in setup.py.
+        # Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+        elif vName == 'The Vault':
+            x, y = vaultBoard['standard']
 
         # The mission code already says which difficulty sets are in play; the
         # loop below is left untouched, including its "exp" test that raises the

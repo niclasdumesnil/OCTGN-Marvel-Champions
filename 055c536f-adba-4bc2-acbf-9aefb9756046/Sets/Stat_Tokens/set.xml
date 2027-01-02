@@ -374,5 +374,30 @@
 		<card id="c82b5e19-6d07-4f3a-a1c4-95e7d3f0b268" name="Groot Deck" size="TrapDeckCard">
 			<property name="Type" value="groot_deck" />
 		</card>
+		<!-- The Vault: activation order labels. Origine : Merlin - scenario The Vault (2027-01-02). -->
+		<card id="7b1f4c92-3e58-4d06-9a2b-c5e8f0d1a701" name="Activation Order 1" size="OrderLabelCard">
+			<property name="Type" value="order_label" />
+		</card>
+		<card id="7b1f4c92-3e58-4d06-9a2b-c5e8f0d1a702" name="Activation Order 2" size="OrderLabelCard">
+			<property name="Type" value="order_label" />
+		</card>
+		<card id="7b1f4c92-3e58-4d06-9a2b-c5e8f0d1a703" name="Activation Order 3" size="OrderLabelCard">
+			<property name="Type" value="order_label" />
+		</card>
+		<card id="7b1f4c92-3e58-4d06-9a2b-c5e8f0d1a704" name="Activation Order 4" size="OrderLabelCard">
+			<property name="Type" value="order_label" />
+		</card>
+		<card id="7b1f4c92-3e58-4d06-9a2b-c5e8f0d1a705" name="Activation Order 5" size="OrderLabelCard">
+			<property name="Type" value="order_label" />
+		</card>
+		<card id="7b1f4c92-3e58-4d06-9a2b-c5e8f0d1a706" name="Activation Order 6" size="OrderLabelCard">
+			<property name="Type" value="order_label" />
+		</card>
+		<card id="7b1f4c92-3e58-4d06-9a2b-c5e8f0d1a707" name="Activation Order 7" size="OrderLabelCard">
+			<property name="Type" value="order_label" />
+		</card>
+		<card id="7b1f4c92-3e58-4d06-9a2b-c5e8f0d1a708" name="Activation Order 8" size="OrderLabelCard">
+			<property name="Type" value="order_label" />
+		</card>
 	</cards>
 </set>

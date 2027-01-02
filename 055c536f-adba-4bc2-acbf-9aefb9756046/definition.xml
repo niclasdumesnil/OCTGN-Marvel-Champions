@@ -65,6 +65,10 @@
         <marker id="055c536f-adba-4bc2-acbf-9aefb9000102" name="Energy" src="Markers/055c536f-adba-4bc2-acbf-9aefb9000102.png" />
         <marker id="055c536f-adba-4bc2-acbf-9aefb9000103" name="Mental" src="Markers/055c536f-adba-4bc2-acbf-9aefb9000103.png" />
         <marker id="055c536f-adba-4bc2-acbf-9aefb9000104" name="Wild" src="Markers/055c536f-adba-4bc2-acbf-9aefb9000104.png" />
+        <!-- The Vault: how many villains and minions are beneath it.
+             Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02. -->
+        <marker id="055c536f-adba-4bc2-acbf-9aefb9000201" name="Villains beneath The Vault" src="Markers/055c536f-adba-4bc2-acbf-9aefb9000201.png" />
+        <marker id="055c536f-adba-4bc2-acbf-9aefb9000202" name="Minions beneath The Vault" src="Markers/055c536f-adba-4bc2-acbf-9aefb9000202.png" />
     </markers>
     <proxygen definitionsrc="proxy/proxydef.xml" />
     <phases>
@@ -184,6 +188,9 @@
              Side Deck card and The Gardener's Groot Deck card.
              Origine : Merlin - deck Piege de Shadow Labyrinth (2026-12-18). -->
         <size name="TrapDeckCard" width="63" height="30" backWidth="63" backHeight="30" back="cards/altback.png" front="cards/front.png" cornerRadius="3" />
+        <!-- The Vault's activation order labels, one under each villain slot.
+             Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02. -->
+        <size name="OrderLabelCard" width="63" height="20" backWidth="63" backHeight="20" back="cards/altback.png" front="cards/front.png" cornerRadius="2" />
         <size name="StatToken" width="32" height="32" backWidth="32" backHeight="32" front="cards/front.png" back="cards/back.png" cornerRadius="0" />
     </card>
     <table name="Table" visibility="undefined" ordered="False" width="800" height="500" background="background/playmat2.png" backgroundStyle="uniformToFill" >
@@ -499,6 +506,11 @@
         <group name="Villain" visibility="all" icon="symbols/skull.png" collapsed="False">
             <groupaction menu="View Pile" default="True" execute="viewGroup" />
             <groupaction menu="Shuffle" shortcut="CTRL+S" execute="shuffle" />
+        </group>
+        <!-- Villains defeated for good in The Vault, where they come one after the other.
+             Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02. -->
+        <group name="Villain Discard" visibility="all" icon="symbols/skull-discard.png" collapsed="True">
+            <groupaction menu="View Pile" default="True" execute="viewGroup" />
         </group>
         <group name="Scheme" visibility="all" icon="symbols/warning.png" collapsed="False">
             <groupaction menu="View Pile" default="True" execute="viewGroup" />

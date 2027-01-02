@@ -64,26 +64,34 @@ def revealFanmadeCardOnSetup(cName, cNumber, cOwner, posX, posY, isAttachment=Fa
 
 
 # The Vault (by Kajislav): table layout, top-left corners, above the heroes row.
-# Top row, as in any scenario: The Vault next to the environment of the Standard
-# set (Pursued by the Past, see loadDifficulty() in loadVillain.py), then the main
-# scheme in its usual place. Second row: one slot per villain, slot N =
-# Activation Order N (Batroc 1 ... Venom 8). Third row: the minions revealed
-# from beneath The Vault. The cards beneath it are in the shared Special pile.
+# Top row, left to right: the environment of the Standard set (Pursued by the
+# Past, see loadDifficulty() in loadVillain.py), The Vault, the side schemes
+# counter (spawnVictoryCounter()), one slot per villain, the main scheme. Slot N
+# = Activation Order N (Batroc 1 ... Venom 8), with a label under it: villains
+# come and go, the label tells the players to keep the slot free. Row below: the
+# minions revealed from beneath The Vault. The cards beneath it are in the
+# shared Special pile.
 # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11, 2027-01-02.
 vaultBoard = {
-    'villainX': [-373, -275, -177, -80, 18, 115, 213, 310],
-    'villainY': -135,
-    'vault': (-140, -235),
-    'mainScheme': (45.5, -235),
-    'minion': (-140, -35),
+    'standard': (-415, -235),
+    'vault': (-345, -235),
+    'villainX': [-240, -172, -104, -36, 32, 100, 168, 236],
+    'villainY': -235,
+    'labelY': -144,
+    'mainScheme': (306, -235),
+    'minion': (-345, -115),
 }
+
+# Activation order labels 1 to 8 (Stat_Tokens set, size OrderLabelCard).
+# Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+vaultLabelIds = ["7b1f4c92-3e58-4d06-9a2b-c5e8f0d1a70" + str(n) for n in range(1, 9)]
 
 
 def vaultVillainSlot(card):
     """
     Puts a villain just revealed in The Vault on its own board slot. Each of the
     eight villains prints "Activation Order N" (1 to 8): that number is its slot
-    in the villain row, so villains in play read left to right in activation order.
+    on the top row, so villains in play read left to right in activation order.
     Called from autoCharges() when a villain moves from a pile to the table.
     Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
     """
@@ -355,6 +363,70 @@ def vaultFirstVillain():
     notify("The Vault Breakout: {} is revealed from the villain deck.".format(villain))
 
 
+def refreshVaultCounters():
+    """
+    The Vault: the card shows how many villains (V) and minions (M) are beneath
+    it, that is in the shared Special pile. Called after every card move, see
+    moveCards(). Only the controller of The Vault writes its markers. A minion
+    is any card that is not a villain: the host may not be told what another
+    player's client puts in this hidden pile, but it loaded the villains itself.
+    Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+    """
+    if getGlobalVariable("villainSetup") != "The Vault":
+        return
+    for vault in filter(lambda c: c.CardNumber == "209018" and c.controller == me, table):
+        villains = len(filter(lambda c: c.Type == "villain", specialDeck()))
+        minions = len(specialDeck()) - villains
+        if vault.markers[VaultVillainMarker] != villains:
+            vault.markers[VaultVillainMarker] = villains
+        if vault.markers[VaultMinionMarker] != minions:
+            vault.markers[VaultMinionMarker] = minions
+
+
+def vaultNextVillain():
+    """
+    The Vault: "Reveal the top card of the villain deck" (Burglary, Rampage in
+    Public...). The villains already in play stay: there is no next stage in
+    this scenario. Called by nextVillainStage(), on the client that controls the
+    villain deck. autoCharges() then sets the hit points and the slot.
+    Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+    """
+    villain = villainDeck().top()
+    villain.moveToTable(vaultBoard['villainX'][0], vaultBoard['villainY'])
+    notify("{} is revealed from the villain deck.".format(villain))
+
+
+def vaultVillainDefeated(card):
+    """
+    The Vault: a defeated villain leaves for the Villain Discard pile, its slot
+    is free again. Contingency Measures in play: "When a villain would be
+    defeated, shuffle it into the villain deck instead." Called by discard().
+    Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+    """
+    if len(filter(lambda c: c.isFaceUp and c.CardNumber == "209023", table)) > 0:
+        notify("Contingency Measures: {} is shuffled into the villain deck instead of being defeated.".format(card))
+        card.moveTo(villainDeck())
+        # Only the pile's controller can shuffle it, see discardUntilType().
+        remoteCall(villainDeck().controller, "shuffle", [villainDeck()])
+        return
+    notify("{} is defeated and goes to the Villain Discard pile.".format(card))
+    card.moveTo(shared.piles['Villain Discard'])
+
+
+def vaultGoesBeneath(card):
+    """
+    The Vault: is this defeated minion placed beneath The Vault ("After a unique
+    minion is defeated, place it beneath The Vault facedown")? Some nemesis sets
+    do not say which minion is unique: theirs count, as in vaultNemesisMinion().
+    Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+    """
+    if card.Type != "minion":
+        return False
+    if card.Unique == "True":
+        return True
+    return card.Owner.endswith("_nemesis") and len(queryCard({"Type":"minion", "Owner":card.Owner, "Unique":"True"}, True)) == 0
+
+
 def vaultRevealBeneath(card, kind = None, who = None):
     """
     Double-click on The Vault: reveals 1 random villain or 1 random minion
@@ -375,7 +447,8 @@ def vaultRevealBeneath(card, kind = None, who = None):
     if specialDeck().controller != me:
         remoteCall(specialDeck().controller, "vaultRevealBeneath", [card, kind, who])
         return
-    found = filter(lambda c: c.Type == kind, specialDeck())
+    # Not a villain = a minion, see refreshVaultCounters().
+    found = filter(lambda c: (c.Type == "villain") == (kind == "villain"), specialDeck())
     if len(found) == 0:
         notify("No {} is beneath The Vault.".format(kind))
         return
@@ -1393,9 +1466,9 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
     # (vaultRevealBeneath()). Nemesis minions sit in each player's own Nemesis pile, which the
     # host does not control: each player's client moves its own when the game
     # starts (vaultNemesisMinion(), called from startGame() in actions.py).
-    # The Vault and the main scheme share the top row, see vaultBoard. The row
-    # below (one slot per villain, by activation order) is filled as villains
-    # are revealed - see vaultVillainSlot().
+    # Everything is on the top row, see vaultBoard: one labelled slot per
+    # villain, by activation order, is filled as villains are revealed - see
+    # vaultVillainSlot().
     # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11, 2027-01-02.
     elif vName == 'The Vault':
         mainSchemeCards = sorted(filter(lambda card: card.Type == "main_scheme", mainSchemeDeck()), key=lambda c: c.Stage)
@@ -1407,12 +1480,15 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
         shuffle(villainDeck())
         update()
         revealFanmadeCardOnSetup("The Vault", "209018", "the_vault_by_kajislav", vaultBoard['vault'][0], vaultBoard['vault'][1])
+        for labelId, slotX in zip(vaultLabelIds, vaultBoard['villainX']):
+            table.create(labelId, slotX, vaultBoard['labelY'], 1, True)
         for card in list(villainDeck())[:4]:
             card.moveTo(specialDeck())
         showGroup(specialDeck())
         inspection = filter(lambda c: c.CardNumber == "209019" or c.Name == "Inspection of the Vault", encounterDeck())
         if len(inspection) > 0:
             inspection[0].moveTo(sideDeck())
+        refreshVaultCounters()
         notify("The Vault: four villains placed beneath The Vault (Special pile). Nemesis minions join them when the game starts.")
 
     else:

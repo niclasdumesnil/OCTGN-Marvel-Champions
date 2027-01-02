@@ -12,6 +12,10 @@ ToughMarker = ('Tough', '055c536f-adba-4bc2-acbf-9aefb9000008')
 # Blanked status: the card loses its printed text.
 # Origine : Merlin - statut Blanking (2026-12-18).
 BlankedMarker = ('Blanked', '055c536f-adba-4bc2-acbf-9aefb9000009')
+# What is beneath The Vault, shown on the card: see refreshVaultCounters().
+# Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+VaultVillainMarker = ('Villains beneath The Vault', '055c536f-adba-4bc2-acbf-9aefb9000201')
+VaultMinionMarker = ('Minions beneath The Vault', '055c536f-adba-4bc2-acbf-9aefb9000202')
 
 
 BoardWidth = 800

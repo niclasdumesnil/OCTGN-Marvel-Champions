@@ -294,30 +294,34 @@
       "id": "the-vault-mise-en-place",
       "joueurs": "1+",
       "fr": {
-        "titre": "The Vault : cartes sous The Vault et premier vilain",
-        "pourquoi": "Les cartes placées sous The Vault sont maintenant dans la pile Special, et la manigance 1B révèle seule le premier vilain.",
+        "titre": "The Vault : emplacements, compteurs et vilains vaincus",
+        "pourquoi": "Chaque vilain a sa place numérotée, The Vault compte ce qu'il y a dessous, et Suppr range les vaincus au bon endroit.",
         "etapes": [
-          "« Load FanMade Villain » → The Vault, en standard, puis charger les héros.",
+          "« Load FanMade Villain » → The Vault, en standard, puis charger les héros et commencer la partie.",
           "Retourner la manigance en 1B (double clic).",
           "Double-cliquer sur The Vault, choisir « Villain », puis recommencer avec « Minion ».",
-          "Défausser (Suppr) un sbire unique en jeu.",
+          "Suppr sur un sbire unique, puis sur un sbire non unique.",
+          "Suppr sur un vilain. Recommencer avec Contingency Measures en jeu.",
+          "Clic droit sur la table, « Next Villain ».",
           "Recommencer la mise en place en expert."
         ],
-        "attendu": "Au départ, sur la ligne du haut : Poursuivi par le passé, The Vault juste à droite, puis la manigance principale. Les vilains arrivent sur la ligne du dessous, rangés par ordre d'activation, et les sbires sortis de The Vault encore en dessous. Aucun vilain sur la table, 4 vilains dans la pile Special et 4 dans la pile Villain, Inspection of the Vault dans la pile Side ; le sbire de némésis unique de chaque joueur rejoint la pile Special au début de partie. En 1B : le premier vilain entre en jeu à sa place d'activation, avec ses points de vie ; retourner encore la manigance n'en révèle pas d'autre. Double clic sur The Vault : une carte au hasard du type choisi entre en jeu et le journal dit combien de vilains restent dessous. Le sbire unique défaussé part dans la pile Special.",
-        "signaler_si": "Un vilain posé au départ, un nombre de cartes différent dans les piles, rien ne se passe en 1B, un vilain mal placé ou sans points de vie, ou une erreur Python."
+        "attendu": "Ligne du haut : Poursuivi par le passé, The Vault, compteur SIDE, 8 emplacements vides avec leur étiquette ORDER 1 à 8, manigance principale. Compteurs de The Vault : V = 4, M = 0, puis M = un sbire par joueur au début de la partie ; ils suivent chaque entrée et sortie. Chaque vilain arrive au-dessus de son numéro, avec ses points de vie. Sbire unique : sous The Vault, M augmente. Sbire non unique : défausse Rencontre. Vilain vaincu : pile Villain Discard, ou remélangé dans le deck Villain si Contingency Measures est en jeu. « Next Villain » ajoute un vilain sans retirer les autres.",
+        "signaler_si": "Une carte mal placée, un compteur faux (surtout à deux), un vilain sans points de vie, une carte dans la mauvaise pile, ou une erreur Python."
       },
       "en": {
-        "titre": "The Vault: cards beneath The Vault and first villain",
-        "pourquoi": "The cards placed beneath The Vault are now in the Special pile, and main scheme 1B reveals the first villain by itself.",
+        "titre": "The Vault: slots, counters and defeated villains",
+        "pourquoi": "Each villain has a numbered slot, The Vault counts what is beneath it, and Del sends the defeated to the right place.",
         "etapes": [
-          "\"Load FanMade Villain\" → The Vault, standard mode, then load the heroes.",
+          "\"Load FanMade Villain\" → The Vault, standard mode, then load the heroes and start the game.",
           "Flip the main scheme to 1B (double-click).",
           "Double-click The Vault, choose \"Villain\", then again with \"Minion\".",
-          "Discard (Del) a unique minion in play.",
+          "Del on a unique minion, then on a non-unique one.",
+          "Del on a villain. Again with Contingency Measures in play.",
+          "Right-click the table, \"Next Villain\".",
           "Set the scenario up again in expert mode."
         ],
-        "attendu": "At the start, on the top row: Pursued by the Past, The Vault right next to it, then the main scheme. Villains arrive on the row below, in activation order, and minions revealed from The Vault below that. No villain on the table, 4 villains in the Special pile and 4 in the Villain pile, Inspection of the Vault in the Side pile; each player's unique nemesis minion joins the Special pile when the game starts. On 1B: the first villain enters play on its activation slot with its hit points; flipping the scheme again reveals no other. Double-clicking The Vault: a random card of the chosen kind enters play and the log says how many villains are left beneath. The discarded unique minion goes to the Special pile.",
-        "signaler_si": "A villain in play at the start, a different number of cards in the piles, nothing happening on 1B, a villain misplaced or without hit points, or a Python error."
+        "attendu": "Top row: Pursued by the Past, The Vault, the SIDE counter, 8 empty slots with their ORDER 1 to 8 label, the main scheme. The Vault's counters: V = 4, M = 0, then M = one minion per player once the game starts; they follow every card in and out. Each villain arrives above its number, with its hit points. Unique minion: beneath The Vault, M goes up. Non-unique minion: Encounter Discard. Defeated villain: Villain Discard pile, or shuffled back into the Villain deck if Contingency Measures is in play. \"Next Villain\" adds a villain and removes none.",
+        "signaler_si": "A misplaced card, a wrong counter (with two players above all), a villain without hit points, a card in the wrong pile, or a Python error."
       }
     }
   ]
