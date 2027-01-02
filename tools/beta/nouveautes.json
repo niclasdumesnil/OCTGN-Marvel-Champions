@@ -183,7 +183,8 @@
     },
     {
       "id": "gardener-groot-deck",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 59,
       "fr": {
         "titre": "The Gardener : carte Groot Deck",
         "texte": "Une carte « Groot Deck » est posée sous le vilain à la mise en place ; un double clic dessus met en jeu la carte du dessus du deck Groot. Une Flora Sapling vaincue (Suppr) retourne sous ce deck."
@@ -221,30 +222,6 @@
     }
   ],
   "tests": [
-    {
-      "id": "martyr",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Guardians of The Flarking Galaxy : Martyr",
-        "pourquoi": "Dernier élément du pack jamais joué.",
-        "etapes": [
-          "« Load FanMade Hero Deck » → Martyr.",
-          "Charger un scénario et commencer la partie."
-        ],
-        "attendu": "Identité Martyr / Phyla-Vell. Deck : 15 cartes de héros, plus les cartes d'aspect du deck choisi. Pile Nemesis au chargement : l'obligation Avatar of Oblivion et 5 cartes (The Magus, Universal Church of Truth, Acolyte of Truth, Twist of Fate x2). Après le début de partie, l'obligation est dans le deck Rencontre.",
-        "signaler_si": "Un nombre de cartes différent, une carte dans la mauvaise pile, une image manquante, ou une erreur Python."
-      },
-      "en": {
-        "titre": "Guardians of The Flarking Galaxy: Martyr",
-        "pourquoi": "Last part of the pack never played.",
-        "etapes": [
-          "\"Load FanMade Hero Deck\" → Martyr.",
-          "Load a scenario and start the game."
-        ],
-        "attendu": "Identity Martyr / Phyla-Vell. Deck: 15 hero cards, plus the aspect cards of the chosen deck. Nemesis pile on load: the Avatar of Oblivion obligation and 5 cards (The Magus, Universal Church of Truth, Acolyte of Truth, Twist of Fate x2). Once the game has started, the obligation is in the encounter deck.",
-        "signaler_si": "A different number of cards, a card in the wrong pile, a missing image, or a Python error."
-      }
-    },
     {
       "id": "defausser-du-dessus",
       "joueurs": "1+",
