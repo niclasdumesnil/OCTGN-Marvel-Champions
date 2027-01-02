@@ -415,6 +415,10 @@ def vaultRevealBeneath(card, kind = None, who = None):
     if pile.controller != me:
         remoteCall(pile.controller, "vaultRevealBeneath", [card, kind, who])
         return
+    # Shuffled before each pick: the defeated minions come in one by one, in order.
+    if kind == "minion":
+        pile.shuffle()
+        update()
     found = filter(lambda c: c.Type == "villain", pile) if kind == "villain" else list(pile)
     if len(found) == 0:
         notify("No {} is beneath The Vault.".format(kind))
@@ -478,6 +482,8 @@ def vaultMinionToEncounter(group = None, x = 0, y = 0, who = None):
     if len(pile) == 0:
         notify("No minion is beneath The Vault.")
         return
+    pile.shuffle()
+    update()
     pile[rnd(0, len(pile) - 1)].moveTo(encounterDeck())
     notify("{} shuffles 1 random minion from beneath The Vault into the encounter deck.".format(who))
     # Only the pile's controller can shuffle it, see discardUntilType().
