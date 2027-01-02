@@ -235,6 +235,34 @@
   ],
   "tests": [
     {
+      "id": "shadowland-black-flower-a-deux",
+      "joueurs": "2+",
+      "fr": {
+        "titre": "Shadowland à deux : Heart of Shadow (Black Flower)",
+        "pourquoi": "À plusieurs joueurs, la mise en place plantait en donnant Creeping Corruption aux autres joueurs. C'est corrigé depuis la bêta 158, mais jamais vérifié en jeu.",
+        "etapes": [
+          "Chaque joueur charge son héros.",
+          "L'hôte charge le scénario Heart of Shadow.",
+          "Le joueur qui n'est pas l'hôte place puis retire un compteur all-purpose sur sa Creeping Corruption, et la retourne.",
+          "Passer au vilain suivant."
+        ],
+        "attendu": "La mise en place va jusqu'au bout. Une Creeping Corruption par joueur, face A, au-dessus de son identité et sous son contrôle : 2 en jeu à deux joueurs. Les 2 autres restent dans la pile Side. Le changement de vilain n'en ajoute aucune.",
+        "signaler_si": "Le chargement s'arrête, une Creeping Corruption manque, est en trop ou mal placée, le second joueur ne peut pas agir sur la sienne, ou une erreur Python."
+      },
+      "en": {
+        "titre": "Shadowland with two players: Heart of Shadow (Black Flower)",
+        "pourquoi": "With several players, setup crashed when giving Creeping Corruption to the other players. Fixed since beta 158, but never checked in game.",
+        "etapes": [
+          "Each player loads their hero.",
+          "The host loads the Heart of Shadow scenario.",
+          "The player who is not the host places then removes an all-purpose counter on their Creeping Corruption, and flips it.",
+          "Advance to the next villain."
+        ],
+        "attendu": "Setup completes. One Creeping Corruption per player, side A, above their identity and under their control: 2 in play with two players. The other 2 stay in the Side pile. Changing villain adds none.",
+        "signaler_si": "Loading stops, a Creeping Corruption is missing, extra or misplaced, the second player cannot act on theirs, or a Python error."
+      }
+    },
+    {
       "id": "defausser-jusqua-manigance-annexe",
       "joueurs": "1+",
       "fr": {
