@@ -2112,6 +2112,51 @@ def discardUntilMinion(group=None, x=0, y=0, who=None):
         notify("The encounter deck is reset: place 1 acceleration token on the main scheme.")
     return None
 
+def discardFromTop(group=None, x=0, y=0, count=None, who=None):
+    """Discards count cards from the top of the encounter deck ("Discard the
+    top X cards of the encounter deck"); asks for the number when none is
+    given. If the deck runs out on the way, it is reset as in
+    discardUntilMinion() and the rest is not discarded from the new deck.
+    Origine : Merlin - menu de la pile Encounter (2027-01-02).
+    """
+    mute()
+    if who is None:
+        who = me
+    if count is None:
+        count = askInteger("Discard how many cards from the top of the encounter deck?", 3)
+    if count is None or count <= 0:
+        return
+    deck = encounterDeck()
+    # Only the pile's controller can take cards out of it, see discardUntilMinion().
+    if deck.controller != me:
+        remoteCall(deck.controller, "discardFromTop", [None, 0, 0, count, who])
+        return
+    discarded = []
+    while len(deck) > 0 and len(discarded) < count:
+        card = deck[0]
+        card.moveTo(encounterDiscardDeck())
+        discarded.append(card)
+    if len(discarded) > 0:
+        notify("{} discards {} card(s) from the top of the encounter deck: {}.".format(who, len(discarded), ", ".join([c.name for c in discarded])))
+    if len(deck) == 0 and len(encounterDiscardDeck()) > 0:
+        notifyBar("#FF0000", "Encounter pile is empty.")
+        if len(discarded) < count:
+            notify("The encounter deck ran out: {} card(s) not discarded.".format(count - len(discarded)))
+        shuffleDiscardIntoDeck(encounterDiscardDeck())
+        notify("The encounter deck is reset: place 1 acceleration token on the main scheme.")
+
+# One function per shortcut (Ctrl+1 to Ctrl+9): a menu entry cannot pass a number.
+# Origine : Merlin - menu de la pile Encounter (2027-01-02).
+def discardTop1(group=None, x=0, y=0): discardFromTop(group, x, y, 1)
+def discardTop2(group=None, x=0, y=0): discardFromTop(group, x, y, 2)
+def discardTop3(group=None, x=0, y=0): discardFromTop(group, x, y, 3)
+def discardTop4(group=None, x=0, y=0): discardFromTop(group, x, y, 4)
+def discardTop5(group=None, x=0, y=0): discardFromTop(group, x, y, 5)
+def discardTop6(group=None, x=0, y=0): discardFromTop(group, x, y, 6)
+def discardTop7(group=None, x=0, y=0): discardFromTop(group, x, y, 7)
+def discardTop8(group=None, x=0, y=0): discardFromTop(group, x, y, 8)
+def discardTop9(group=None, x=0, y=0): discardFromTop(group, x, y, 9)
+
 def checkDeckRemainingCards(group):
     """
     Check how many remaining cards in the given group. Warn in notification bar if empty + recreate and shuffle
