@@ -41,7 +41,7 @@
   "fonctionnalites": [
     {
       "id": "defausser-jusqua-manigance-annexe",
-      "statut": "en_test",
+      "statut": "a_proposer",
       "fr": {
         "titre": "Défausser jusqu'à une manigance annexe",
         "texte": "Souris sur la pile Encounter : Ctrl+Maj+M défausse les cartes du dessus jusqu'à trouver une manigance annexe, comme Ctrl+M pour un sbire. Aussi au clic droit, « Discard Until a Side Scheme »."
@@ -65,62 +65,6 @@
     }
   ],
   "tests": [
-    {
-      "id": "shadowland-black-flower-a-deux",
-      "joueurs": "2+",
-      "fr": {
-        "titre": "Shadowland à deux : Heart of Shadow (Black Flower)",
-        "pourquoi": "À plusieurs joueurs, la mise en place plantait en donnant Creeping Corruption aux autres joueurs. C'est corrigé depuis la bêta 158, mais jamais vérifié en jeu.",
-        "etapes": [
-          "Chaque joueur charge son héros.",
-          "L'hôte charge le scénario Heart of Shadow.",
-          "Le joueur qui n'est pas l'hôte place puis retire un compteur all-purpose sur sa Creeping Corruption, et la retourne.",
-          "Passer au vilain suivant."
-        ],
-        "attendu": "La mise en place va jusqu'au bout. Une Creeping Corruption par joueur, face A, au-dessus de son identité et sous son contrôle : 2 en jeu à deux joueurs. Les 2 autres restent dans la pile Side. Le changement de vilain n'en ajoute aucune.",
-        "signaler_si": "Le chargement s'arrête, une Creeping Corruption manque, est en trop ou mal placée, le second joueur ne peut pas agir sur la sienne, ou une erreur Python."
-      },
-      "en": {
-        "titre": "Shadowland with two players: Heart of Shadow (Black Flower)",
-        "pourquoi": "With several players, setup crashed when giving Creeping Corruption to the other players. Fixed since beta 158, but never checked in game.",
-        "etapes": [
-          "Each player loads their hero.",
-          "The host loads the Heart of Shadow scenario.",
-          "The player who is not the host places then removes an all-purpose counter on their Creeping Corruption, and flips it.",
-          "Advance to the next villain."
-        ],
-        "attendu": "Setup completes. One Creeping Corruption per player, side A, above their identity and under their control: 2 in play with two players. The other 2 stay in the Side pile. Changing villain adds none.",
-        "signaler_si": "Loading stops, a Creeping Corruption is missing, extra or misplaced, the second player cannot act on theirs, or a Python error."
-      }
-    },
-    {
-      "id": "defausser-jusqua-manigance-annexe",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Deck Rencontre : défausser jusqu'à une manigance annexe",
-        "pourquoi": "Nouveau raccourci Ctrl+Maj+M sur la pile Encounter. Ctrl+M (sbire) partage maintenant le même code.",
-        "etapes": [
-          "Charger un scénario et un héros.",
-          "Souris sur la pile Encounter, faire Ctrl+Maj+M.",
-          "Au même endroit, faire Ctrl+M.",
-          "Recommencer Ctrl+Maj+M jusqu'à ce qu'il n'y ait plus de manigance annexe dans le deck."
-        ],
-        "attendu": "La défausse s'arrête sur la première manigance annexe (puis sur le premier sbire avec Ctrl+M), laissée dans la défausse Rencontre et nommée dans le journal. Deck épuisé : la défausse est remélangée et le journal rappelle le jeton d'accélération.",
-        "signaler_si": "La défausse s'arrête sur une autre carte, le raccourci est sans effet, ou une erreur Python."
-      },
-      "en": {
-        "titre": "Encounter deck: discard until a side scheme",
-        "pourquoi": "New shortcut Ctrl+Shift+M on the Encounter pile. Ctrl+M (minion) now shares the same code.",
-        "etapes": [
-          "Load a scenario and a hero.",
-          "With the mouse over the Encounter pile, press Ctrl+Shift+M.",
-          "Same place, press Ctrl+M.",
-          "Repeat Ctrl+Shift+M until the deck holds no more side schemes."
-        ],
-        "attendu": "Discarding stops at the first side scheme (then at the first minion with Ctrl+M), left in the Encounter discard pile and named in the log. Deck run out: the discard pile is shuffled back in, and the log reminds you of the acceleration token.",
-        "signaler_si": "Discarding stops at another card, the shortcut does nothing, or a Python error."
-      }
-    },
     {
       "id": "the-vault-mise-en-place",
       "joueurs": "1+",
