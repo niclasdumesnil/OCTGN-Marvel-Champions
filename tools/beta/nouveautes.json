@@ -281,28 +281,6 @@
       }
     },
     {
-      "id": "guardians-flarking-galaxy",
-      "joueurs": "1+",
-      "fr": {
-        "titre": "Guardians of The Flarking Galaxy : Nova Prime",
-        "pourquoi": "Dernier élément du pack à vérifier en jeu : les cinq scénarios sont validés.",
-        "etapes": [
-          "« Load FanMade Hero Deck » → Nova Prime."
-        ],
-        "attendu": "Nova Prime : Nova Helmet en jeu, némésis chargée.",
-        "signaler_si": "Un nombre de cartes différent, une carte dans la mauvaise pile, ou une image manquante."
-      },
-      "en": {
-        "titre": "Guardians of The Flarking Galaxy: Nova Prime",
-        "pourquoi": "Last part of the pack left to check in game: the five scenarios are validated.",
-        "etapes": [
-          "\"Load FanMade Hero Deck\" → Nova Prime."
-        ],
-        "attendu": "Nova Prime: Nova Helmet in play, nemesis loaded.",
-        "signaler_si": "A different number of cards, a card in the wrong pile, or a missing image."
-      }
-    },
-    {
       "id": "obligations-set-nemesis",
       "joueurs": "1+",
       "fr": {
