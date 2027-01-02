@@ -434,6 +434,56 @@ def vaultRevealBeneath(card, kind = None, who = None):
         notify("{} villain(s) left beneath The Vault.".format(len(found) - 1))
 
 
+def vaultShuffleMinions(args):
+    """
+    The Vault: the minions beneath it are always picked at random, so their pile
+    is shuffled each time a card enters it - nobody can tell the top one.
+    Called after every card move, see moveCards(); the pile's controller does it.
+    Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+    """
+    pile = vaultMinionsDeck()
+    if pile.controller != me or len(pile) < 2:
+        return
+    for i in range(len(args.cards)):
+        if args.toGroups[i] == pile and args.fromGroups[i] != pile:
+            pile.shuffle()
+            return
+
+
+def vaultRevealMinion(group = None, x = 0, y = 0):
+    """
+    Vault Minions pile menu: same as a double-click on The Vault, "Minion".
+    Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+    """
+    mute()
+    for vault in filter(lambda c: c.CardNumber == "209018", table):
+        vaultRevealBeneath(vault, "minion")
+        return
+    whisper("The Vault is not in play.")
+
+
+def vaultMinionToEncounter(group = None, x = 0, y = 0, who = None):
+    """
+    Vault Minions pile menu, for Corrupted Guardsman's boost: "Shuffle 1 minion
+    beneath The Vault into the encounter deck." Picked at random, never named.
+    Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
+    """
+    mute()
+    if who is None:
+        who = me
+    pile = vaultMinionsDeck()
+    if pile.controller != me:
+        remoteCall(pile.controller, "vaultMinionToEncounter", [None, 0, 0, who])
+        return
+    if len(pile) == 0:
+        notify("No minion is beneath The Vault.")
+        return
+    pile[rnd(0, len(pile) - 1)].moveTo(encounterDeck())
+    notify("{} shuffles 1 random minion from beneath The Vault into the encounter deck.".format(who))
+    # Only the pile's controller can shuffle it, see discardUntilType().
+    remoteCall(encounterDeck().controller, "shuffle", [encounterDeck()])
+
+
 def scenarioSetup(group=table, x = 0, y = 0):
     # Global Variables
     gameDifficulty = getGlobalVariable("difficulty")

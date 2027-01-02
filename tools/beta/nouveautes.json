@@ -77,13 +77,13 @@
           "« Load FanMade Villain » → The Vault, en standard, puis charger les héros et commencer la partie.",
           "Chaque joueur glisse son sbire de némésis unique de sa pile Nemesis vers la pile Vault Minions.",
           "Retourner la manigance en 1B (double clic).",
-          "Double-cliquer sur The Vault, choisir « Villain », puis recommencer avec « Minion ».",
+          "Double-cliquer sur The Vault, choisir « Villain », puis recommencer avec « Minion ». Clic droit sur la pile Vault Minions : « Reveal a Random Minion », puis « Shuffle a Random Minion Into the Encounter Deck ».",
           "Suppr sur un sbire unique, puis sur un sbire non unique.",
           "Suppr sur un vilain. Recommencer avec Contingency Measures en jeu.",
           "Décaler toute la rangée à la main (étiquettes comprises), puis clic droit sur la table, « Next Villain » : le vilain arrive au-dessus de son étiquette.",
           "Recommencer la mise en place en expert."
         ],
-        "attendu": "Ligne du haut : Poursuivi par le passé, The Vault, compteur SIDE, 8 emplacements vides avec leur étiquette ORDER 1 à 8, manigance principale. Compteurs de The Vault : V = 4, M = 0 au début de la partie (aucun sbire de némésis n'y va tout seul), puis M = 1 par sbire déposé ; ils suivent chaque entrée et sortie. Chaque vilain arrive au-dessus de son numéro, avec ses points de vie. Les 4 vilains sont dans la pile Special, les sbires dans la pile Vault Minions. Sbire unique vaincu : pile Vault Minions, M augmente. Sbire non unique : défausse Rencontre. Vilain vaincu : pile Villain Discard, ou remélangé dans le deck Villain si Contingency Measures est en jeu. « Next Villain » ajoute un vilain sans retirer les autres.",
+        "attendu": "Ligne du haut : Poursuivi par le passé, The Vault, compteur SIDE, 8 emplacements vides avec leur étiquette ORDER 1 à 8, manigance principale. Compteurs de The Vault : V = 4, M = 0 au début de la partie (aucun sbire de némésis n'y va tout seul), puis M = 1 par sbire déposé ; ils suivent chaque entrée et sortie. Chaque vilain arrive au-dessus de son numéro, avec ses points de vie. Les 4 vilains sont dans la pile Special, les sbires dans la pile Vault Minions. Sbire unique vaincu : pile Vault Minions, M augmente. Cette pile se mélange à chaque carte ajoutée et le sbire tiré change d'une fois à l'autre. Sbire non unique : défausse Rencontre. Vilain vaincu : pile Villain Discard, ou remélangé dans le deck Villain si Contingency Measures est en jeu. « Next Villain » ajoute un vilain sans retirer les autres.",
         "signaler_si": "Une carte mal placée, un compteur faux (surtout à deux), un vilain sans points de vie, une carte dans la mauvaise pile, ou une erreur Python."
       },
       "en": {
@@ -93,13 +93,13 @@
           "\"Load FanMade Villain\" → The Vault, standard mode, then load the heroes and start the game.",
           "Each player drags their unique nemesis minion from their Nemesis pile to the Vault Minions pile.",
           "Flip the main scheme to 1B (double-click).",
-          "Double-click The Vault, choose \"Villain\", then again with \"Minion\".",
+          "Double-click The Vault, choose \"Villain\", then again with \"Minion\". Right-click the Vault Minions pile: \"Reveal a Random Minion\", then \"Shuffle a Random Minion Into the Encounter Deck\".",
           "Del on a unique minion, then on a non-unique one.",
           "Del on a villain. Again with Contingency Measures in play.",
           "Move the whole row by hand (labels included), then right-click the table, \"Next Villain\": the villain arrives above its label.",
           "Set the scenario up again in expert mode."
         ],
-        "attendu": "Top row: Pursued by the Past, The Vault, the SIDE counter, 8 empty slots with their ORDER 1 to 8 label, the main scheme. The Vault's counters: V = 4, M = 0 when the game starts (no nemesis minion goes there by itself), then M = 1 per minion placed; they follow every card in and out. Each villain arrives above its number, with its hit points. The 4 villains are in the Special pile, the minions in the Vault Minions pile. Defeated unique minion: Vault Minions pile, M goes up. Non-unique minion: Encounter Discard. Defeated villain: Villain Discard pile, or shuffled back into the Villain deck if Contingency Measures is in play. \"Next Villain\" adds a villain and removes none.",
+        "attendu": "Top row: Pursued by the Past, The Vault, the SIDE counter, 8 empty slots with their ORDER 1 to 8 label, the main scheme. The Vault's counters: V = 4, M = 0 when the game starts (no nemesis minion goes there by itself), then M = 1 per minion placed; they follow every card in and out. Each villain arrives above its number, with its hit points. The 4 villains are in the Special pile, the minions in the Vault Minions pile. Defeated unique minion: Vault Minions pile, M goes up. That pile is shuffled each time a card is added, and the minion picked varies. Non-unique minion: Encounter Discard. Defeated villain: Villain Discard pile, or shuffled back into the Villain deck if Contingency Measures is in play. \"Next Villain\" adds a villain and removes none.",
         "signaler_si": "A misplaced card, a wrong counter (with two players above all), a villain without hit points, a card in the wrong pile, or a Python error."
       }
     },
