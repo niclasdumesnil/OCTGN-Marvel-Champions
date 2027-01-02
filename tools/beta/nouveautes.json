@@ -156,6 +156,32 @@
         "attendu": "Top row: Pursued by the Past, The Vault, the SIDE counter, 8 empty slots with their ORDER 1 to 8 label, the main scheme. The Vault's counters: V = 4, M = 0 when the game starts (no nemesis minion goes there by itself), then M = 1 per minion placed; they follow every card in and out. Each villain arrives above its number, with its hit points. Unique minion: beneath The Vault, M goes up. Non-unique minion: Encounter Discard. Defeated villain: Villain Discard pile, or shuffled back into the Villain deck if Contingency Measures is in play. \"Next Villain\" adds a villain and removes none.",
         "signaler_si": "A misplaced card, a wrong counter (with two players above all), a villain without hit points, a card in the wrong pile, or a Python error."
       }
+    },
+    {
+      "id": "iron-fist-chi-jeton-absent",
+      "joueurs": "1",
+      "fr": {
+        "titre": "Iron Fist : Incarner le Dragon sans son jeton CHI",
+        "pourquoi": "Défausser la carte provoquait une erreur Python quand son jeton CHI avait déjà été supprimé.",
+        "etapes": [
+          "Jouer Incarner le Dragon (Embody The Dragon) : un jeton CHI à 0 apparaît sur la carte.",
+          "Supprimer le jeton CHI à la main (Suppr), puis défausser la carte.",
+          "Reprendre la carte en main, la rejouer, puis la défausser sans toucher au jeton."
+        ],
+        "attendu": "Aucune erreur. La carte rejouée reçoit un nouveau jeton CHI à 0, qui disparaît avec elle à la défausse.",
+        "signaler_si": "Une erreur Python, pas de jeton CHI quand la carte est rejouée, ou un jeton qui reste sur la table."
+      },
+      "en": {
+        "titre": "Iron Fist: Embody The Dragon without its CHI token",
+        "pourquoi": "Discarding the card raised a Python error when its CHI token had already been deleted.",
+        "etapes": [
+          "Play Embody The Dragon: a CHI token at 0 appears on the card.",
+          "Delete the CHI token by hand (Del), then discard the card.",
+          "Take the card back in hand, play it again, then discard it without touching the token."
+        ],
+        "attendu": "No error. The card played again gets a new CHI token at 0, which leaves with it when discarded.",
+        "signaler_si": "A Python error, no CHI token when the card is played again, or a token left on the table."
+      }
     }
   ]
 }
