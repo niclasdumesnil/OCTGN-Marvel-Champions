@@ -2599,7 +2599,10 @@ def chiTokensFollowCards(args):
     """Pile to table: a chi-holding card gets its CHI token, at 0.
     Table to anywhere else (discard, hand, deck): its CHI token is removed,
     whatever its value - like markers, which vanish with the card.
-    Origine : Merlin - CHI des cartes d'Iron Fist (2026-12-18).
+    The token may already be gone (deleted by hand): it is looked up on the
+    table, because Card(id).group raises a SystemError for a deleted card. The
+    link is forgotten first, so that an error can never leave it behind.
+    Origine : Merlin - CHI des cartes d'Iron Fist (2026-12-18, 2027-01-02).
     """
     for i in range(len(args.cards)):
         card = args.cards[i]
@@ -2611,16 +2614,16 @@ def chiTokensFollowCards(args):
         elif src == table and dest != table:
             links = chiLinks()
             gone = [t for t, c in links.items() if c == card._id]
+            if len(gone) == 0:
+                continue
             for t in gone:
                 del links[t]
-                token = Card(t)
-                if token.group == table:
-                    if token.controller == me:
-                        token.delete()
-                    else:
-                        remoteCall(token.controller, "deleteCards", [[token]])
-            if len(gone) > 0:
-                me.setGlobalVariable("chiLinks", str(links))
+            me.setGlobalVariable("chiLinks", str(links))
+            for token in [c for c in table if c._id in gone]:
+                if token.controller == me:
+                    token.delete()
+                else:
+                    remoteCall(token.controller, "deleteCards", [[token]])
                 notify("{} removes the CHI token of {}.".format(me, card))
 
 def magikDeck(args):
