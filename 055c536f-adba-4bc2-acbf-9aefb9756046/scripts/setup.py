@@ -63,17 +63,19 @@ def revealFanmadeCardOnSetup(cName, cNumber, cOwner, posX, posY, isAttachment=Fa
     return card[0]
 
 
-# The Vault (by Kajislav): table layout taken from the scenario's own board,
-# squeezed into the upper half of the 800x500 table so the heroes row stays
-# clear. Top-left corners. Top row: one slot per villain, slot N = Activation
-# Order N (Batroc 1 ... Venom 8). Middle row: The Vault. Bottom row: main
-# scheme (landscape). The cards beneath The Vault are in the shared Special pile.
-# Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
+# The Vault (by Kajislav): table layout, top-left corners, above the heroes row.
+# Top row, as in any scenario: The Vault next to the environment of the Standard
+# set (Pursued by the Past, see loadDifficulty() in loadVillain.py), then the main
+# scheme in its usual place. Second row: one slot per villain, slot N =
+# Activation Order N (Batroc 1 ... Venom 8). Third row: the minions revealed
+# from beneath The Vault. The cards beneath it are in the shared Special pile.
+# Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11, 2027-01-02.
 vaultBoard = {
     'villainX': [-373, -275, -177, -80, 18, 115, 213, 310],
-    'villainY': -248,
-    'vault': (-31, -150),
-    'mainScheme': (224, -40),
+    'villainY': -135,
+    'vault': (-140, -235),
+    'mainScheme': (45.5, -235),
+    'minion': (-140, -35),
 }
 
 
@@ -81,7 +83,7 @@ def vaultVillainSlot(card):
     """
     Puts a villain just revealed in The Vault on its own board slot. Each of the
     eight villains prints "Activation Order N" (1 to 8): that number is its slot
-    in the top row, so villains in play read left to right in activation order.
+    in the villain row, so villains in play read left to right in activation order.
     Called from autoCharges() when a villain moves from a pile to the table.
     Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
     """
@@ -382,8 +384,7 @@ def vaultRevealBeneath(card, kind = None, who = None):
         # autoCharges() moves it to its activation slot.
         revealed.moveToTable(vaultBoard['villainX'][0], vaultBoard['villainY'])
     else:
-        x, y = card.position
-        x += 75
+        x, y = vaultBoard['minion']
         while len([c for c in table if abs(c.position[0] - x) < 60 and abs(c.position[1] - y) < 60]) > 0:
             x += 70
         revealed.moveToTable(x, y)
@@ -1392,12 +1393,10 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
     # (vaultRevealBeneath()). Nemesis minions sit in each player's own Nemesis pile, which the
     # host does not control: each player's client moves its own when the game
     # starts (vaultNemesisMinion(), called from startGame() in actions.py).
-    # Cards are laid out after the scenario's own board (The Vault Board, by the
-    # author), squeezed above the heroes row: The Vault in the middle row, the
-    # main scheme on the bottom row. The top row (one slot per villain, by
-    # activation order) is filled as villains are revealed - see
-    # vaultVillainSlot().
-    # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
+    # The Vault and the main scheme share the top row, see vaultBoard. The row
+    # below (one slot per villain, by activation order) is filled as villains
+    # are revealed - see vaultVillainSlot().
+    # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11, 2027-01-02.
     elif vName == 'The Vault':
         mainSchemeCards = sorted(filter(lambda card: card.Type == "main_scheme", mainSchemeDeck()), key=lambda c: c.Stage)
         mainSchemeCards[0].moveToTable(vaultBoard['mainScheme'][0], vaultBoard['mainScheme'][1])
