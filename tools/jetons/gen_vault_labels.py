@@ -11,14 +11,14 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 from gen_trap_deck import HERE, BLACK, FUTURA
 
-PURPLE, DARK, WHITE = (122, 52, 168), (34, 16, 50), (250, 250, 250)
+GREEN, DARK, WHITE = (74, 140, 52), (20, 36, 18), (250, 250, 250)
 W, H = 630, 200
 SYMBOLS = os.path.join(HERE, '..', '..', '055c536f-adba-4bc2-acbf-9aefb9756046', 'symbols')
 
 def label(n):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.polygon([(28, 0), (W, 0), (W, H - 28), (W - 28, H), (0, H), (0, 28)], fill=PURPLE)
+    d.polygon([(28, 0), (W, 0), (W, H - 28), (W - 28, H), (0, H), (0, 28)], fill=GREEN)
     d.polygon([(33, 12), (W - 12, 12), (W - 12, H - 33), (W - 33, H - 12), (12, H - 12), (12, 33)], fill=DARK)
     d.polygon([(12, 33), (33, 12), (400, 12), (360, H - 12), (12, H - 12)], fill=WHITE)
     d.text((190, H // 2), 'ORDER', font=ImageFont.truetype(FUTURA, 84), fill=BLACK, anchor='mm')
