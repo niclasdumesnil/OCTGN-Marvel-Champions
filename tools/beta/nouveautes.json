@@ -134,7 +134,7 @@
           "Double-cliquer sur The Vault, choisir « Villain », puis recommencer avec « Minion ».",
           "Suppr sur un sbire unique, puis sur un sbire non unique.",
           "Suppr sur un vilain. Recommencer avec Contingency Measures en jeu.",
-          "Clic droit sur la table, « Next Villain ».",
+          "Décaler toute la rangée à la main (étiquettes comprises), puis clic droit sur la table, « Next Villain » : le vilain arrive au-dessus de son étiquette.",
           "Recommencer la mise en place en expert."
         ],
         "attendu": "Ligne du haut : Poursuivi par le passé, The Vault, compteur SIDE, 8 emplacements vides avec leur étiquette ORDER 1 à 8, manigance principale. Compteurs de The Vault : V = 4, M = 0 au début de la partie (aucun sbire de némésis n'y va tout seul), puis M = 1 par sbire déposé ; ils suivent chaque entrée et sortie. Chaque vilain arrive au-dessus de son numéro, avec ses points de vie. Sbire unique : sous The Vault, M augmente. Sbire non unique : défausse Rencontre. Vilain vaincu : pile Villain Discard, ou remélangé dans le deck Villain si Contingency Measures est en jeu. « Next Villain » ajoute un vilain sans retirer les autres.",
@@ -150,7 +150,7 @@
           "Double-click The Vault, choose \"Villain\", then again with \"Minion\".",
           "Del on a unique minion, then on a non-unique one.",
           "Del on a villain. Again with Contingency Measures in play.",
-          "Right-click the table, \"Next Villain\".",
+          "Move the whole row by hand (labels included), then right-click the table, \"Next Villain\": the villain arrives above its label.",
           "Set the scenario up again in expert mode."
         ],
         "attendu": "Top row: Pursued by the Past, The Vault, the SIDE counter, 8 empty slots with their ORDER 1 to 8 label, the main scheme. The Vault's counters: V = 4, M = 0 when the game starts (no nemesis minion goes there by itself), then M = 1 per minion placed; they follow every card in and out. Each villain arrives above its number, with its hit points. Unique minion: beneath The Vault, M goes up. Non-unique minion: Encounter Discard. Defeated villain: Villain Discard pile, or shuffled back into the Villain deck if Contingency Measures is in play. \"Next Villain\" adds a villain and removes none.",

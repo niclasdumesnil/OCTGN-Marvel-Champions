@@ -69,7 +69,7 @@ def revealFanmadeCardOnSetup(cName, cNumber, cOwner, posX, posY, isAttachment=Fa
 # counter if any (table menu), one slot per villain, the main scheme. Slot N
 # = Activation Order N (Batroc 1 ... Venom 8), with a label under it: villains
 # come and go, the label tells the players to keep the slot free. Row below: the
-# minions revealed from beneath The Vault. The cards beneath it are in the
+# minions revealed from beneath The Vault, under that card. The cards beneath it are in the
 # shared Special pile.
 # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11, 2027-01-02.
 vaultBoard = {
@@ -79,7 +79,6 @@ vaultBoard = {
     'villainY': -235,
     'labelY': -144,
     'mainScheme': (306, -235),
-    'minion': (-345, -115),
 }
 
 # Activation order labels 1 to 8 (Stat_Tokens set, size OrderLabelCard).
@@ -93,13 +92,19 @@ def vaultVillainSlot(card):
     eight villains prints "Activation Order N" (1 to 8): that number is its slot
     on the top row, so villains in play read left to right in activation order.
     Called from autoCharges() when a villain moves from a pile to the table.
-    Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11.
+    The players may have moved the whole row: the slot is read above the ORDER
+    label where it stands now, vaultBoard is only used if the label is gone.
+    Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11, 2027-01-02.
     """
     order = re.search('Activation Order ([1-8])', card.properties["Text"])
     if order is None:
         return
     slot = int(order.group(1)) - 1
-    card.moveToTable(vaultBoard['villainX'][slot], vaultBoard['villainY'])
+    x, y = vaultBoard['villainX'][slot], vaultBoard['villainY']
+    for label in [c for c in table if c.Type == "order_label" and c.Name == order.group(0)]:
+        # Exact offset once both cards are on the 10-pixel grid, see magneticGrid().
+        x, y = label.position[0], label.position[1] - 96
+    card.moveToTable(x, y)
 
 
 capturedTraits = ("armor", "item", "location", "persona", "tech", "vehicle", "weapon")
@@ -420,7 +425,8 @@ def vaultRevealBeneath(card, kind = None, who = None):
         # autoCharges() moves it to its activation slot.
         revealed.moveToTable(vaultBoard['villainX'][0], vaultBoard['villainY'])
     else:
-        x, y = vaultBoard['minion']
+        # Under The Vault, wherever the players have moved it (2027-01-02).
+        x, y = card.position[0], card.position[1] + 120
         while len([c for c in table if abs(c.position[0] - x) < 60 and abs(c.position[1] - y) < 60]) > 0:
             x += 70
         revealed.moveToTable(x, y)
