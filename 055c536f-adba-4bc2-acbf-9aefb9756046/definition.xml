@@ -512,6 +512,12 @@
         <group name="Villain Discard" visibility="all" icon="symbols/skull-discard.png" collapsed="True">
             <groupaction menu="View Pile" default="True" execute="viewGroup" />
         </group>
+        <!-- The minions beneath The Vault; the villains beneath it are in Special.
+             Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02. -->
+        <group name="Vault Minions" visibility="none" icon="symbols/special.png" collapsed="True">
+            <groupaction menu="View Pile" default="True" execute="viewGroup" />
+            <groupaction menu="Shuffle" shortcut="CTRL+S" execute="shuffle" />
+        </group>
         <group name="Scheme" visibility="all" icon="symbols/warning.png" collapsed="False">
             <groupaction menu="View Pile" default="True" execute="viewGroup" />
         </group>

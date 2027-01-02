@@ -138,6 +138,11 @@ def specialDeck():
 def specialDeckDiscard():
     return shared.piles['Special Discard']
 
+def vaultMinionsDeck():
+    """The minions beneath The Vault, apart from the villains (Special pile).
+    Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02."""
+    return shared.piles['Vault Minions']
+
 def removedFromGameDeck():
     return shared.piles['Removed']
 
@@ -1790,11 +1795,11 @@ def discard(card, x = 0, y = 0):
         notify("{} discards {} to the trap discard pile (Special Discard).".format(me, card))
         card.moveTo(specialDeckDiscard())
     # The Vault: "After a unique minion is defeated, place it beneath The Vault
-    # facedown" - the shared Special pile, see vaultRevealBeneath() in setup.py.
-    # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
+    # facedown" - the shared Vault Minions pile, see vaultRevealBeneath() in setup.py.
+    # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20, 2027-01-02.
     elif getGlobalVariable("villainSetup") == "The Vault" and card.Type == "minion" and card.Unique == "True":
-        notify("{} places {} beneath The Vault (Special pile).".format(me, card))
-        card.moveTo(specialDeck())
+        notify("{} places {} beneath The Vault (Vault Minions pile).".format(me, card))
+        card.moveToBottom(vaultMinionsDeck())
     elif isEncounter([card]):
         if isScheme([card]) and getGlobalVariable("villainSetup") == "Red Skull":
             notify("{} sent back to side schemes deck!".format(card))

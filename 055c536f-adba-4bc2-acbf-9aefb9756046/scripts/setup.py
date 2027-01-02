@@ -69,8 +69,8 @@ def revealFanmadeCardOnSetup(cName, cNumber, cOwner, posX, posY, isAttachment=Fa
 # counter if any (table menu), one slot per villain, the main scheme. Slot N
 # = Activation Order N (Batroc 1 ... Venom 8), with a label under it: villains
 # come and go, the label tells the players to keep the slot free. Row below: the
-# minions revealed from beneath The Vault, under that card. The cards beneath it are in the
-# shared Special pile.
+# minions revealed from beneath The Vault, under that card. The villains beneath
+# it are in the shared Special pile, the minions in the Vault Minions pile.
 # Origine : Merlin - scenario The Vault (Kajislav), 2026-10-11, 2027-01-02.
 vaultBoard = {
     'standard': (-415, -235),
@@ -348,17 +348,16 @@ def vaultFirstVillain():
 def refreshVaultCounters():
     """
     The Vault: the card shows how many villains (V) and minions (M) are beneath
-    it, that is in the shared Special pile. Called after every card move, see
-    moveCards(). Only the controller of The Vault writes its markers. A minion
-    is any card that is not a villain: the host may not be told what another
-    player's client puts in this hidden pile, but it loaded the villains itself.
+    it: villains of the shared Special pile, cards of the Vault Minions pile.
+    Called after every card move, see moveCards(). Only the controller of The
+    Vault writes its markers.
     Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
     """
     if getGlobalVariable("villainSetup") != "The Vault":
         return
     for vault in filter(lambda c: c.CardNumber == "209018" and c.controller == me, table):
         villains = len(filter(lambda c: c.Type == "villain", specialDeck()))
-        minions = len(specialDeck()) - villains
+        minions = len(vaultMinionsDeck())
         if vault.markers[VaultVillainMarker] != villains:
             vault.markers[VaultVillainMarker] = villains
         if vault.markers[VaultMinionMarker] != minions:
@@ -399,9 +398,9 @@ def vaultRevealBeneath(card, kind = None, who = None):
     """
     Double-click on The Vault: reveals 1 random villain or 1 random minion
     beneath it (main scheme 1B: "Reveal 1 random villain beneath The Vault";
-    Corrupted Guardsman: "reveal 1 random minion beneath The Vault"). Both
-    kinds share the Special pile, hence the question.
-    Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20.
+    Corrupted Guardsman: "reveal 1 random minion beneath The Vault"). Each
+    kind has its own pile: Special for the villains, Vault Minions.
+    Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20, 2027-01-02.
     """
     mute()
     if kind is None:
@@ -411,12 +410,12 @@ def vaultRevealBeneath(card, kind = None, who = None):
         kind = "villain" if choice == 1 else "minion"
     if who is None:
         who = me
+    pile = specialDeck() if kind == "villain" else vaultMinionsDeck()
     # The pile's controller makes the move, whoever asked for it.
-    if specialDeck().controller != me:
-        remoteCall(specialDeck().controller, "vaultRevealBeneath", [card, kind, who])
+    if pile.controller != me:
+        remoteCall(pile.controller, "vaultRevealBeneath", [card, kind, who])
         return
-    # Not a villain = a minion, see refreshVaultCounters().
-    found = filter(lambda c: (c.Type == "villain") == (kind == "villain"), specialDeck())
+    found = filter(lambda c: c.Type == "villain", pile) if kind == "villain" else list(pile)
     if len(found) == 0:
         notify("No {} is beneath The Vault.".format(kind))
         return
@@ -1400,10 +1399,11 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
     # below would put villainCards[0] (Batroc) on the table instead.
     # "Beneath it" is beneath The Vault card itself: The Vault's own text places a
     # defeated unique minion there, and the players lose when no villain is left
-    # beneath it. These cards are kept in the shared Special pile, which nobody
-    # sees: double-click The Vault to reveal a random villain or minion from it
+    # beneath it. The villains are kept in the shared Special pile, the minions in
+    # the Vault Minions pile, both hidden: double-click The Vault to reveal a
+    # random villain or minion
     # (vaultRevealBeneath()). Nemesis minions are left to the players, who move
-    # their own from their Nemesis pile to the Special pile: the message below
+    # their own from their Nemesis pile to the Vault Minions pile: the message below
     # reminds them (Merlin, 2027-01-02, no longer automatic).
     # Everything is on the top row, see vaultBoard: one labelled slot per
     # villain, by activation order, is filled as villains are revealed - see
@@ -1424,11 +1424,12 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
         for card in list(villainDeck())[:4]:
             card.moveTo(specialDeck())
         showGroup(specialDeck())
+        showGroup(vaultMinionsDeck())
         inspection = filter(lambda c: c.CardNumber == "209019" or c.Name == "Inspection of the Vault", encounterDeck())
         if len(inspection) > 0:
             inspection[0].moveTo(sideDeck())
         refreshVaultCounters()
-        notify("The Vault: four villains placed beneath The Vault (Special pile). Each player now moves their unique nemesis minion there, from their Nemesis pile.")
+        notify("The Vault: four villains placed beneath The Vault (Special pile). Each player now moves their unique nemesis minion from their Nemesis pile to the Vault Minions pile.")
     # Titannus (by Kajislav): a villain made of several pieces, in the spirit of
     # Fin Fang Foom above. Main scheme 1A, Setup: "Put the Titannus's Body
     # environment into play and attach each Body Part attachment to it, Intact
