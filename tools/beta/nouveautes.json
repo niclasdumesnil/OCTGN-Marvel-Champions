@@ -41,7 +41,8 @@
   "fonctionnalites": [
     {
       "id": "defausser-jusqua-manigance-annexe",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 62,
       "fr": {
         "titre": "Défausser jusqu'à une manigance annexe",
         "texte": "Souris sur la pile Encounter : Ctrl+Maj+M défausse les cartes du dessus jusqu'à trouver une manigance annexe, comme Ctrl+M pour un sbire. Aussi au clic droit, « Discard Until a Side Scheme »."
@@ -53,7 +54,8 @@
     },
     {
       "id": "defausser-du-dessus",
-      "statut": "a_proposer",
+      "statut": "propose",
+      "pr": 62,
       "fr": {
         "titre": "Défausser un nombre de cartes du deck Rencontre",
         "texte": "Souris sur la pile Encounter : Ctrl+1 à Ctrl+9 défausse ce nombre de cartes du dessus, Ctrl+Suppr demande le nombre. Aussi au clic droit, « Discard From the Top »."
