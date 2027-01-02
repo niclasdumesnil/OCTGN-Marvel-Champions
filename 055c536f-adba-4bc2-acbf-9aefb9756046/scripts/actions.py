@@ -1796,10 +1796,18 @@ def discard(card, x = 0, y = 0):
         card.moveTo(specialDeckDiscard())
     # The Vault: "After a unique minion is defeated, place it beneath The Vault
     # facedown" - the shared Vault Minions pile, see vaultRevealBeneath() in setup.py.
+    # Only a defeated one: dealt as a boost card, it goes to the encounter discard
+    # pile, and nothing on the card tells the two apart, so the player is asked.
+    # Closing the window leaves the card where it is.
     # Origine : Merlin - scenario The Vault (Kajislav), 2026-12-20, 2027-01-02.
     elif getGlobalVariable("villainSetup") == "The Vault" and card.Type == "minion" and card.Unique == "True":
-        notify("{} places {} beneath The Vault (Vault Minions pile).".format(me, card))
-        card.moveToBottom(vaultMinionsDeck())
+        vaultChoice = askChoice("{} is a unique minion. Where does it go?".format(card.Name), ["Beneath The Vault (defeated)", "Encounter Discard Pile (boost card)"])
+        if vaultChoice == 1:
+            notify("{} places {} beneath The Vault (Vault Minions pile).".format(me, card))
+            card.moveToBottom(vaultMinionsDeck())
+        elif vaultChoice == 2:
+            notify("{} discards {} to the encounter discard pile.".format(me, card))
+            card.moveTo(encounterDiscardDeck())
     elif isEncounter([card]):
         if isScheme([card]) and getGlobalVariable("villainSetup") == "Red Skull":
             notify("{} sent back to side schemes deck!".format(card))
