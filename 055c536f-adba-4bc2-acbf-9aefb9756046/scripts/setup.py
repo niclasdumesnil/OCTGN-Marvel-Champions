@@ -396,7 +396,7 @@ def vaultVillainDefeated(card):
 
 def vaultRevealBeneath(card, kind = None, who = None):
     """
-    Double-click on The Vault: reveals 1 random villain or 1 random minion
+    Double-click on The Vault: reveals 1 random villain or the top minion
     beneath it (main scheme 1B: "Reveal 1 random villain beneath The Vault";
     Corrupted Guardsman: "reveal 1 random minion beneath The Vault"). Each
     kind has its own pile: Special for the villains, Vault Minions.
@@ -404,7 +404,7 @@ def vaultRevealBeneath(card, kind = None, who = None):
     """
     mute()
     if kind is None:
-        choice = askChoice("Reveal 1 random card beneath The Vault:", ["Villain", "Minion"])
+        choice = askChoice("Reveal 1 card beneath The Vault:", ["Random villain", "Top minion"])
         if choice == 0:
             return
         kind = "villain" if choice == 1 else "minion"
@@ -415,15 +415,13 @@ def vaultRevealBeneath(card, kind = None, who = None):
     if pile.controller != me:
         remoteCall(pile.controller, "vaultRevealBeneath", [card, kind, who])
         return
-    # Shuffled before each pick: the defeated minions come in one by one, in order.
-    if kind == "minion":
-        pile.shuffle()
-        update()
     found = filter(lambda c: c.Type == "villain", pile) if kind == "villain" else list(pile)
     if len(found) == 0:
         notify("No {} is beneath The Vault.".format(kind))
         return
-    revealed = found[rnd(0, len(found) - 1)]
+    # Villains at random; minions from the top, the defeated ones go to the bottom
+    # (see discard()) and the pile is never shuffled by the engine.
+    revealed = found[rnd(0, len(found) - 1)] if kind == "villain" else found[0]
     if kind == "villain":
         # autoCharges() moves it to its activation slot.
         revealed.moveToTable(vaultBoard['villainX'][0], vaultBoard['villainY'])
@@ -436,22 +434,6 @@ def vaultRevealBeneath(card, kind = None, who = None):
     notify("{} reveals {} from beneath The Vault.".format(who, revealed))
     if kind == "villain":
         notify("{} villain(s) left beneath The Vault.".format(len(found) - 1))
-
-
-def vaultShuffleMinions(args):
-    """
-    The Vault: the minions beneath it are always picked at random, so their pile
-    is shuffled each time a card enters it - nobody can tell the top one.
-    Called after every card move, see moveCards(); the pile's controller does it.
-    Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
-    """
-    pile = vaultMinionsDeck()
-    if pile.controller != me or len(pile) < 2:
-        return
-    for i in range(len(args.cards)):
-        if args.toGroups[i] == pile and args.fromGroups[i] != pile:
-            pile.shuffle()
-            return
 
 
 def vaultRevealMinion(group = None, x = 0, y = 0):
@@ -469,7 +451,7 @@ def vaultRevealMinion(group = None, x = 0, y = 0):
 def vaultMinionToEncounter(group = None, x = 0, y = 0, who = None):
     """
     Vault Minions pile menu, for Corrupted Guardsman's boost: "Shuffle 1 minion
-    beneath The Vault into the encounter deck." Picked at random, never named.
+    beneath The Vault into the encounter deck." The top one, never named.
     Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
     """
     mute()
@@ -482,10 +464,8 @@ def vaultMinionToEncounter(group = None, x = 0, y = 0, who = None):
     if len(pile) == 0:
         notify("No minion is beneath The Vault.")
         return
-    pile.shuffle()
-    update()
-    pile[rnd(0, len(pile) - 1)].moveTo(encounterDeck())
-    notify("{} shuffles 1 random minion from beneath The Vault into the encounter deck.".format(who))
+    pile.top().moveTo(encounterDeck())
+    notify("{} shuffles the top minion from beneath The Vault into the encounter deck.".format(who))
     # Only the pile's controller can shuffle it, see discardUntilType().
     remoteCall(encounterDeck().controller, "shuffle", [encounterDeck()])
 
@@ -1457,7 +1437,7 @@ def scenarioSetup_fm(group=table, x = 0, y = 0):
     # defeated unique minion there, and the players lose when no villain is left
     # beneath it. The villains are kept in the shared Special pile, the minions in
     # the Vault Minions pile, both hidden: double-click The Vault to reveal a
-    # random villain or minion
+    # random villain or the top minion
     # (vaultRevealBeneath()). Nemesis minions are left to the players, who move
     # their own from their Nemesis pile to the Vault Minions pile: the message below
     # reminds them (Merlin, 2027-01-02, no longer automatic).

@@ -483,7 +483,6 @@ def moveCards(args):
     # Same for the two counters of The Vault.
     # Origine : Merlin - scenario The Vault (Kajislav), 2027-01-02.
     refreshVaultCounters()
-    vaultShuffleMinions(args)
 
 def magneticGrid(args):
     for card in args.cards:
