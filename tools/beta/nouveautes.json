@@ -44,11 +44,11 @@
       "statut": "en_test",
       "fr": {
         "titre": "Défausser un nombre de cartes du deck Rencontre",
-        "texte": "Souris sur la pile Encounter : Ctrl+1 à Ctrl+9 défausse ce nombre de cartes du dessus, Ctrl+D demande le nombre. Aussi au clic droit, « Discard From the Top »."
+        "texte": "Souris sur la pile Encounter : Ctrl+1 à Ctrl+9 défausse ce nombre de cartes du dessus, Ctrl+Suppr demande le nombre. Aussi au clic droit, « Discard From the Top »."
       },
       "en": {
         "titre": "Discard a number of cards from the encounter deck",
-        "texte": "With the mouse over the Encounter pile, Ctrl+1 to Ctrl+9 discards that many cards from the top, and Ctrl+D asks for the number. Also on right-click, \"Discard From the Top\"."
+        "texte": "With the mouse over the Encounter pile, Ctrl+1 to Ctrl+9 discards that many cards from the top, and Ctrl+Del asks for the number. Also on right-click, \"Discard From the Top\"."
       }
     },
     {
@@ -225,11 +225,11 @@
       "joueurs": "1+",
       "fr": {
         "titre": "Deck Rencontre : défausser un nombre de cartes",
-        "pourquoi": "Nouveaux raccourcis sur la pile Encounter : Ctrl+1 à Ctrl+9, et Ctrl+D pour saisir un nombre.",
+        "pourquoi": "Nouveaux raccourcis sur la pile Encounter : Ctrl+1 à Ctrl+9, et Ctrl+Suppr pour saisir un nombre.",
         "etapes": [
           "Charger un scénario et un héros.",
           "Souris sur la pile Encounter, faire Ctrl+3.",
-          "Au même endroit, faire Ctrl+D et saisir 5.",
+          "Au même endroit, faire Ctrl+Suppr et saisir 5.",
           "Clic droit sur la pile, « Discard From the Top ».",
           "Demander plus de cartes qu'il n'en reste dans le deck. À deux si possible, depuis le joueur qui n'est pas l'hôte."
         ],
@@ -238,11 +238,11 @@
       },
       "en": {
         "titre": "Encounter deck: discard a number of cards",
-        "pourquoi": "New shortcuts on the Encounter pile: Ctrl+1 to Ctrl+9, and Ctrl+D to type a number.",
+        "pourquoi": "New shortcuts on the Encounter pile: Ctrl+1 to Ctrl+9, and Ctrl+Del to type a number.",
         "etapes": [
           "Load a scenario and a hero.",
           "With the mouse over the Encounter pile, press Ctrl+3.",
-          "Same place, press Ctrl+D and type 5.",
+          "Same place, press Ctrl+Del and type 5.",
           "Right-click the pile, \"Discard From the Top\".",
           "Ask for more cards than the deck holds. With two players if possible, from the player who is not the host."
         ],
